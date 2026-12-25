@@ -666,6 +666,101 @@ body.discreet .deck-photo{filter:blur(5px)}
 .review{padding:12px 13px;border-radius:16px;background:rgba(5,5,15,.55);border:1px solid rgba(255,255,255,.12);margin:9px 0}
 .review p{margin:5px 0 0;color:var(--muted);font-size:13.5px;line-height:1.55}
 @media(prefers-reduced-motion:reduce){#aurora i,.heartbeat path,.w-ticker span,.deck-card{animation:none}}
+
+/* ===== MONETIZATION LAYER · safety free, revenue honest ===== */
+#plusBtn{background:linear-gradient(115deg,rgba(255,201,77,.22),rgba(255,46,136,.2));border-color:rgba(255,201,77,.55);color:#FFE3A3}
+.free-forever{display:flex;gap:11px;align-items:flex-start;padding:14px 15px;border-radius:19px;margin:13px 0;
+ background:linear-gradient(130deg,rgba(0,245,155,.14),rgba(0,229,255,.08));border:1px solid rgba(0,245,155,.45);color:#D9FBEA;font-size:13.5px;line-height:1.55}
+.free-forever b{color:#fff}
+.plan-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:13px 0}
+@media(min-width:640px){.plan-grid.cols3{grid-template-columns:repeat(3,1fr)}.plan-grid.cols2{grid-template-columns:1fr 1fr}}
+.plan{position:relative;border-radius:23px;padding:17px 16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(14px)}
+.plan.hot{background:linear-gradient(155deg,rgba(255,201,77,.2),rgba(255,46,136,.14) 55%,rgba(124,77,255,.12));border-color:rgba(255,201,77,.6);box-shadow:0 18px 44px rgba(255,150,0,.2),inset 0 1px 0 rgba(255,255,255,.2)}
+.plan.elite{background:linear-gradient(155deg,rgba(255,201,77,.26),rgba(255,122,0,.12));border-color:rgba(255,201,77,.75)}
+.plan .plan-tag{position:absolute;top:-11px;right:14px;font-size:10px;font-weight:900;letter-spacing:.07em;padding:5px 10px;border-radius:999px;background:linear-gradient(115deg,#FFC94D,#FF7A00);color:#2B1C00;box-shadow:0 8px 20px rgba(255,150,0,.45)}
+.plan h4{margin:0;font-family:var(--disp);font-size:15px;letter-spacing:.02em}
+.plan .price{font-family:var(--disp);font-size:30px;font-weight:900;margin:9px 0 2px;line-height:1}
+.plan .price small{font-size:12.5px;color:var(--muted);font-family:Archivo;font-weight:700}
+.plan .per{color:var(--muted);font-size:12.5px;font-weight:700;margin:0 0 11px}
+.plan ul{margin:0 0 14px;padding:0;list-style:none}
+.plan li{color:#D9E1F4;font-size:13.5px;line-height:1.45;padding:5px 0 5px 24px;position:relative}
+.plan li::before{content:"✓";position:absolute;left:2px;color:var(--green);font-weight:900}
+.plan li.no{color:var(--dim)} .plan li.no::before{content:"—";color:var(--dim)}
+.plan .cta{margin-top:0}
+.plan .current{width:100%;min-height:56px;border-radius:17px;font-weight:900;background:rgba(0,245,155,.15);border:1px solid rgba(0,245,155,.55);color:#9FF5D2}
+.seg{display:flex;gap:6px;padding:5px;border-radius:999px;background:rgba(5,5,15,.65);border:1px solid rgba(255,255,255,.15);margin:12px 0}
+.seg button{flex:1;min-height:44px;border-radius:999px;font-weight:900;font-size:13.5px;color:var(--muted);transition:all .25s}
+.seg button.on{background:linear-gradient(115deg,#FFC94D,#FF7A00);color:#2B1C00;box-shadow:0 8px 22px rgba(255,150,0,.4)}
+.seg button .save{font-size:11px;opacity:.8}
+.money-card{border-radius:24px;padding:16px;background:linear-gradient(150deg,rgba(255,201,77,.16),rgba(255,46,136,.1) 55%,rgba(255,255,255,.03));
+ border:1px solid rgba(255,201,77,.45);backdrop-filter:blur(18px);box-shadow:0 18px 44px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.16)}
+.money-card h3{margin:0;font-family:var(--disp);font-size:14.5px}
+.sponsored-tag{display:inline-block;font-size:10px;font-weight:900;letter-spacing:.07em;padding:4px 9px;border-radius:999px;background:rgba(255,201,77,.18);border:1px solid rgba(255,201,77,.6);color:#FFD98A}
+.boost-preview{display:flex;gap:12px;align-items:center;padding:12px;border-radius:19px;background:rgba(5,5,15,.55);border:1px dashed rgba(255,201,77,.55);margin:12px 0}
+.boost-preview .ph2{flex:0 0 54px;height:66px;border-radius:15px;background:linear-gradient(150deg,#5C3A00,#FFAB00);display:grid;place-items:center;font-size:24px}
+.tap-blur{filter:blur(6px);user-select:none}
+.owner-bars{display:flex;align-items:flex-end;gap:7px;height:110px;padding:14px 14px 10px;border-radius:18px;background:rgba(5,5,15,.6);border:1px solid rgba(255,255,255,.13);margin:12px 0 6px}
+.owner-bars i{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#FFC94D,#FF2E88);min-height:6px;position:relative}
+.owner-bars i:last-child{background:linear-gradient(180deg,var(--cyan),var(--green))}
+.calc-out{font-family:var(--disp);font-size:26px;font-weight:900;color:#8FF4FF}
+.fee-free{color:#9FF5D2!important;font-weight:900}
+@media(max-width:640px){.plan .price{font-size:27px}.hub-actions.money-actions{grid-template-columns:1fr 1fr}}
+
+/* ===== SHOP ===== */
+#shopBtn{background:linear-gradient(115deg,rgba(0,229,255,.18),rgba(0,245,155,.14));border-color:rgba(0,229,255,.5);color:#BFF3FF}
+.shop-cats{display:flex;gap:8px;flex-wrap:wrap;padding:4px 0 10px;margin:0 -2px}
+.shop-cats .chip{flex:0 0 auto}
+.prod-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:6px 0 14px}
+@media(min-width:640px){.prod-grid{grid-template-columns:repeat(3,1fr)}}
+.prod{border-radius:20px;overflow:hidden;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);display:flex;flex-direction:column}
+.prod .tile{aspect-ratio:4/3;display:grid;place-items:center;font-size:46px;position:relative}
+.prod .tile .disc{position:absolute;top:8px;left:8px;font-size:9.5px;font-weight:900;letter-spacing:.05em;padding:4px 8px;border-radius:999px;background:rgba(5,5,15,.72);border:1px solid rgba(255,255,255,.3);color:#D9FBEA}
+.prod .tile .deal{position:absolute;top:8px;right:8px;font-size:9.5px;font-weight:900;letter-spacing:.05em;padding:4px 8px;border-radius:999px;background:linear-gradient(115deg,#FFC94D,#FF7A00);color:#2B1C00}
+.prod .info{padding:11px 12px 12px;display:flex;flex-direction:column;gap:5px;flex:1}
+.prod h4{margin:0;font-size:14px;line-height:1.25}
+.prod .sub{color:var(--muted);font-size:11.5px;line-height:1.4}
+.prod .rate{color:#FFC94D;font-size:12px;font-weight:800}
+.prod .price-row{display:flex;align-items:baseline;gap:7px;margin-top:auto}
+.prod .price{font-family:var(--disp);font-size:17px;font-weight:900}
+.prod .was{color:var(--dim);text-decoration:line-through;font-size:12.5px;font-weight:700}
+.prod select{min-height:40px;padding:8px 6px;font-size:12.5px;border-radius:11px;min-width:0;width:100%}
+.prod .opts{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.prod .add{min-height:44px;border-radius:13px;font-weight:900;font-size:13.5px;color:#03252B;background:linear-gradient(115deg,var(--cyan),var(--green));transition:transform .25s var(--spring)}
+.prod .add:active{transform:scale(.96)}
+.prod .sub-btn{min-height:40px;border-radius:13px;font-weight:800;font-size:12.5px;background:rgba(255,201,77,.14);border:1px solid rgba(255,201,77,.55);color:#FFD98A}
+.cart-line{display:flex;gap:11px;align-items:center;padding:12px;border-radius:17px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);margin:9px 0}
+.cart-line .tile{flex:0 0 50px;height:50px;border-radius:14px;display:grid;place-items:center;font-size:24px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);font-weight:900;font-size:16px}
+.track{display:flex;gap:0;margin:14px 0}
+.track div{flex:1;text-align:center;font-size:11px;font-weight:800;color:var(--dim);position:relative;padding-top:18px}
+.track div::before{content:"";position:absolute;top:4px;left:50%;transform:translateX(-50%);width:11px;height:11px;border-radius:50%;background:#2A3045}
+.track div::after{content:"";position:absolute;top:9px;left:calc(-50% + 8px);right:calc(50% + 8px);height:2px;background:#2A3045}
+.track div:first-child::after{display:none}
+.track div.done{color:#9FF5D2}.track div.done::before{background:var(--green);box-shadow:0 0 10px var(--green)}
+.track div.done::after{background:var(--green)}
+@media(max-width:420px){.prod-grid{grid-template-columns:1fr 1fr;gap:9px}.prod .tile{font-size:38px}.prod h4{font-size:13px}}
+
+/* ===== EVENTS MARKETPLACE ===== */
+.ev-card{border-radius:22px;overflow:hidden;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);margin:11px 0}
+.ev-hero{padding:16px;position:relative}
+.ev-hero h4{margin:6px 0 3px;font-family:var(--disp);font-size:16px;line-height:1.25}
+.ev-hero p{margin:0;color:#D9E1F4;font-size:12.5px;line-height:1.5}
+.ev-cat{display:inline-block;font-size:10px;font-weight:900;letter-spacing:.06em;padding:5px 10px;border-radius:999px;background:rgba(5,5,15,.66);border:1px solid rgba(255,255,255,.3);color:#fff}
+.ev-age{float:right;font-size:10px;font-weight:900;padding:5px 10px;border-radius:999px;background:rgba(255,90,120,.2);border:1px solid rgba(255,90,120,.6);color:#FFB3C2}
+.ev-body{padding:13px 15px 15px}
+.cap-bar{height:8px;border-radius:99px;background:#232736;overflow:hidden;margin:7px 0 4px}
+.cap-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--pink))}
+.tier-opt{display:flex;gap:11px;align-items:center;width:100%;text-align:left;padding:13px 14px;border-radius:17px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);margin:8px 0;min-height:56px}
+.tier-opt.on{border-color:rgba(255,201,77,.75);background:rgba(255,201,77,.12);box-shadow:0 10px 28px rgba(255,150,0,.18)}
+.tier-opt b{display:block;font-size:14.5px}.tier-opt span{color:var(--muted);font-size:12.5px}
+.tier-opt .tp{margin-left:auto;font-family:var(--disp);font-weight:900;color:#FFD98A;white-space:nowrap}
+.qr{width:168px;height:168px;margin:14px auto;padding:12px;background:#fff;border-radius:18px;display:grid;grid-template-columns:repeat(9,1fr);gap:2px}
+.qr i{background:#fff;border-radius:2px}.qr i.on{background:#0A0B14}
+.going-faces{display:flex;gap:8px;flex-wrap:wrap;margin:9px 0}
+.going-faces .gf{text-align:center;width:52px}
+.going-faces .gf div{width:46px;height:52px;border-radius:14px;background-size:600% 300%;background-repeat:no-repeat;margin:0 auto;border:1px solid rgba(255,255,255,.2)}
+.going-faces .gf span{font-size:11px;font-weight:800;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -3290,6 +3385,1260 @@ openCheckout=function(p,mins,time,price,deposit,balance){
     +"⚠ Never pay "+esc(p.name)+" off-app — deposit protection only applies in PULSE AFTER DARK.";
   panel.appendChild(note);
 };
+renderGrid();
+</script>
+<script>
+"use strict";
+/* ===== MONETIZATION LAYER (mock checkout) =====
+   Rule from competitor research: safety is NEVER paywalled.
+   Revenue = booking fees, provider plans, PULSE+, boosts, event tickets. */
+state.money={plus:false,plusPlan:null,plusCancelled:false,providerPlan:"Free",
+  boostEnds:0,tickets:{},tapCount:0,travelCity:null,savedFilters:null,ledger:[]};
+state.provider.completed=2; /* first 3 bookings fee-free for new providers */
+PROFILES.forEach(function(p){if(p.rubdown)p.completed=(p.tier==="NEW"?2:40+(hashId(p.id)%120));});
+if(state.bookings[0]){state.bookings[0].fee=2;state.bookings[0].feeRate=10;state.bookings[0].net=18;}
+if(state.bookings[1]){state.bookings[1].fee=0;state.bookings[1].feeRate=0;state.bookings[1].net=20;state.bookings[1].feeFree=true;}
+function usd(n){return "$"+Number(n).toFixed(2);}
+function feeRateForPlan(plan){return plan==="ELITE"?7:10;}
+function bookingFee(p,deposit){
+  var plan=p?(p.tier==="ELITE"?"ELITE":p.tier==="PRO"?"PRO":"Free"):state.money.providerPlan;
+  var completed=p?(p.completed||0):(state.provider.completed||0);
+  var freebie=completed<3;
+  var rate=freebie?0:feeRateForPlan(plan);
+  var fee=Math.round(deposit*rate)/100;
+  return {rate:rate,fee:fee,net:Math.round((deposit-fee)*100)/100,freebie:freebie,plan:plan,completed:completed};
+}
+function boostLeftMins(){return Math.max(0,Math.ceil((state.money.boostEnds-Date.now())/60000));}
+function freeForeverHTML(){
+  return '<div class="free-forever"><span style="font-size:20px">🛡</span><span><b>Safety is free forever.</b> '
+  +'Blocking, reporting, incognito/Ghost Mode, unsend, screenshot protection, Meet Safe, every core filter, and AI reply odds '
+  +'are never behind a paywall — on any plan, including free. We make money on bookings and optional extras, not on your safety.</span></div>';
+}
+function honestTermsHTML(){
+  return '<p class="note">Prices in USD. <b style="color:var(--text)">Cancel anytime</b> in two taps — no trap renewals: '
+  +'we remind you 3 days before any renewal and show the exact amount. If your account is ever banned, unused subscription time is refunded pro-rata. '
+  +'This preview uses mock checkout — nothing is charged and no card details leave this page.</p>';
+}
+function requireAccount(feature){
+  if(state.account==="guest"||!state.account){openUpgrade(feature);return false;}
+  return true;
+}
+/* Generic mock checkout used by every purchase */
+function openMockPay(o){
+  openModal('<span class="demo-tag">DEMO CHECKOUT · NO REAL CHARGE</span>'
+    +'<h3 style="margin-top:10px">'+o.title+'</h3>'
+    +(o.sub?'<p class="lede">'+o.sub+'</p>':"")
+    +'<div class="pay-summary">'
+    +o.lines.map(function(l){return '<div class="pay-row"><span>'+l[0]+'</span><b>'+usd(l[1])+'</b></div>';}).join("")
+    +'<div class="pay-row total"><span>Due today (USD)</span><b>'+usd(o.total)+'</b></div></div>'
+    +'<div class="wallet-row"><button class="wallet-btn" id="mpApple">Apple Pay</button>'
+    +'<button class="wallet-btn gpay" id="mpGoogle">G Pay</button></div>'
+    +'<p class="note" style="text-align:center;margin:2px 0 10px">or pay by card</p>'
+    +'<div class="card-fields"><input type="text" id="mpCard" inputmode="numeric" placeholder="4242 4242 4242 4242" aria-label="Card number">'
+    +'<input type="text" id="mpExp" placeholder="MM/YY" aria-label="Expiry">'
+    +'<input type="text" id="mpCvc" inputmode="numeric" placeholder="CVC" aria-label="CVC"></div>'
+    +'<p class="ob-err" id="mpErr"></p>'
+    +'<button class="cta" id="mpPay">🔒 Pay '+usd(o.total)+'</button>'
+    +(o.back?'<button class="cta ghost" id="mpBack">Back</button>':"")
+    +'<div class="secure-note"><span>🛡</span><span>Discreet billing descriptor: <b>PAD*PULSE</b>. '
+    +'Preview only — at launch this runs through a PCI-compliant processor with identity/KYC where required.</span></div>'
+    +honestTermsHTML());
+  function pay(method){
+    if(method==="card"){
+      var num=$("mpCard").value.replace(/\D/g,"");
+      if(num.length<12||!$("mpExp").value.trim()||$("mpCvc").value.trim().length<3){
+        $("mpErr").textContent="Enter a demo card (try 4242 4242 4242 4242, any future date, any CVC) — or use a wallet button.";return;
+      }
+    }
+    var btn=$("mpPay");btn.disabled=true;btn.textContent="Processing securely…";buzz(14);
+    setTimeout(function(){
+      state.money.ledger.push({what:o.title,amount:o.total,method:method});
+      o.onDone(method);
+    },750);
+  }
+  $("mpPay").addEventListener("click",function(){pay("card");});
+  $("mpApple").addEventListener("click",function(){pay("Apple Pay");});
+  $("mpGoogle").addEventListener("click",function(){pay("Google Pay");});
+  if(o.back)$("mpBack").addEventListener("click",o.back);
+}
+function moneyDone(title,body,buttons){
+  openModal('<div style="text-align:center;padding-top:8px"><div style="font-size:52px">🎉</div>'
+    +'<h3>'+title+'</h3><p class="lede">'+body+'</p></div>'
+    +(buttons||'<button class="cta" data-close-modal>Done</button>'));
+}
+/* ---------- Pricing ---------- */
+var pricingTab="plus",plusBilling="monthly";
+function openPricing(tab){
+  if(tab)pricingTab=tab;
+  var m=state.money,body="";
+  var seg='<div class="seg" role="tablist">'
+    +[["plus","✦ PULSE+"],["provider","🤲 Provider plans"],["boost","🚀 Boosts & events"]].map(function(t){
+      return '<button data-ptab="'+t[0]+'" class="'+(pricingTab===t[0]?"on":"")+'">'+t[1]+'</button>';}).join("")+'</div>';
+  if(pricingTab==="plus"){
+    var annual=plusBilling==="annual";
+    body='<p class="lede">Free PULSE is generous on purpose — map, grid, filters, Taps, video, safety. '
+      +'PULSE+ is for guys who want more reach and zero friction. No ads on any plan, ever.</p>'
+      +'<div class="seg"><button data-bill="monthly" class="'+(!annual?"on":"")+'">Monthly</button>'
+      +'<button data-bill="annual" class="'+(annual?"on":"")+'">Annual <span class="save">· save 49%</span></button></div>'
+      +'<div class="plan-grid cols2">'
+      +'<div class="plan"><h4>FREE</h4><div class="price">$0</div><p class="per">forever · no card required</p><ul>'
+      +'<li>Map + grid, live pins, Pulse Wave</li><li>All core filters + AI reply odds</li>'
+      +'<li>10 Taps a day</li><li>Consent-first video chat</li><li>All safety & privacy tools</li>'
+      +'<li class="no">Travel Mode (other cities)</li><li class="no">See who tapped you</li></ul>'
+      +(m.plus?'<button class="cta ghost" id="plusCancel">Cancel PULSE+ · keep free</button>'
+              :'<button class="current">✓ Your current plan</button>')+'</div>'
+      +'<div class="plan hot"><span class="plan-tag">MOST POPULAR</span><h4>✦ PULSE+</h4>'
+      +'<div class="price">'+(annual?"$79":"$12.99")+'<small> USD / '+(annual?"year":"month")+'</small></div>'
+      +'<p class="per">'+(annual?"= $6.58/mo · billed once a year":"billed monthly · switch to annual anytime")+'</p><ul>'
+      +'<li><b>Unlimited Taps</b></li><li><b>Travel Mode</b> — browse other cities before you land</li>'
+      +'<li><b>See who tapped you</b> (they stay anonymous to everyone else)</li>'
+      +'<li>Saved advanced filters, one tap to re-apply</li>'
+      +'<li>Priority in the Tonight deck — by match quality, never by payment alone</li>'
+      +'<li>No ads ever (free has none either — we don\'t sell your data)</li></ul>'
+      +(m.plus?'<button class="current">✓ PULSE+ active · '+(m.plusPlan==="annual"?"$79/yr":"$12.99/mo")
+          +(m.plusCancelled?" · cancels at period end":"")+'</button>'
+        :'<button class="cta" id="plusBuy">Go PULSE+ · '+(annual?"$79/yr":"$12.99/mo")+'</button>')
+      +'</div></div>'
+      +'<div class="row"><button class="chip wide" id="perkTravel">🧳 Travel Mode</button>'
+      +'<button class="chip wide" id="perkWho">👋 Who tapped me</button>'
+      +'<button class="chip wide" id="perkSave">⚙ Save my filters</button></div>';
+  }else if(pricingTab==="provider"){
+    var plans=[
+      {name:"Free",price:"$0",per:"forever",feats:["Listed in provider marketplace","Up to 3 bookings / month","In-app deposits + no-show protection","10% booking fee on deposits","First 3 bookings fee-free"],no:["Travel schedule","Analytics"]},
+      {name:"PRO",price:"$29",per:"USD / month",hot:true,feats:["Unlimited bookings","Travel schedule (city tours)","Analytics: views, conversion, repeats","Priority support","10% booking fee on deposits","First 3 bookings fee-free"],no:[]},
+      {name:"ELITE",price:"$79",per:"USD / month",elite:true,feats:["Everything in PRO","ELITE badge styling on your profile","Featured in Tonight deck — ranked by reliability & reviews, never pay-to-win","Lower 7% booking fee on deposits","First 3 bookings fee-free"],no:[]}
+    ];
+    body='<p class="lede">Providers earn; PULSE takes a transparent cut of the <b style="color:var(--text)">deposit only</b> — '
+      +'shown in every checkout before anyone pays. Your first 3 bookings are fee-free on every plan.</p>'
+      +'<div class="plan-grid cols3">'
+      +plans.map(function(pl){
+        var cur=m.providerPlan===pl.name;
+        return '<div class="plan'+(pl.elite?" elite":pl.hot?" hot":"")+'">'
+          +(pl.hot?'<span class="plan-tag">BEST VALUE</span>':pl.elite?'<span class="plan-tag">LOWEST FEE · 7%</span>':"")
+          +'<h4>'+(pl.name==="Free"?"FREE":pl.name)+'</h4><div class="price">'+pl.price+'<small> '+(pl.name==="Free"?"":pl.per)+'</small></div>'
+          +'<p class="per">'+(pl.name==="Free"?"forever · no card required":pl.per+" · cancel anytime")+'</p><ul>'
+          +pl.feats.map(function(f){return '<li>'+f+'</li>';}).join("")
+          +pl.no.map(function(f){return '<li class="no">'+f+'</li>';}).join("")+'</ul>'
+          +(cur?'<button class="current">✓ Current plan</button>'
+               :'<button class="cta'+(pl.name==="Free"?" ghost":"")+'" data-plan="'+pl.name+'">'
+                 +(pl.name==="Free"?"Switch to Free":"Go "+pl.name+" · "+pl.price+"/mo")+'</button>')
+          +'</div>';}).join("")+'</div>'
+      +'<div class="secure-note"><span>💸</span><span><b>How the fee works:</b> client books a $80 session, pays a $20 deposit in-app. '
+      +'At 10%, PULSE keeps $2 and you receive $18 from the deposit (plus the $60 balance at the appointment). '
+      +'ELITE at 7% keeps $1.40. First 3 bookings: you keep the full deposit.</span></div>'
+      +'<button class="cta ghost" id="provSetupGo">🤲 Provider setup & deposit settings</button>'
+      +'<button class="cta ghost" id="provEarnGo">💸 My earnings — gross, fees, net</button>';
+  }else{
+    var left=boostLeftMins();
+    body='<p class="lede">One-off extras. Boosts are always labeled <b style="color:var(--text)">Sponsored</b>, '
+      +'never change safety, blocking, or review ranking, and expire on their own — no auto-renew.</p>'
+      +'<div class="plan-grid cols2">'
+      +'<div class="plan hot"><span class="plan-tag">1 HOUR</span><h4>🚀 Profile Boost</h4>'
+      +'<div class="price">$4.99<small> USD</small></div><p class="per">one-time · no subscription</p><ul>'
+      +'<li>Top of nearby grid + map highlight for 60 minutes</li>'
+      +'<li>Clearly labeled Sponsored — guys trust it more</li>'
+      +'<li>Best at peak: Pulse Wave says 2 AM tonight</li></ul>'
+      +'<div class="boost-preview"><div class="ph2">✦</div><div style="flex:1;min-width:0">'
+      +'<span class="sponsored-tag">SPONSORED</span><div style="font-weight:900;margin-top:5px">'
+      +esc(state.myProfile.name||"You")+(state.myProfile.age?", "+esc(state.myProfile.age):"")+'</div>'
+      +'<div style="color:var(--muted);font-size:12.5px">'+(left>0?"Boost live · "+left+" min left":"Preview — this is how your boost looks")+'</div></div></div>'
+      +'<button class="cta" id="boostBuy">'+(left>0?"Extend boost · $4.99":"Boost me · $4.99")+'</button></div>'
+      +'<div class="plan"><h4>🎟 Event tickets</h4><div class="price">10%<small> service fee</small></div>'
+      +'<p class="per">shown before you pay · free events stay free</p><ul>'
+      +'<li>Partner venues sell tickets in PULSE</li><li>Fee shown as its own line — no surprises</li>'
+      +'<li>Full refund if the event is cancelled</li></ul>'
+      +EVENTS.filter(function(ev){return ev.price;}).slice(0,3).map(function(ev){
+          var t=m.tickets[ev.id];
+          return '<div class="pay-row"><span>'+esc(ev.name)+'<br><small style="color:var(--dim)">'+ev.day+' · '+ev.time+' · '+usd(ev.price)+' + '+usd(ev.price*.1)+' fee</small></span>'
+            +(t?'<b style="color:var(--green)">✓ '+t+'</b>'
+               :'<button class="chip on amber" data-ticket="'+ev.id+'">Buy · '+usd(ev.price*1.1)+'</button>')+'</div>';
+        }).join("")
+      +'</div></div>';
+  }
+  openModal('<span class="demo-tag">PRICING · USD · MOCK CHECKOUT</span>'
+    +'<h3 style="margin-top:10px">💸 PULSE pricing</h3>'+freeForeverHTML()+seg+body+honestTermsHTML());
+  Array.prototype.forEach.call($("modalPanel").querySelectorAll("[data-ptab]"),function(b){
+    b.addEventListener("click",function(){openPricing(b.getAttribute("data-ptab"));});});
+  Array.prototype.forEach.call($("modalPanel").querySelectorAll("[data-bill]"),function(b){
+    b.addEventListener("click",function(){plusBilling=b.getAttribute("data-bill");openPricing("plus");});});
+  var pb=$("plusBuy");if(pb)pb.addEventListener("click",buyPlus);
+  var pc=$("plusCancel");if(pc)pc.addEventListener("click",cancelPlus);
+  Array.prototype.forEach.call($("modalPanel").querySelectorAll("[data-plan]"),function(b){
+    b.addEventListener("click",function(){buyProviderPlan(b.getAttribute("data-plan"));});});
+  var bb=$("boostBuy");if(bb)bb.addEventListener("click",buyBoost);
+  Array.prototype.forEach.call($("modalPanel").querySelectorAll("[data-ticket]"),function(b){
+    b.addEventListener("click",function(){
+      var ev=EVENTS.filter(function(x){return x.id===b.getAttribute("data-ticket");})[0];buyTicket(ev);});});
+  var pt=$("perkTravel");if(pt)pt.addEventListener("click",openTravel);
+  var pw=$("perkWho");if(pw)pw.addEventListener("click",openWhoTapped);
+  var ps=$("perkSave");if(ps)ps.addEventListener("click",saveFilters);
+  var sg=$("provSetupGo");if(sg)sg.addEventListener("click",openProviderSetup);
+  var eg=$("provEarnGo");if(eg)eg.addEventListener("click",openEarnings);
+}
+function buyPlus(){
+  if(!requireAccount("PULSE+"))return;
+  var annual=plusBilling==="annual",amt=annual?79:12.99;
+  openMockPay({title:"✦ PULSE+ "+(annual?"annual":"monthly"),
+    sub:"Unlimited Taps, Travel Mode, see who tapped you, saved filters, priority Tonight deck. "
+      +(annual?"Renews at $79/yr — we remind you 3 days before.":"Renews at $12.99/mo — we remind you 3 days before.")
+      +" Cancel anytime in two taps; banned accounts get unused time refunded.",
+    lines:[["PULSE+ "+(annual?"annual":"monthly"),amt]],total:amt,
+    back:function(){openPricing("plus");},
+    onDone:function(){
+      state.money.plus=true;state.money.plusPlan=annual?"annual":"monthly";state.money.plusCancelled=false;
+      updateMoneyUI();buzz(20);
+      moneyDone("✦ PULSE+ is on","Unlimited Taps unlocked. Try Travel Mode or see who already tapped you.",
+        '<button class="cta" id="doneTravel">🧳 Travel Mode</button>'
+        +'<button class="cta ghost" id="doneWho">👋 Who tapped me</button>'
+        +'<button class="cta ghost" data-close-modal>Back to the night</button>');
+      $("doneTravel").addEventListener("click",openTravel);
+      $("doneWho").addEventListener("click",openWhoTapped);
+    }});
+}
+function cancelPlus(){
+  openModal('<h3>Cancel PULSE+?</h3><p class="lede">No guilt trip, no dark patterns. '
+    +'You keep PULSE+ until the end of your paid period, then drop to Free — safety, filters, and your profile stay exactly as they are. '
+    +'Changed your mind later? Rejoin at the same price.</p>'
+    +'<button class="cta" id="cancelYes2" style="background:#3A1420;color:#FF8FA8;border:1px solid #5C2440">Yes, cancel at period end</button>'
+    +'<button class="cta ghost" id="cancelNo2">Keep PULSE+</button>');
+  $("cancelNo2").addEventListener("click",function(){openPricing("plus");});
+  $("cancelYes2").addEventListener("click",function(){
+    state.money.plusCancelled=true;updateMoneyUI();
+    toast("PULSE+ will cancel at period end · <b>no further charges</b>");
+    openPricing("plus");
+  });
+}
+function buyProviderPlan(plan){
+  if(plan==="Free"){
+    state.money.providerPlan="Free";updateMoneyUI();
+    toast("Provider plan: <b>Free</b> · 3 bookings/mo · 10% deposit fee");
+    openPricing("provider");return;
+  }
+  if(!requireAccount(plan+" provider plan"))return;
+  var amt=plan==="ELITE"?79:29;
+  openMockPay({title:"🤲 Provider "+plan,
+    sub:(plan==="ELITE"?"ELITE badge, Tonight-deck featuring by reliability, and the lower 7% booking fee."
+                        :"Unlimited bookings, travel schedule, analytics, priority support.")
+      +" Renews at "+usd(amt)+"/mo — reminder 3 days before, cancel anytime, unused time refunded if banned.",
+    lines:[["Provider "+plan+" · monthly",amt]],total:amt,
+    back:function(){openPricing("provider");},
+    onDone:function(){
+      state.money.providerPlan=plan;state.provider.offering=true;state.offeringRubdown=true;
+      updateMoneyUI();buzz(20);renderFilters();renderMap();renderGrid();
+      moneyDone("🤲 You're "+plan,"Booking fee is now "+feeRateForPlan(plan)+"% of deposits — and your first 3 bookings are still fee-free.",
+        '<button class="cta" id="doneSetup">Set up my provider profile</button>'
+        +'<button class="cta ghost" id="doneEarn">💸 See earnings</button>'
+        +'<button class="cta ghost" data-close-modal>Done</button>');
+      $("doneSetup").addEventListener("click",openProviderSetup);
+      $("doneEarn").addEventListener("click",openEarnings);
+    }});
+}
+function buyBoost(){
+  if(!requireAccount("Profile Boost"))return;
+  openMockPay({title:"🚀 Profile Boost · 1 hour",
+    sub:"Top of the nearby grid with a Sponsored label for 60 minutes. One-time charge — boosts never auto-renew and never affect safety or reviews.",
+    lines:[["Boost · 60 minutes",4.99]],total:4.99,
+    back:function(){openPricing("boost");},
+    onDone:function(){
+      var base=Math.max(Date.now(),state.money.boostEnds);
+      state.money.boostEnds=base+60*60000;updateMoneyUI();buzz(20);renderGrid();
+      moneyDone("🚀 Boost live","You're Sponsored at the top of nearby for "+boostLeftMins()+" minutes. Peak tonight is ~2 AM — you're timed well.",
+        '<button class="cta" data-close-modal>Back to the grid</button>');
+    }});
+}
+function buyTicket(ev){
+  if(!ev)return;
+  if(!requireAccount("Event tickets"))return;
+  var fee=Math.round(ev.price*10)/100,total=Math.round((ev.price+fee)*100)/100;
+  openMockPay({title:"🎟 "+esc(ev.name),
+    sub:esc(ev.venue)+" · "+ev.day+" "+ev.time+". 18+ ID at the door. Full refund if the event is cancelled.",
+    lines:[["Ticket",ev.price],["PULSE service fee (10%)",fee]],total:total,
+    back:function(){openPricing("boost");},
+    onDone:function(){
+      var code="TKT-"+Math.random().toString(36).slice(2,7).toUpperCase();
+      state.money.tickets[ev.id]=code;state.rsvps.add(ev.id);buzz(20);renderGrid();
+      moneyDone("🎟 You're in","Ticket <b style=\"color:#8FF4FF;font-family:JetBrains Mono,monospace\">"+code+"</b> for "+esc(ev.name)
+        +". Show it at the door — "+usd(ev.price)+" ticket + "+usd(fee)+" service fee, receipt saved to your bookings.",
+        '<button class="cta" data-close-modal>See you there</button>');
+    }});
+}
+/* ---------- PULSE+ perks ---------- */
+function openWhoTapped(){
+  var fans=PROFILES.filter(function(p){return !p.blocked;}).slice(1,4);
+  var plus=state.money.plus;
+  openModal('<h3>👋 Who tapped you</h3><p class="lede">'
+    +(plus?"These guys tapped you. Tap back to make it mutual — until then, they don't know you saw this."
+          :"3 guys tapped you tonight. PULSE+ reveals who — free Taps stay anonymous until mutual, exactly as promised.")
+    +'</p>'
+    +fans.map(function(p){
+      return '<div class="event" style="margin:9px 0"><div class="ph2" style="flex:0 0 54px;height:64px;border-radius:15px;background-size:600% 300%;'+avatarStyle(p)
+        +(plus?"":";filter:blur(7px)")+'"></div><div style="flex:1;min-width:0"><h4 class="'+(plus?"":"tap-blur")+'">'
+        +esc(p.name)+", "+p.age+'</h4><p>'+distLbl(p)+' · '+onlineLbl(p)+' · ✦ '+aiScore(p).score+'% match</p></div>'
+        +(plus?'<button class="rsvp" data-fan="'+p.id+'">View</button>':"")+'</div>';}).join("")
+    +(plus?'<button class="cta ghost" data-close-modal>Done</button>'
+          :'<button class="cta" id="whoUpgrade">Reveal with PULSE+ · $12.99/mo</button>'
+           +'<button class="cta ghost" data-close-modal>Stay anonymous</button>'));
+  Array.prototype.forEach.call($("modalPanel").querySelectorAll("[data-fan]"),function(b){
+    b.addEventListener("click",function(){closeOverlay("modalOverlay");openProfile(b.getAttribute("data-fan"));});});
+  var wu=$("whoUpgrade");if(wu)wu.addEventListener("click",function(){openPricing("plus");});
+}
+function openTravel(){
+  var cities=["Reno (home)","Las Vegas","Sacramento","San Francisco","Los Angeles","Phoenix","Denver"];
+  var plus=state.money.plus;
+  openModal('<h3>🧳 Travel Mode</h3><p class="lede">'
+    +(plus?"Browse another city before you land — pins, providers, and events there. Your own pin stays home until you arrive."
+          :"See who's out in Vegas, Sac, or SF before you travel. Travel Mode is a PULSE+ perk — your home grid, filters, and safety stay free.")
+    +'</p><div class="row">'
+    +cities.map(function(c){
+      var on=(state.money.travelCity||"Reno (home)")===c;
+      return '<button class="chip'+(on?" on":"")+'" data-city="'+c+'">'+c+'</button>';}).join("")
+    +'</div>'
+    +(plus?"":'<button class="cta" id="travelUpgrade">Unlock Travel Mode · PULSE+</button>')
+    +'<button class="cta ghost" data-close-modal>Done</button>');
+  Array.prototype.forEach.call($("modalPanel").querySelectorAll("[data-city]"),function(b){
+    b.addEventListener("click",function(){
+      var c=b.getAttribute("data-city");
+      if(!plus&&c!=="Reno (home)"){openPricing("plus");return;}
+      state.money.travelCity=c==="Reno (home)"?null:c;
+      $("sheetTitle").textContent=state.money.travelCity?state.money.travelCity+" · Travel Mode":"Nearby now";
+      closeOverlay("modalOverlay");buzz(12);
+      toast(state.money.travelCity?"🧳 Browsing <b>"+esc(c)+"</b> · your pin stays home":"Back home · <b>Reno</b> grid");
+    });});
+  var tu=$("travelUpgrade");if(tu)tu.addEventListener("click",function(){openPricing("plus");});
+}
+function saveFilters(){
+  if(!state.money.plus){openPricing("plus");toast("Saved filters are a <b>PULSE+</b> perk");return;}
+  state.money.savedFilters=JSON.parse(JSON.stringify(state.adv));
+  toast("⚙ Filters saved · re-apply anytime from Pulse control");
+}
+</script>
+<script>
+"use strict";
+/* ===== Booking fee in checkout · earnings gross/fees/net ===== */
+openBooking=function(p){
+  if(state.account==="guest"){openUpgrade("Booking a rubdown");return;}
+  if(!p.rubdown)return;
+  var mins=60,time="Tonight · 10:30 PM";
+  function render(){
+    var price=rubPrice(p,mins),deposit=Math.max(5,Math.round(price*.25)),balance=price-deposit;
+    var f=bookingFee(p,deposit);
+    openModal('<span class="demo-tag">DEMO CHECKOUT · NO REAL CHARGE</span>'
+      +'<h3 style="margin-top:10px">🤲 Book '+esc(p.name)+'</h3>'
+      +'<p class="lede">'+esc(p.rubdown.style)+' rubdown · '+esc(p.rubdown.place)+' · ✓ 18+ '
+      +(p.verified?"age-verified provider":"self-attested — verify in chat")
+      +'. Massage-only bodywork; boundaries agreed in chat, either side can stop anytime.</p>'
+      +'<div class="field"><label>Session length</label><div class="row">'
+      +[45,60,90].map(function(m){return '<button class="chip'+(mins===m?" on pink":"")+'" data-mins="'+m+'">'+m+' min · '+money(rubPrice(p,m))+'</button>';}).join("")+'</div></div>'
+      +'<div class="field"><label>Start time</label><div class="row">'
+      +["Tonight · 9:30 PM","Tonight · 10:30 PM","Tonight · 11:30 PM","Tomorrow · 7:00 PM"].map(function(t){
+        return '<button class="chip'+(time===t?" on":"")+'" data-time="'+t+'">'+t+'</button>';}).join("")+'</div></div>'
+      +'<div class="pay-summary">'
+      +'<div class="pay-row"><span>'+mins+' min '+esc(p.rubdown.style.toLowerCase())+' session</span><b>'+usd(price)+'</b></div>'
+      +'<div class="pay-row"><span>Deposit due now (25%, held safely)</span><b>'+usd(deposit)+'</b></div>'
+      +'<div class="pay-row"><span>Balance due at appointment</span><b>'+usd(balance)+'</b></div>'
+      +(f.freebie
+        ?'<div class="pay-row"><span class="fee-free">PULSE booking fee — first 3 bookings free for new providers</span><b class="fee-free">$0.00</b></div>'
+        :'<div class="pay-row"><span>PULSE booking fee ('+f.rate+'% of deposit, from provider side)</span><b>−'+usd(f.fee)+'</b></div>')
+      +'<div class="pay-row"><span>'+esc(p.name)+' receives from deposit</span><b>'+usd(f.net)+'</b></div>'
+      +'<div class="pay-row total"><span>Due today</span><b>'+usd(deposit)+'</b></div></div>'
+      +'<p class="note" style="margin-top:0">The fee comes out of the provider\'s deposit — you never pay extra. '
+      +(f.plan==="ELITE"?"ELITE providers pay the lower 7% rate.":"Standard rate is 10% of the deposit; ELITE providers pay 7%.")
+      +' First 3 bookings for any new provider are fee-free.</p>'
+      +'<div class="secure-note"><span>🔒</span><span><b>Deposit protection:</b> held until the appointment window, released to '+esc(p.name)
+      +' after check-in. Free cancel 4h+ before = full deposit refund. Provider no-show = automatic refund. Inside 4h, deposit compensates the provider.</span></div>'
+      +'<button class="cta" id="toCheckout">Continue to secure checkout · '+usd(deposit)+'</button>'
+      +'<button class="cta ghost" id="bookChat">Message '+esc(p.name)+' first</button>'
+      +'<p class="note">18+ only. Payers and providers must pass identity verification before real payments launch. No sexual services are sold in PULSE AFTER DARK — rubdowns are massage/bodywork only.</p>');
+    Array.prototype.forEach.call($("modalPanel").querySelectorAll("[data-mins]"),function(b){
+      b.addEventListener("click",function(){mins=+b.getAttribute("data-mins");render();});});
+    Array.prototype.forEach.call($("modalPanel").querySelectorAll("[data-time]"),function(b){
+      b.addEventListener("click",function(){time=b.getAttribute("data-time");render();});});
+    $("toCheckout").addEventListener("click",function(){openCheckout(p,mins,time,price,deposit,balance);});
+    $("bookChat").addEventListener("click",function(){closeOverlay("modalOverlay");openChat(p.id);});
+  }
+  render();
+};
+openCheckout=function(p,mins,time,price,deposit,balance){
+  var f=bookingFee(p,deposit);
+  openModal('<span class="demo-tag">DEMO · MOCK PAYMENT · NOTHING IS CHARGED</span>'
+    +'<h3 style="margin-top:10px">Secure checkout</h3>'
+    +'<p class="lede">'+esc(p.name)+' · '+mins+' min · '+esc(time)+'</p>'
+    +'<div class="pay-summary"><div class="pay-row"><span>Session total</span><b>'+usd(price)+'</b></div>'
+    +'<div class="pay-row"><span>Balance at appointment</span><b>'+usd(balance)+'</b></div>'
+    +(f.freebie
+      ?'<div class="pay-row"><span class="fee-free">PULSE booking fee (first 3 free)</span><b class="fee-free">$0.00</b></div>'
+      :'<div class="pay-row"><span>PULSE booking fee ('+f.rate+'% of deposit)</span><b>−'+usd(f.fee)+'</b></div>')
+    +'<div class="pay-row"><span>Provider receives from deposit</span><b>'+usd(f.net)+'</b></div>'
+    +'<div class="pay-row total"><span>Deposit due now</span><b>'+usd(deposit)+'</b></div></div>'
+    +'<div class="wallet-row"><button class="wallet-btn" id="payApple">Apple Pay</button>'
+    +'<button class="wallet-btn gpay" id="payGoogle">G Pay</button></div>'
+    +'<p class="note" style="text-align:center;margin:2px 0 10px">or pay by card</p>'
+    +'<div class="card-fields"><input type="text" id="payCard" inputmode="numeric" placeholder="4242 4242 4242 4242" aria-label="Card number">'
+    +'<input type="text" id="payExp" placeholder="MM/YY" aria-label="Expiry">'
+    +'<input type="text" id="payCvc" inputmode="numeric" placeholder="CVC" aria-label="CVC"></div>'
+    +'<p class="ob-err" id="payErr"></p>'
+    +'<button class="cta" id="payNow">🔒 Pay '+usd(deposit)+' deposit</button>'
+    +'<div class="secure-note"><span>🛡</span><span>Preview only — card fields never leave this page and no processor is connected. '
+    +'At launch: PCI-compliant processor, KYC/tax setup for providers, deposits held until the appointment window, instant dispute/report on every booking.</span></div>'
+    +'<p class="note">🕶 Discreet billing: statement shows <b style="color:var(--text)">PAD*BOOKING</b> only. '
+    +'⚠ Never pay '+esc(p.name)+' off-app — deposit protection only applies in PULSE AFTER DARK.</p>');
+  function pay(method){
+    if(method==="card"){
+      var num=$("payCard").value.replace(/\D/g,"");
+      if(num.length<12||!$("payExp").value.trim()||$("payCvc").value.trim().length<3){
+        $("payErr").textContent="Enter a demo card (try 4242 4242 4242 4242, any future date, any CVC) — or use a wallet button.";return;
+      }
+    }
+    var btn=$("payNow");btn.disabled=true;btn.textContent="Processing securely…";buzz(14);
+    setTimeout(function(){
+      var code="PLS-"+Math.random().toString(36).slice(2,6).toUpperCase();
+      var booking={code:code,role:"client",with:p.name,style:p.rubdown.style,mins:mins,when:time,
+        place:p.rubdown.place,price:price,deposit:deposit,fee:f.fee,feeRate:f.rate,net:f.net,feeFree:f.freebie,
+        status:"Upcoming",policy:"Free cancel 4h+ before · deposit refunded",method:method};
+      state.bookings.unshift(booking);
+      state.money.ledger.push({what:"Booking fee · "+code,amount:f.fee,method:method});
+      seedChat(p);pushSys(p.id,"🤲 Rubdown booked · "+code+" · "+mins+" min "+time+" · "+usd(deposit)+" deposit held, "+usd(balance)+" due at appointment.");
+      buzz(24);
+      openModal('<div style="text-align:center;padding-top:8px"><div style="font-size:52px">🤲</div>'
+        +'<h3>Booked with '+esc(p.name)+'</h3>'
+        +'<p class="lede">Booking code <b class="code" style="color:#8FF4FF;font-family:JetBrains Mono,monospace">'+code+'</b><br>'
+        +mins+' min · '+esc(time)+' · '+esc(p.rubdown.place)+'</p></div>'
+        +'<div class="pay-summary"><div class="pay-row"><span>Deposit paid (demo)</span><b>'+usd(deposit)+'</b></div>'
+        +(f.freebie?'<div class="pay-row"><span class="fee-free">PULSE booking fee (first 3 free)</span><b class="fee-free">$0.00</b></div>'
+                   :'<div class="pay-row"><span>PULSE booking fee ('+f.rate+'%)</span><b>−'+usd(f.fee)+'</b></div>')
+        +'<div class="pay-row"><span>Provider receives from deposit</span><b>'+usd(f.net)+'</b></div>'
+        +'<div class="pay-row"><span>Due at appointment</span><b>'+usd(balance)+'</b></div>'
+        +'<div class="pay-row"><span>Receipt</span><b>'+code+'-R</b></div></div>'
+        +'<button class="cta" id="confChat">Message '+esc(p.name)+'</button>'
+        +'<button class="cta ghost" id="confBookings">View my bookings</button>');
+      $("confChat").addEventListener("click",function(){closeOverlay("modalOverlay");openChat(p.id);});
+      $("confBookings").addEventListener("click",openBookings);
+      renderRails();
+    },800);
+  }
+  $("payNow").addEventListener("click",function(){pay("card");});
+  $("payApple").addEventListener("click",function(){pay("Apple Pay");});
+  $("payGoogle").addEventListener("click",function(){pay("Google Pay");});
+};
+bookingHTML=function(b,i){
+  var bal=b.price-b.deposit;
+  var fee=(b.fee!=null?b.fee:Math.round(b.deposit*10)/100);
+  var net=(b.net!=null?b.net:Math.round((b.deposit-fee)*100)/100);
+  return '<div class="booking"><span class="status-tag'+(b.status==="Cancelled"?" cancelled":"")+'">'+esc(b.status.toUpperCase())+'</span>'
+    +'<h4>🤲 '+esc(b.style)+' with '+esc(b.with)+'</h4>'
+    +'<p>'+(b.role==="provider"?"You\'re the provider":"You\'re booked")+' · '+b.mins+' min · '+esc(b.when)+'<br>'
+    +esc(b.place)+' · Code <span class="code">'+esc(b.code)+'</span><br>'
+    +'Total '+usd(b.price)+' · Deposit '+(b.role==="provider"?"held for you":"paid")+' '+usd(b.deposit)+' · Balance '+usd(bal)+'<br>'
+    +(b.feeFree||fee===0
+      ?'<span class="fee-free">PULSE fee $0.00 (first 3 bookings free)</span> · '+(b.role==="provider"?"you receive":"provider receives")+' '+usd(net)+' from deposit<br>'
+      :'PULSE fee −'+usd(fee)+' ('+(b.feeRate||10)+'%) · '+(b.role==="provider"?"you receive":"provider receives")+' '+usd(net)+' from deposit<br>')
+    +esc(b.policy)+'</p>'
+    +(b.status==="Upcoming"?'<div class="row" style="margin-top:10px">'
+      +'<button class="chip" data-bk="receipt" data-i="'+i+'">🧾 Receipt</button>'
+      +'<button class="chip" data-bk="reschedule" data-i="'+i+'">Reschedule</button>'
+      +'<button class="chip" data-bk="cancel" data-i="'+i+'" style="color:#FF8FA8">Cancel</button>'
+      +'<button class="chip" data-bk="dispute" data-i="'+i+'" style="color:#FFC94D">⚑ Dispute / report</button></div>':"")
+    +'</div>';
+};
+/* Receipt with fee breakdown */
+var _openBookings2=openBookings;
+openBookings=function(){
+  _openBookings2();
+  Array.prototype.forEach.call($("modalPanel").querySelectorAll('[data-bk="receipt"]'),function(btn){
+    var clone=btn.cloneNode(true);btn.parentNode.replaceChild(clone,btn);
+    clone.addEventListener("click",function(){
+      var b=state.bookings[+clone.getAttribute("data-i")];
+      var fee=(b.fee!=null?b.fee:Math.round(b.deposit*10)/100);
+      var net=(b.net!=null?b.net:Math.round((b.deposit-fee)*100)/100);
+      openModal('<h3>🧾 Receipt '+esc(b.code)+'-R</h3>'
+        +'<div class="pay-summary"><div class="pay-row"><span>'+esc(b.style)+' · '+b.mins+' min with '+esc(b.with)+'</span><b>'+usd(b.price)+'</b></div>'
+        +'<div class="pay-row"><span>Deposit (demo, held)</span><b>'+usd(b.deposit)+'</b></div>'
+        +(fee===0?'<div class="pay-row"><span class="fee-free">PULSE booking fee (first 3 free)</span><b class="fee-free">$0.00</b></div>'
+                 :'<div class="pay-row"><span>PULSE booking fee ('+(b.feeRate||10)+'%)</span><b>−'+usd(fee)+'</b></div>')
+        +'<div class="pay-row"><span>Provider receives from deposit</span><b>'+usd(net)+'</b></div>'
+        +'<div class="pay-row"><span>Balance at appointment</span><b>'+usd(b.price-b.deposit)+'</b></div>'
+        +'<div class="pay-row"><span>When</span><b>'+esc(b.when)+'</b></div>'
+        +'<div class="pay-row"><span>Method</span><b>'+esc(b.method||"Card (demo)")+'</b></div></div>'
+        +'<p class="note">Massage/bodywork only. Mock receipt — no real payment was processed. Discreet descriptor: PAD*BOOKING.</p>'
+        +'<button class="cta" id="rcBack2">Back to bookings</button>');
+      $("rcBack2").addEventListener("click",openBookings);
+    });
+  });
+};
+/* Earnings: gross / fees / net + plan */
+var _openEarnings2=openEarnings;
+openEarnings=function(){
+  _openEarnings2();
+  var panel=$("modalPanel"),extra=document.createElement("div");
+  var f=bookingFee(null,20);
+  var gross=1240,fees=86,net=gross-fees;
+  extra.innerHTML='<div class="pay-summary"><div class="pay-row"><span>Gross booked (demo month)</span><b>'+usd(gross)+'</b></div>'
+    +'<div class="pay-row"><span>PULSE booking fees</span><b>−'+usd(fees)+'</b></div>'
+    +'<div class="pay-row total"><span>Net to you</span><b>'+usd(net)+'</b></div>'
+    +'<div class="pay-row"><span>Your plan · fee rate</span><b>'+state.money.providerPlan+' · '
+    +(f.freebie?'0% (first 3 free · '+state.provider.completed+'/3 used)':f.rate+'% of deposits')+'</b></div>'
+    +'<div class="pay-row"><span>Example $20 deposit</span><b>fee '+usd(f.fee)+' · you keep '+usd(f.net)+'</b></div></div>'
+    +'<div class="row"><button class="chip on amber wide" id="earnPlans">🤲 Provider plans</button>'
+    +'<button class="chip wide" id="earnBoost">🚀 Boost · $4.99</button></div>';
+  var grid=panel.querySelector(".earn-grid");
+  if(grid)panel.insertBefore(extra,grid);else panel.appendChild(extra);
+  $("earnPlans").addEventListener("click",function(){openPricing("provider");});
+  $("earnBoost").addEventListener("click",buyBoost);
+};
+/* Provider setup: plan + fee explainer */
+var _openProviderSetup2=openProviderSetup;
+openProviderSetup=function(){
+  _openProviderSetup2();
+  if(state.account==="guest")return;
+  var panel=$("modalPanel"),extra=document.createElement("div");
+  var f=bookingFee(null,20);
+  extra.innerHTML='<div class="secure-note" style="margin-top:14px"><span>💸</span><span><b>Your plan: '+state.money.providerPlan+'</b> · '
+    +(f.freebie?"first 3 bookings fee-free ("+state.provider.completed+"/3 used), then "+feeRateForPlan(state.money.providerPlan)+"% of deposits."
+               :"booking fee "+f.rate+"% of deposits, shown to clients before they pay.")
+    +' Free = 3 bookings/mo · PRO $29/mo unlimited · ELITE $79/mo with 7% fee.</span></div>'
+    +'<button class="cta ghost" id="setupPlans">Compare provider plans</button>';
+  panel.appendChild(extra);
+  $("setupPlans").addEventListener("click",function(){openPricing("provider");});
+};
+</script>
+<script>
+"use strict";
+/* ===== Events ticketing · Tap limit · entry points · owner revenue ===== */
+state.shop={cart:{},orders:[],subs:[],cat:"All",gift:false,giftTo:"",ageOk:false};
+EVENTS[0].price=0;EVENTS[1].price=15;EVENTS[2].price=25;
+renderEvents=function(){
+  var el=$("eventsRail");if(!el)return;
+  el.innerHTML='<div class="rail-head"><h3>◆ Events & venues tonight</h3><span>free RSVP or ticketed · fee shown upfront</span></div>'
+    +EVENTS.map(function(ev){
+      var on=state.rsvps.has(ev.id),t=state.money.tickets[ev.id];
+      var btn;
+      if(ev.price&&t)btn='<button class="rsvp on" data-ticketview="'+ev.id+'">🎟 '+t+'</button>';
+      else if(ev.price)btn='<button class="rsvp" data-buyticket="'+ev.id+'">🎟 '+usd(ev.price*1.1)+'</button>';
+      else btn='<button class="rsvp'+(on?" on":"")+'" data-rsvp="'+ev.id+'" aria-pressed="'+on+'">'+(on?"✓ Going":"RSVP · Free")+'</button>';
+      return '<div class="event"><div class="when"><span>'+ev.day+'</span><b>'+ev.time+'</b></div>'
+        +'<div class="grow" style="flex:1;min-width:0"><h4>'+esc(ev.name)+'</h4>'
+        +'<p>'+esc(ev.venue)+'<br>'+esc(ev.note)+' · <b style="color:#fff">'+(ev.going+(on?1:0))+' interested</b>'
+        +(ev.price?'<br>Ticket '+usd(ev.price)+' + '+usd(ev.price*.1)+' service fee (10%)':"<br>Free entry · RSVP only")+'</p></div>'
+        +btn+'</div>';
+    }).join("")
+    +'<p class="note" style="text-align:center">Venues are illustrative in this preview. 18+ at the door; meet in public first, use Meet Safe. Ticket refunds in full if an event is cancelled.</p>';
+  Array.prototype.forEach.call(el.querySelectorAll("[data-rsvp]"),function(b){
+    b.addEventListener("click",function(){
+      var id=b.getAttribute("data-rsvp");
+      if(state.rsvps.has(id)){state.rsvps.delete(id);toast("RSVP removed.");}
+      else{state.rsvps.add(id);buzz(14);toast("✓ You're on the list — we'll pulse you when it gets busy.");}
+      renderEvents();
+    });});
+  Array.prototype.forEach.call(el.querySelectorAll("[data-buyticket]"),function(b){
+    b.addEventListener("click",function(){
+      buyTicket(EVENTS.filter(function(x){return x.id===b.getAttribute("data-buyticket");})[0]);});});
+  Array.prototype.forEach.call(el.querySelectorAll("[data-ticketview]"),function(b){
+    b.addEventListener("click",function(){
+      var ev=EVENTS.filter(function(x){return x.id===b.getAttribute("data-ticketview");})[0];
+      openModal('<h3>🎟 Your ticket</h3><p class="lede">'+esc(ev.name)+' · '+ev.day+' '+ev.time+'<br>'+esc(ev.venue)+'</p>'
+        +'<div class="pay-summary"><div class="pay-row"><span>Ticket code</span><b style="font-family:JetBrains Mono,monospace;color:#8FF4FF">'
+        +state.money.tickets[ev.id]+'</b></div>'
+        +'<div class="pay-row"><span>Paid (demo)</span><b>'+usd(ev.price*1.1)+' incl. 10% fee</b></div></div>'
+        +'<p class="note">Show the code at the door. 18+ ID required. Full refund if the event is cancelled.</p>'
+        +'<button class="cta" data-close-modal>Done</button>');
+    });});
+};
+/* Free Taps are generous (10/day); PULSE+ = unlimited. Safety never gated. */
+var _sendTap=sendTap;
+sendTap=function(id){
+  if(state.account!=="guest"&&!state.tapped.has(id)&&!state.money.plus&&state.money.tapCount>=10){
+    toast("👋 That's 10 free Taps today — <b>PULSE+</b> makes them unlimited");
+    openPricing("plus");return;
+  }
+  var before=state.tapped.size;
+  _sendTap(id);
+  if(state.tapped.size>before)state.money.tapCount++;
+};
+/* Travel Mode title survives grid re-renders */
+var _renderGrid2=renderGrid;
+renderGrid=function(){
+  _renderGrid2();
+  if(state.money.travelCity&&state.filter==="all")
+    $("sheetTitle").textContent=state.money.travelCity+" · Travel Mode";
+};
+/* Money + Shop card in the rails */
+var _renderRails3=renderRails;
+renderRails=function(){
+  _renderRails3();
+  var el=$("rails");if(!el)return;
+  var m=state.money,left=boostLeftMins();
+  var cartN=Object.keys(state.shop.cart).reduce(function(s,k){return s+state.shop.cart[k].qty;},0);
+  var card=document.createElement("div");
+  card.className="money-card";
+  card.innerHTML='<div class="hub-row"><div class="grow"><h3>💸 PULSE+ · Boosts · Shop</h3>'
+    +'<p class="hub-sub">Safety & filters stay free forever. Optional extras: '
+    +(m.plus?"<b style='color:#9FF5D2'>PULSE+ active</b>":"PULSE+ $12.99/mo")
+    +' · '+(left>0?"<b style='color:#FFD98A'>Boost live "+left+" min</b>":"Boost $4.99/hr")
+    +' · Provider '+m.providerPlan
+    +(cartN?' · <b style="color:#8FF4FF">Cart: '+cartN+' item'+(cartN>1?"s":"")+"</b>":"")+'</p></div>'
+    +'<span class="live-pill">USD</span></div>'
+    +'<div class="hub-actions money-actions" style="margin-top:12px">'
+    +'<button id="railPlus"><b>✦ '+(m.plus?"Manage PULSE+":"Go PULSE+")+'</b><span>Unlimited Taps · Travel Mode</span></button>'
+    +'<button id="railShop"><b>🛍 Shop</b><span>Jocks · lube · safer sex · merch</span></button>'
+    +'<button id="railBoost"><b>🚀 '+(left>0?"Extend boost":"Boost me")+'</b><span>$4.99 · 1 hr · Sponsored</span></button>'
+    +'<button id="railPlans"><b>🤲 Provider plans</b><span>Free · PRO $29 · ELITE $79</span></button>'
+    +'</div>';
+  el.insertBefore(card,el.children[2]||null);
+  $("railPlus").addEventListener("click",function(){openPricing("plus");});
+  $("railShop").addEventListener("click",function(){openShop();});
+  $("railBoost").addEventListener("click",buyBoost);
+  $("railPlans").addEventListener("click",function(){openPricing("provider");});
+};
+/* Pulse control: money, shop, owner */
+var _openPulseControl2=openPulseControl;
+openPulseControl=function(){
+  _openPulseControl2();
+  var panel=$("modalPanel"),wrap=document.createElement("div");
+  var m=state.money,left=boostLeftMins();
+  wrap.innerHTML='<div class="field"><label>💸 Money & shop</label>'
+    +'<p class="note" style="margin:0 0 10px">'
+    +(m.plus?"✦ PULSE+ active ("+(m.plusPlan==="annual"?"$79/yr":"$12.99/mo")+")"+(m.plusCancelled?" · cancels at period end":""):"Free plan · 10 Taps/day ("+m.tapCount+" used)")
+    +' · Provider: '+m.providerPlan
+    +(left>0?' · 🚀 Boost live '+left+' min':"")
+    +(m.travelCity?' · 🧳 Browsing '+esc(m.travelCity):"")
+    +'<br>Safety, blocking, incognito, filters & AI reply odds: <b style="color:#9FF5D2">free forever</b>.</p>'
+    +'<div class="row"><button class="chip on amber wide" id="pcPricing">✦ Pricing & plans</button>'
+    +'<button class="chip wide" id="pcShop">🛍 Shop</button></div>'
+    +'<div class="row" style="margin-top:9px"><button class="chip wide" id="pcBoost">🚀 Boost $4.99</button>'
+    +'<button class="chip wide" id="pcWho">👋 Who tapped me</button>'
+    +'<button class="chip wide" id="pcTravel">🧳 Travel Mode</button></div>'
+    +(m.savedFilters?'<div class="row" style="margin-top:9px"><button class="chip wide" id="pcApplyFilters">⚙ Apply saved filters</button></div>':"")
+    +'<button class="cta ghost" id="pcOwner">👑 Owner revenue dashboard (demo)</button></div>';
+  panel.appendChild(wrap);
+  $("pcPricing").addEventListener("click",function(){openPricing("plus");});
+  $("pcShop").addEventListener("click",function(){openShop();});
+  $("pcBoost").addEventListener("click",buyBoost);
+  $("pcWho").addEventListener("click",openWhoTapped);
+  $("pcTravel").addEventListener("click",openTravel);
+  $("pcOwner").addEventListener("click",openOwner);
+  var af=$("pcApplyFilters");
+  if(af)af.addEventListener("click",function(){
+    state.adv=JSON.parse(JSON.stringify(m.savedFilters));
+    closeOverlay("modalOverlay");renderFilters();renderMap();renderGrid();
+    toast("⚙ Saved filters applied");});
+};
+/* Header entry points + welcome chip */
+function updateMoneyUI(){
+  var b=$("plusBtn");
+  if(b)b.innerHTML=state.money.plus?'✦<span class="lbl">PULSE+ ✓</span>':'✦<span class="lbl">PULSE+</span>';
+}
+(function(){
+  var header=document.querySelector("header"),safety=$("safetyBtn");
+  var plus=document.createElement("button");
+  plus.className="head-btn";plus.id="plusBtn";plus.setAttribute("aria-label","PULSE+ pricing");
+  plus.innerHTML='✦<span class="lbl">PULSE+</span>';
+  plus.addEventListener("click",function(){openPricing("plus");});
+  header.insertBefore(plus,safety);
+  var shop=document.createElement("button");
+  shop.className="head-btn";shop.id="shopBtn";shop.setAttribute("aria-label","Shop");
+  shop.innerHTML='🛍<span class="lbl">Shop</span>';
+  shop.addEventListener("click",function(){openShop();});
+  header.insertBefore(shop,safety);
+  var feats=document.querySelector(".w-feats");
+  if(feats){
+    var s=document.createElement("span");
+    s.innerHTML='🛡 Safety free forever · <span class="a">✦ PULSE+ optional</span> · 🛍 Discreet shop';
+    feats.appendChild(s);
+  }
+  updateMoneyUI();
+})();
+/* ---------- Owner revenue dashboard (demo numbers + calculator) ---------- */
+function openOwner(){
+  var calc={users:5000,conv:3,bookings:600,deposit:22,shopOrders:180};
+  function render(){
+    var plusSubs=Math.round(calc.users*calc.conv/100);
+    var plusMRR=plusSubs*11.20; /* blended monthly/annual */
+    var providerMRR=Math.round(calc.bookings/9)*29+Math.round(calc.bookings/40)*79;
+    var bookingFees=calc.bookings*calc.deposit*0.095;
+    var boosts=calc.users*0.02*4.99;
+    var events=calc.users*0.01*22*0.10;
+    var shopRev=calc.shopOrders*38,shopMargin=shopRev*0.45;
+    var total=plusMRR+providerMRR+bookingFees+boosts+events+shopMargin;
+    var gmv=calc.bookings*calc.deposit*4+shopRev; /* session value + shop */
+    var take=gmv?total/gmv*100:0;
+    var sessionLedger=state.money.ledger.reduce(function(s,l){return s+l.amount;},0);
+    openModal('<span class="demo-tag">OWNER VIEW · DEMO NUMBERS</span>'
+      +'<h3 style="margin-top:10px">👑 Revenue dashboard</h3>'
+      +'<p class="lede">How PULSE makes money without paywalling safety: subscriptions, booking fees, boosts, event fees, and shop margin. '
+      +'Drag the sliders — projections are illustrative, not a promise.</p>'
+      +'<div class="earn-grid">'
+      +'<div><small>Projected / month</small><b>'+usd(total)+'</b></div>'
+      +'<div><small>Subscription MRR</small><b>'+usd(plusMRR+providerMRR)+'</b></div>'
+      +'<div><small>Booking volume / mo</small><b>'+calc.bookings.toLocaleString()+'</b></div>'
+      +'<div><small>Blended take rate</small><b>'+take.toFixed(1)+'%</b></div></div>'
+      +'<div class="owner-bars" aria-hidden="true">'
+      +[22,30,28,42,55,64,78,92].map(function(h){return '<i style="height:'+h+'%"></i>';}).join("")+'</div>'
+      +'<div class="wave-meta"><span>Demo trend · 8 months</span><span class="peak">This session (mock): '+usd(sessionLedger)+'</span></div>'
+      +'<div class="pay-summary" style="margin-top:13px">'
+      +'<div class="pay-row"><span>✦ PULSE+ ('+plusSubs.toLocaleString()+' subs · blended)</span><b>'+usd(plusMRR)+'</b></div>'
+      +'<div class="pay-row"><span>🤲 Provider plans (PRO/ELITE mix)</span><b>'+usd(providerMRR)+'</b></div>'
+      +'<div class="pay-row"><span>💸 Booking fees (~9.5% of deposits)</span><b>'+usd(bookingFees)+'</b></div>'
+      +'<div class="pay-row"><span>🚀 Boosts (2% of users/mo)</span><b>'+usd(boosts)+'</b></div>'
+      +'<div class="pay-row"><span>🎟 Event service fees (10%)</span><b>'+usd(events)+'</b></div>'
+      +'<div class="pay-row"><span>🛍 Shop margin (45% of '+usd(shopRev)+' sales)</span><b>'+usd(shopMargin)+'</b></div>'
+      +'<div class="pay-row total"><span>Total projected</span><b>'+usd(total)+'/mo</b></div></div>'
+      +'<div class="field"><label>Monthly active users <output>'+calc.users.toLocaleString()+'</output></label>'
+      +'<input type="range" id="owUsers" min="500" max="50000" step="500" value="'+calc.users+'"></div>'
+      +'<div class="field"><label>PULSE+ conversion <output>'+calc.conv+'%</output></label>'
+      +'<input type="range" id="owConv" min="0.5" max="8" step="0.5" value="'+calc.conv+'"></div>'
+      +'<div class="field"><label>Rubdown bookings / month <output>'+calc.bookings.toLocaleString()+'</output></label>'
+      +'<input type="range" id="owBookings" min="0" max="5000" step="50" value="'+calc.bookings+'"></div>'
+      +'<div class="field"><label>Average deposit <output>'+usd(calc.deposit)+'</output></label>'
+      +'<input type="range" id="owDeposit" min="10" max="60" step="1" value="'+calc.deposit+'"></div>'
+      +'<div class="field"><label>Shop orders / month <output>'+calc.shopOrders+'</output></label>'
+      +'<input type="range" id="owShop" min="0" max="2000" step="20" value="'+calc.shopOrders+'"></div>'
+      +'<p class="note">Assumptions shown in each line. Real launch needs a payment processor, provider KYC/tax, '
+      +'age verification, and massage-only terms for bodywork. Safety features are excluded from monetization by design.</p>'
+      +'<div class="row"><button class="chip wide" id="owPricing">✦ Pricing</button>'
+      +'<button class="chip wide" id="owShopBtn">🛍 Shop</button>'
+      +'<button class="chip wide" id="owEarn">🤲 Provider earnings</button></div>');
+    [["owUsers","users"],["owConv","conv"],["owBookings","bookings"],["owDeposit","deposit"],["owShop","shopOrders"]]
+    .forEach(function(pair){
+      $(pair[0]).addEventListener("input",function(e){calc[pair[1]]=+e.target.value;render();});
+    });
+    $("owPricing").addEventListener("click",function(){openPricing("plus");});
+    $("owShopBtn").addEventListener("click",function(){openShop();});
+    $("owEarn").addEventListener("click",openEarnings);
+  }
+  render();
+}
+renderGrid();
+</script>
+<script>
+"use strict";
+/* ===== SHOP · discreet products, bundles, subscriptions, gifting (mock) ===== */
+var SHOP_CATS=["All","Jocks & Underwear","Lube & Care","Safer Sex","Toys","Apparel","PULSE Merch","Bundles"];
+var PRODUCTS=[
+ {id:"jock1",cat:"Jocks & Underwear",name:"PULSE Mesh Jock",sub:"Breathable mesh · contoured pouch",price:28,was:36,icon:"🩲",grad:"linear-gradient(150deg,#4A154B,#FF2E88)",rating:4.8,reviews:412,sizes:["S","M","L","XL"],colors:["Black","Cyan","Pink"]},
+ {id:"brief1",cat:"Jocks & Underwear",name:"After Dark Brief",sub:"Modal blend · low-rise fit",price:24,icon:"🩳",grad:"linear-gradient(150deg,#0B3B4D,#00E5FF)",rating:4.7,reviews:286,sizes:["S","M","L","XL"],colors:["Black","Navy","White"]},
+ {id:"lube1",cat:"Lube & Care",name:"Silk Water-Based Lube 250ml",sub:"Fragrance-free · toy-safe · easy-clean",price:18,icon:"💧",grad:"linear-gradient(150deg,#0E5A6B,#00F59B)",rating:4.9,reviews:1034,sub:true},
+ {id:"lube2",cat:"Lube & Care",name:"Long-Last Silicone Lube 100ml",sub:"A little goes a long way · shower-friendly",price:22,icon:"✨",grad:"linear-gradient(150deg,#23235C,#8B7CFF)",rating:4.8,reviews:640,sub:true},
+ {id:"care1",cat:"Lube & Care",name:"Toy Cleaner Spray 150ml",sub:"Gentle daily cleaner for toys & gear",price:14,icon:"🧴",grad:"linear-gradient(150deg,#14532D,#00E676)",rating:4.7,reviews:318,sub:true},
+ {id:"cond1",cat:"Safer Sex",name:"Ultra-Thin Condoms · 24 pack",sub:"Latex · lubricated · discreet tin",price:19,icon:"🛡",grad:"linear-gradient(150deg,#0B3B4D,#38BDF8)",rating:4.8,reviews:892,sub:true},
+ {id:"cond2",cat:"Safer Sex",name:"Non-Latex Condoms · 12 pack",sub:"For latex sensitivity · lubricated",price:21,icon:"🌿",grad:"linear-gradient(150deg,#123524,#4ADE80)",rating:4.6,reviews:274,sub:true},
+ {id:"toy1",cat:"Toys",name:"Pulse Wand Mini",sub:"Rechargeable · 8 modes · body-safe silicone",price:59,was:79,icon:"🪄",grad:"linear-gradient(150deg,#3B1050,#C084FC)",rating:4.9,reviews:517,colors:["Black","Violet"]},
+ {id:"toy2",cat:"Toys",name:"Flex Ring Duo",sub:"Soft stretch · rechargeable · waterproof",price:45,icon:"⭕",grad:"linear-gradient(150deg,#5C1A1A,#FF7A59)",rating:4.7,reviews:203,colors:["Black","Red"]},
+ {id:"harness1",cat:"Apparel",name:"Night Harness",sub:"Vegan leather · adjustable straps",price:68,icon:"🎽",grad:"linear-gradient(150deg,#1B1E2A,#5E6779)",rating:4.8,reviews:159,sizes:["S/M","L/XL"],colors:["Black","Brown"]},
+ {id:"tee1",cat:"Apparel",name:"After Dark Tank",sub:"Soft jersey · heartbeat chest print",price:34,icon:"👕",grad:"linear-gradient(150deg,#10121A,#FF2E88)",rating:4.6,reviews:98,sizes:["S","M","L","XL","2XL"],colors:["Black","White"]},
+ {id:"merch1",cat:"PULSE Merch",name:"PULSE Hoodie",sub:"Heavyweight fleece · glow-thread logo",price:64,was:78,icon:"🧥",grad:"linear-gradient(150deg,#0A0B0E,#00E5FF)",rating:4.9,reviews:341,sizes:["S","M","L","XL","2XL"],colors:["Black","Charcoal"]},
+ {id:"merch2",cat:"PULSE Merch",name:"PULSE Cap",sub:"Embroidered pulse line · adjustable",price:29,icon:"🧢",grad:"linear-gradient(150deg,#14161D,#FFC94D)",rating:4.7,reviews:176,colors:["Black","Pink"]},
+ {id:"giftcard",cat:"PULSE Merch",name:"PULSE Gift Card",sub:"For PULSE+, boosts, bookings or shop · never expires",price:25,icon:"🎁",grad:"linear-gradient(150deg,#5C3A00,#FFAB00)",rating:5.0,reviews:88,amounts:[25,50,100]},
+ {id:"kit1",cat:"Bundles",name:"Date-Night Kit",sub:"Lube 250ml + 12 condoms + toy cleaner + 2 jocks",price:49,was:76,icon:"🌙",grad:"linear-gradient(150deg,#4A154B,#FF7A3D)",rating:4.9,reviews:429,sizes:["S","M","L","XL"],deal:"SAVE 36%"},
+ {id:"kit2",cat:"Bundles",name:"Provider Kit",sub:"Massage oil, towels ×4, cleaner, booking cards — for rubdown pros",price:79,was:110,icon:"🤲",grad:"linear-gradient(150deg,#5C3A00,#00F59B)",rating:4.8,reviews:137,deal:"SAVE 28%"}
+];
+function prodById(id){return PRODUCTS.filter(function(p){return p.id===id;})[0];}
+function cartCount(){return Object.keys(state.shop.cart).reduce(function(s,k){return s+state.shop.cart[k].qty;},0);}
+function cartSubtotal(){return Object.keys(state.shop.cart).reduce(function(s,k){
+  var l=state.shop.cart[k];return s+l.price*l.qty;},0);}
+function shopStars(r){return "★★★★★".slice(0,Math.round(r))+" "+r.toFixed(1);}
+function openShop(cat){
+  if(cat)state.shop.cat=cat;
+  var c=state.shop.cat;
+  var list=PRODUCTS.filter(function(p){return c==="All"||p.cat===c;});
+  var n=cartCount();
+  openModal('<span class="demo-tag">SHOP · 18+ ONLY · MOCK CHECKOUT</span>'
+    +'<h3 style="margin-top:10px">🛍 PULSE Shop</h3>'
+    +'<div class="free-forever"><span style="font-size:20px">📦</span><span><b>Discreet, always.</b> '
+    +'Plain unmarked packaging, neutral billing descriptor <b>PAD*SHOP</b>, no product names on the box or statement. '
+    +'Adults 18+ only. No medical claims — just quality gear, honestly priced in USD.</span></div>'
+    +'<div class="shop-cats">'+SHOP_CATS.map(function(x){
+      return '<button class="chip'+(c===x?" on":"")+'" data-shopcat="'+x+'">'+x+'</button>';}).join("")+'</div>'
+    +'<div class="prod-grid">'+list.map(function(p){
+      return '<div class="prod"><div class="tile" style="background:'+p.grad+'"><span class="disc">📦 DISCREET</span>'
+        +(p.deal?'<span class="deal">'+p.deal+'</span>':p.was?'<span class="deal">SAVE '+usd(p.was-p.price)+'</span>':"")
+        +p.icon+'</div><div class="info"><h4>'+esc(p.name)+'</h4><div class="sub">'+esc(p.sub)+'</div>'
+        +'<div class="rate">'+shopStars(p.rating)+' <span style="color:var(--dim)">('+p.reviews+')</span></div>'
+        +((p.sizes||p.colors||p.amounts)?'<div class="opts">'
+          +(p.amounts?'<select data-opt="amount" data-pid="'+p.id+'" aria-label="Gift card amount">'
+              +p.amounts.map(function(a){return '<option value="'+a+'">'+usd(a)+'</option>';}).join("")+'</select>':"")
+          +(p.sizes?'<select data-opt="size" data-pid="'+p.id+'" aria-label="Size">'
+              +p.sizes.map(function(s){return '<option'+(s==="M"?" selected":"")+'>'+s+'</option>';}).join("")+'</select>':"")
+          +(p.colors?'<select data-opt="color" data-pid="'+p.id+'" aria-label="Color">'
+              +p.colors.map(function(s){return '<option>'+s+'</option>';}).join("")+'</select>':"")
+          +'</div>':"")
+        +'<div class="price-row"><span class="price">'+usd(p.price)+'</span>'
+        +(p.was?'<span class="was">'+usd(p.was)+'</span>':"")+'</div>'
+        +'<button class="add" data-add="'+p.id+'">Add to cart</button>'
+        +(p.sub===true?'<button class="sub-btn" data-subscribe="'+p.id+'">↻ Subscribe · save 15%</button>':"")
+        +'</div></div>';}).join("")+'</div>'
+    +'<button class="cta" id="shopCartBtn">🛒 Cart'+(n?" · "+n+" item"+(n>1?"s":"")+" · "+usd(cartSubtotal()):" · empty")+'</button>'
+    +'<div class="row"><button class="chip wide" id="shopOrders">📦 My orders & tracking</button>'
+    +'<button class="chip wide" id="shopReturns">↩ Returns policy</button></div>'
+    +'<p class="note">Free discreet shipping over $50 · otherwise $4.95. Unopened items returnable within 30 days. '
+    +'Subscriptions: 15% off, skip/pause/cancel anytime, reminder before every shipment — no trap renewals.</p>');
+  Array.prototype.forEach.call($("modalPanel").querySelectorAll("[data-shopcat]"),function(b){
+    b.addEventListener("click",function(){openShop(b.getAttribute("data-shopcat"));});});
+  Array.prototype.forEach.call($("modalPanel").querySelectorAll("[data-add]"),function(b){
+    b.addEventListener("click",function(){addToCart(b.getAttribute("data-add"));});});
+  Array.prototype.forEach.call($("modalPanel").querySelectorAll("[data-subscribe]"),function(b){
+    b.addEventListener("click",function(){openSubscribe(b.getAttribute("data-subscribe"));});});
+  $("shopCartBtn").addEventListener("click",openCart);
+  $("shopOrders").addEventListener("click",openOrders);
+  $("shopReturns").addEventListener("click",openReturns);
+}
+function selectedOpt(pid,kind){
+  var el=$("modalPanel").querySelector('select[data-opt="'+kind+'"][data-pid="'+pid+'"]');
+  return el?el.value:"";
+}
+function addToCart(pid){
+  var p=prodById(pid);if(!p)return;
+  var size=selectedOpt(pid,"size"),color=selectedOpt(pid,"color"),amount=selectedOpt(pid,"amount");
+  var price=amount?+amount:p.price;
+  var variant=[size,color,amount?usd(+amount):""].filter(Boolean).join(" · ");
+  var key=pid+"|"+variant;
+  if(state.shop.cart[key])state.shop.cart[key].qty++;
+  else state.shop.cart[key]={pid:pid,name:p.name,icon:p.icon,grad:p.grad,price:price,variant:variant,qty:1};
+  buzz(14);toast("🛍 Added <b>"+esc(p.name)+"</b>"+(variant?" · "+esc(variant):"")+" · cart "+usd(cartSubtotal()));
+  openShop();
+}
+function openCart(){
+  var keys=Object.keys(state.shop.cart);
+  if(!keys.length){
+    openModal('<h3>🛒 Your cart</h3><p class="lede">Empty — for now. Jocks, lube, safer-sex supplies, toys, apparel and PULSE merch, all in plain packaging.</p>'
+      +'<button class="cta" id="cartShop">Browse the shop</button>');
+    $("cartShop").addEventListener("click",function(){openShop();});return;
+  }
+  var sub=cartSubtotal(),ship=sub>=50?0:4.95,total=Math.round((sub+ship)*100)/100;
+  var gift=state.shop.gift;
+  openModal('<span class="demo-tag">CART · DISCREET PACKAGING</span>'
+    +'<h3 style="margin-top:10px">🛒 Your cart</h3>'
+    +keys.map(function(k){
+      var l=state.shop.cart[k];
+      return '<div class="cart-line"><div class="tile" style="background:'+l.grad+'">'+l.icon+'</div>'
+        +'<div style="flex:1;min-width:0"><b>'+esc(l.name)+'</b>'
+        +(l.variant?'<div style="color:var(--muted);font-size:12.5px">'+esc(l.variant)+'</div>':"")
+        +'<div style="color:var(--muted);font-size:13px">'+usd(l.price)+' each</div></div>'
+        +'<div class="qty"><button data-dec="'+esc(k)+'" aria-label="Decrease">−</button><b>'+l.qty+'</b>'
+        +'<button data-inc="'+esc(k)+'" aria-label="Increase">+</button></div>'
+        +'<b style="min-width:64px;text-align:right">'+usd(l.price*l.qty)+'</b></div>';}).join("")
+    +'<div class="pay-summary"><div class="pay-row"><span>Subtotal</span><b>'+usd(sub)+'</b></div>'
+    +'<div class="pay-row"><span>Discreet shipping'+(ship===0?" (free over $50)":"")+'</span><b>'+(ship===0?"FREE":usd(ship))+'</b></div>'
+    +'<div class="pay-row total"><span>Total (USD)</span><b>'+usd(total)+'</b></div></div>'
+    +'<div class="row"><button class="chip'+(gift?" on pink":"")+' wide" id="giftToggle">🎁 '+(gift?"Gifting discreetly ✓":"Gift this discreetly")+'</button></div>'
+    +(gift?'<div class="field"><label>Send to (PULSE user)</label><select id="giftTo">'
+        +PROFILES.slice(0,8).map(function(p){return '<option'+(state.shop.giftTo===p.name?" selected":"")+'>'+esc(p.name)+'</option>';}).join("")
+        +'</select><p class="note">They get a discreet “someone sent you a gift” note — plain box, no prices, your name only if you add it below.</p>'
+        +'<input type="text" id="giftNote" placeholder="Optional note (anonymous if blank)" maxlength="120"></div>':"")
+    +'<div class="row" style="margin-top:12px"><button class="chip'+(state.shop.ageOk?" on green":"")+' wide" id="ageToggle">'
+    +(state.shop.ageOk?"✓ I'm 18+ — age verified for checkout":"Confirm I'm 18+ for checkout")+'</button></div>'
+    +'<button class="cta" id="cartCheckout">🔒 Checkout · '+usd(total)+'</button>'
+    +'<button class="cta ghost" id="cartBack">Keep shopping</button>'
+    +'<p class="note">Plain unmarked box · billing descriptor <b style="color:var(--text)">PAD*SHOP</b> · 18+ only · '
+    +'unopened returns within 30 days. Mock checkout — nothing is charged.</p>');
+  Array.prototype.forEach.call($("modalPanel").querySelectorAll("[data-inc]"),function(b){
+    b.addEventListener("click",function(){state.shop.cart[b.getAttribute("data-inc")].qty++;openCart();});});
+  Array.prototype.forEach.call($("modalPanel").querySelectorAll("[data-dec]"),function(b){
+    b.addEventListener("click",function(){
+      var k=b.getAttribute("data-dec");
+      state.shop.cart[k].qty--;if(state.shop.cart[k].qty<1)delete state.shop.cart[k];
+      openCart();});});
+  $("giftToggle").addEventListener("click",function(){state.shop.gift=!state.shop.gift;openCart();});
+  $("ageToggle").addEventListener("click",function(){state.shop.ageOk=!state.shop.ageOk;openCart();});
+  $("cartBack").addEventListener("click",function(){openShop();});
+  $("cartCheckout").addEventListener("click",function(){
+    if(!state.shop.ageOk){toast("Confirm <b>18+</b> to check out — shop is adults only");return;}
+    if(!requireAccount("Shop checkout"))return;
+    var gt=$("giftTo");if(gt)state.shop.giftTo=gt.value;
+    var noteEl=$("giftNote");var note=noteEl?noteEl.value.trim():"";
+    var lines=keys.map(function(k){var l=state.shop.cart[k];
+      return [esc(l.name)+(l.variant?" · "+esc(l.variant):"")+" × "+l.qty,Math.round(l.price*l.qty*100)/100];});
+    lines.push(["Discreet shipping",ship]);
+    openMockPay({title:"🛍 PULSE Shop checkout",
+      sub:"Plain unmarked packaging · descriptor PAD*SHOP · 18+ verified"
+        +(state.shop.gift?" · 🎁 gifted discreetly to "+esc(state.shop.giftTo||"a PULSE user"):"")+".",
+      lines:lines,total:total,back:openCart,
+      onDone:function(){
+        var code="ORD-"+Math.random().toString(36).slice(2,7).toUpperCase();
+        state.shop.orders.unshift({code:code,total:total,items:cartCount(),
+          gift:state.shop.gift?state.shop.giftTo:null,note:note,step:1,when:"Just now"});
+        state.money.ledger.push({what:"Shop order "+code+" (margin ~45%)",amount:Math.round(total*.45*100)/100,method:"shop"});
+        state.shop.cart={};state.shop.gift=false;buzz(24);renderGrid();
+        moneyDone("📦 Order placed","Order <b style=\"color:#8FF4FF;font-family:JetBrains Mono,monospace\">"+code+"</b> · "+usd(total)
+          +" · plain box, PAD*SHOP on the statement. Tracking is in My orders.",
+          '<button class="cta" id="doneOrders">📦 Track my order</button>'
+          +'<button class="cta ghost" data-close-modal>Done</button>');
+        $("doneOrders").addEventListener("click",openOrders);
+      }});
+  });
+}
+function openSubscribe(pid){
+  var p=prodById(pid);if(!p)return;
+  var every=30;
+  function render(){
+    var price=Math.round(p.price*.85*100)/100;
+    openModal('<span class="demo-tag">SUBSCRIPTION · SAVE 15% · CANCEL ANYTIME</span>'
+      +'<h3 style="margin-top:10px">↻ '+esc(p.name)+'</h3>'
+      +'<p class="lede">Never run out mid-night again. '+usd(price)+' per delivery (was '+usd(p.price)+'), '
+      +'plain packaging, reminder 3 days before every shipment. Skip, pause, or cancel in two taps — no trap renewals.</p>'
+      +'<div class="field"><label>Deliver every</label><div class="row">'
+      +[30,60,90].map(function(d){return '<button class="chip'+(every===d?" on":"")+'" data-every="'+d+'">'+d+' days</button>';}).join("")
+      +'</div></div>'
+      +'<button class="cta" id="subGo">Start subscription · '+usd(price)+' first delivery</button>'
+      +'<button class="cta ghost" id="subBack">Back to shop</button>');
+    Array.prototype.forEach.call($("modalPanel").querySelectorAll("[data-every]"),function(b){
+      b.addEventListener("click",function(){every=+b.getAttribute("data-every");render();});});
+    $("subBack").addEventListener("click",function(){openShop();});
+    $("subGo").addEventListener("click",function(){
+      if(!requireAccount("Subscriptions"))return;
+      openMockPay({title:"↻ "+esc(p.name)+" subscription",
+        sub:"Every "+every+" days · 15% off · plain packaging · PAD*SHOP descriptor · cancel anytime.",
+        lines:[[esc(p.name)+" · first delivery",price],["Discreet shipping",price>=50?0:4.95]],
+        total:Math.round((price+(price>=50?0:4.95))*100)/100,
+        back:render,
+        onDone:function(){
+          state.shop.subs.unshift({name:p.name,every:every,price:price});
+          buzz(20);
+          moneyDone("↻ Subscription on",esc(p.name)+" every "+every+" days at "+usd(price)+". We'll remind you before each shipment.",
+            '<button class="cta" id="subOrders">📦 My orders & subscriptions</button>'
+            +'<button class="cta ghost" data-close-modal>Done</button>');
+          $("subOrders").addEventListener("click",openOrders);
+        }});
+    });
+  }
+  render();
+}
+function openOrders(){
+  var orders=state.shop.orders,subs=state.shop.subs;
+  openModal('<h3>📦 My orders & subscriptions</h3>'
+    +(orders.length?orders.map(function(o){
+      var steps=["Ordered","Packed discreetly","Shipped","Delivered"];
+      return '<div class="booking"><span class="status-tag">'+steps[o.step].toUpperCase()+'</span>'
+        +'<h4>'+o.code+'</h4><p>'+o.items+' item'+(o.items>1?"s":"")+' · '+usd(o.total)+' · '+esc(o.when)
+        +(o.gift?'<br>🎁 Gifted discreetly to '+esc(o.gift):"")+'</p>'
+        +'<div class="track">'+steps.map(function(s,i){
+          return '<div class="'+(i<=o.step?"done":"")+'">'+s+'</div>';}).join("")+'</div></div>';}).join("")
+      :'<p class="lede">No orders yet. Everything ships in a plain unmarked box with a neutral PAD*SHOP billing descriptor.</p>')
+    +(subs.length?'<h4 style="margin:16px 0 6px">↻ Active subscriptions</h4>'
+      +subs.map(function(s,i){
+        return '<div class="pay-row"><span>'+esc(s.name)+' · every '+s.every+' days</span><b>'+usd(s.price)+'</b>'
+          +'<button class="chip" data-cancelsub="'+i+'">Cancel</button></div>';}).join(""):"")
+    +'<button class="cta" id="ordersShop">🛍 Shop</button>'
+    +'<button class="cta ghost" id="ordersReturns">↩ Returns policy</button>');
+  Array.prototype.forEach.call($("modalPanel").querySelectorAll("[data-cancelsub]"),function(b){
+    b.addEventListener("click",function(){
+      var s=state.shop.subs.splice(+b.getAttribute("data-cancelsub"),1)[0];
+      toast("Subscription cancelled · <b>"+esc(s.name)+"</b> · no further charges");openOrders();});});
+  $("ordersShop").addEventListener("click",function(){openShop();});
+  $("ordersReturns").addEventListener("click",openReturns);
+}
+function openReturns(){
+  openModal('<h3>↩ Returns & discreet shipping</h3>'
+    +'<div class="safety-sec"><h4>📦 Packaging & billing</h4>'
+    +'<p>Every order ships in a plain, unmarked box with a neutral return label. Your statement shows <b style="color:var(--text)">PAD*SHOP</b> — never product names.</p></div>'
+    +'<div class="safety-sec"><h4>↩ 30-day unopened returns</h4>'
+    +'<p>Unopened, sealed items can be returned within 30 days for a full refund to the original payment method. '
+    +'For hygiene and safety, opened intimate products can\'t be returned — if something arrives damaged or defective, we replace or refund it, no questions.</p></div>'
+    +'<div class="safety-sec"><h4>🔞 18+ only</h4>'
+    +'<p>The shop is for adults. Checkout requires 18+ confirmation, and delivery may require adult signature where local law requires it. '
+    +'We make no medical claims about any product.</p></div>'
+    +'<div class="safety-sec"><h4>🎁 Gifting</h4>'
+    +'<p>Gift orders arrive in the same plain box with no prices inside. Your name is included only if you write it in the note.</p></div>'
+    +'<button class="cta" id="retShop">🛍 Back to shop</button>');
+  $("retShop").addEventListener("click",function(){openShop();});
+}
+renderGrid();
+</script>
+<script>
+"use strict";
+/* ===== EVENTS MARKETPLACE · gay nightlife & social, 10% fee transparent ===== */
+state.eventOptIn=new Set();state.myEvents=[];state.checkedIn={};
+var EV_GRADS=["linear-gradient(140deg,#4A154B,#FF2E88)","linear-gradient(140deg,#0B3B4D,#00E5FF)",
+"linear-gradient(140deg,#5C3A00,#FFAB00)","linear-gradient(140deg,#14532D,#00F59B)",
+"linear-gradient(140deg,#23235C,#8B7CFF)","linear-gradient(140deg,#5C1A1A,#FF7A59)"];
+EVENTS=[
+ {id:"e1",cat:"Circuit / Afterparty",name:"Neon Palms — After Dark Social",venue:"Neon Palms Social · Midtown",day:"TONIGHT",date:"Fri, Dec 25",time:"11:00 PM",price:0,door:0,vip:0,cap:300,going:47,host:"Neon Palms crew",age:"21+",note:"DJ from 11 · free cover before 10 · Christmas-night crowd, chosen family welcome."},
+ {id:"e2",cat:"Social",name:"The Eagle — Back Bar Mixer",venue:"The Eagle · Old Town",day:"TONIGHT",date:"Fri, Dec 25",time:"9:30 PM",price:15,door:20,vip:40,cap:180,going:31,host:"Eagle Events",age:"21+",note:"Friendly door · patio open · verified crowd · first drink included with presale."},
+ {id:"e3",cat:"Wellness",name:"IronWorks Late Steam",venue:"IronWorks Sauna",day:"TONIGHT",date:"Fri, Dec 25",time:"12:00 AM",price:25,door:30,vip:55,cap:120,going:58,host:"IronWorks",age:"18+",note:"Peak after midnight · towels included · 18+ ID at door · consent-forward house rules."},
+ {id:"e4",cat:"Drag Show",name:"Sleigh Belles: Holiday Drag Revue",venue:"The Velvet Room · Midtown",day:"SAT",date:"Sat, Dec 26",time:"8:00 PM",price:20,door:25,vip:50,cap:220,going:164,host:"Miss Kitty Litter",age:"18+",note:"Six queens, two sets, tip your performers. VIP = front tables + meet & greet."},
+ {id:"e5",cat:"Underwear Party",name:"Brief Encounter — Underwear Night",venue:"Club Pulse Basement · The Strip",day:"SAT",date:"Sat, Dec 26",time:"10:00 PM",price:18,door:25,vip:45,cap:260,going:193,host:"Brief Encounter PDX-style crew",age:"21+",note:"Clothes check included · jocks & briefs encouraged, never required · consent wristbands at door."},
+ {id:"e6",cat:"Tea Dance",name:"Sunday Tea Dance — Disco Revival",venue:"Neon Palms Rooftop",day:"SUN",date:"Sun, Dec 27",time:"4:00 PM",price:12,door:15,vip:35,cap:200,going:88,host:"Tea Time Collective",age:"21+",note:"Golden-hour disco, spritz specials, home by nine if you want. All generations welcome."},
+ {id:"e7",cat:"Bear Night",name:"Bear Hug Social",venue:"The Eagle · Old Town",day:"SUN",date:"Sun, Dec 27",time:"7:00 PM",price:10,door:15,vip:30,cap:160,going:97,host:"Reno Bears",age:"21+",note:"Bears, cubs, otters & admirers. Flannel encouraged. Raffle benefits the local LGBTQ center."},
+ {id:"e8",cat:"Leather Night",name:"Leather & Lace Social",venue:"Black Door Lounge",day:"MON",date:"Mon, Dec 28",time:"9:00 PM",price:15,door:20,vip:40,cap:140,going:64,host:"High Desert Leather",age:"21+",note:"Gear social, bootblack on site, education corner. Respect the dress code and each other."},
+ {id:"e9",cat:"Karaoke",name:"Karaoke Queens & Kings",venue:"The Velvet Room",day:"TUE",date:"Tue, Dec 29",time:"8:30 PM",price:0,door:0,vip:0,cap:120,going:52,host:"DJ Request Line",age:"18+",note:"Free RSVP · songbook from ABBA to Beyoncé · duets get a free shot (21+)."},
+ {id:"e10",cat:"Trivia",name:"Queer Trivia Night",venue:"Midtown Taproom",day:"TUE",date:"Tue, Dec 29",time:"7:00 PM",price:5,door:8,vip:0,cap:90,going:41,host:"Trivia Daddy",age:"18+",note:"Teams up to 6 · pop culture, history, and local lore · winning team drinks free (21+)."},
+ {id:"e11",cat:"Pool Party",name:"Heated Pool Party — Winter Edition",venue:"Sands Rooftop Pool",day:"WED",date:"Wed, Dec 30",time:"2:00 PM",price:30,door:40,vip:75,cap:180,going:121,host:"Splash Reno",age:"21+",note:"Heated pool, cabanas, DJ. VIP = cabana + towel service. Swimwear required in pool area."},
+ {id:"e12",cat:"Speed Dating",name:"Speed Dating: Men Seeking Men",venue:"Café con Leche · Riverwalk",day:"WED",date:"Wed, Dec 30",time:"6:30 PM",price:25,door:30,vip:0,cap:40,going:33,host:"Matchmaker Mike",age:"18+",note:"12 five-minute dates, matches revealed next morning in PULSE. Coffee included, alcohol-free."},
+ {id:"e13",cat:"Sober Social",name:"Sober Social — Mocktails & Board Games",venue:"Community Center · North End",day:"THU",date:"Thu, Dec 31",time:"5:00 PM",price:0,door:0,vip:0,cap:80,going:46,host:"Recovery in the Rooms",age:"18+",note:"Alcohol-free NYE warm-up. Mocktail bar, games, zero pressure. Allies welcome."},
+ {id:"e14",cat:"Circuit / Afterparty",name:"NYE Circuit: Midnight Pulse",venue:"Grand Ballroom · The Strip",day:"THU",date:"Thu, Dec 31",time:"10:00 PM",price:65,door:85,vip:150,cap:800,going:612,host:"Pulse Events Co.",age:"21+",note:"Headline DJ, balloon drop, afterparty til 4 AM. VIP = express entry + lounge + coat check."},
+ {id:"e15",cat:"Brunch",name:"New Year Drag Brunch",venue:"The Velvet Room",day:"FRI",date:"Fri, Jan 1",time:"11:00 AM",price:35,door:45,vip:70,cap:150,going:102,host:"Miss Kitty Litter",age:"18+",note:"Brunch buffet + drag show. Bottomless mimosas for 21+ with VIP."},
+ {id:"e16",cat:"Hiking & Sports",name:"Queer Hiking Club — Riverwalk Loop",venue:"Meet: Riverwalk Steps",day:"SAT",date:"Sat, Jan 2",time:"9:00 AM",price:0,door:0,vip:0,cap:60,going:38,host:"Trail Gays Reno",age:"18+",note:"Easy 3-mile loop, coffee after. Dogs welcome on leash. Free RSVP so we don't leave without you."},
+ {id:"e17",cat:"Wellness",name:"Massage & Wellness Night",venue:"IronWorks Studio",day:"SAT",date:"Sat, Jan 2",time:"6:00 PM",price:40,door:50,vip:90,cap:60,going:44,host:"IronWorks Wellness",age:"18+",note:"Chair massage, stretching, sauna access. Licensed therapists; massage-only, boundaries posted."},
+ {id:"e18",cat:"Charity",name:"Charity Gala: Housing for Queer Youth",venue:"Reno Ballroom",day:"SAT",date:"Sat, Jan 2",time:"7:00 PM",price:75,door:90,vip:200,cap:300,going:187,host:"Northern Nevada Pride",age:"18+",note:"Silent auction + performances. 100% of net proceeds to youth housing. PULSE waives its fee on charity events."},
+ {id:"e19",cat:"Workshop",name:"Sex-Positive Education Workshop",venue:"Community Center · North End",day:"SUN",date:"Sun, Jan 3",time:"3:00 PM",price:15,door:20,vip:0,cap:70,going:29,host:"Dr. Alex Rivera, educator",age:"18+",note:"Consent, communication, and safer-sex basics in a judgment-free room. Tasteful, practical, Q&A included."},
+ {id:"e20",cat:"Pride",name:"Winter Pride Kickoff Social",venue:"Neon Palms Social",day:"SUN",date:"Sun, Jan 3",time:"6:00 PM",price:10,door:15,vip:35,cap:250,going:143,host:"Northern Nevada Pride",age:"18+",note:"Meet the Pride committee, volunteer sign-ups, local orgs tabling. All are welcome."}
+];
+EVENTS.forEach(function(ev,i){ev.grad=EV_GRADS[i%EV_GRADS.length];
+  ev.refund=ev.price?"Full refund up to 48h before · transfer to another PULSE user anytime · full refund if cancelled."
+                    :"Free RSVP — cancel anytime so someone else gets your spot.";});
+function evById(id){return EVENTS.filter(function(x){return x.id===id;})[0];}
+function evPriceLabel(ev){return ev.price?("Presale "+usd(ev.price)+" · Door "+usd(ev.door)+(ev.vip?" · VIP "+usd(ev.vip):"")):"Free RSVP";}
+function goingFaces(ev){
+  var h=hashId(ev.id);
+  return PROFILES.filter(function(p){return !p.blocked;}).slice(h%6,(h%6)+5);
+}
+/* Rail: featured + marketplace entry */
+renderEvents=function(){
+  var el=$("eventsRail");if(!el)return;
+  el.innerHTML='<div class="rail-head"><h3>◆ Events & nightlife</h3><span>drag · parties · socials · Pride</span>'
+    +'<button id="allEventsBtn">All events</button></div>'
+    +EVENTS.slice(0,4).map(function(ev){
+      var t=state.money.tickets[ev.id];
+      return '<div class="event"><div class="when"><span>'+ev.day+'</span><b>'+ev.time+'</b></div>'
+        +'<div class="grow" style="flex:1;min-width:0"><h4>'+esc(ev.name)+'</h4>'
+        +'<p>'+esc(ev.cat)+' · '+esc(ev.venue)+'<br>'+evPriceLabel(ev)
+        +(ev.price?' + 10% fee':"")+' · <b style="color:#fff">'+ev.going+' going</b> · '+ev.age+'</p></div>'
+        +(t?'<button class="rsvp on" data-evdetail="'+ev.id+'">🎟 Ticket</button>'
+           :'<button class="rsvp" data-evdetail="'+ev.id+'">'+(ev.price?"Tickets":"RSVP")+'</button>')+'</div>';
+    }).join("")
+    +'<div class="row"><button class="chip on amber wide" id="browseEvents">🎟 Browse all '+EVENTS.length+' events</button>'
+    +'<button class="chip wide" id="promoterBtn">🎤 Promoter tools</button></div>'
+    +'<p class="note" style="text-align:center">Listings illustrative in this preview. PULSE takes a transparent 10% service fee on tickets — shown before you pay. Meet in public, use Meet Safe.</p>';
+  Array.prototype.forEach.call(el.querySelectorAll("[data-evdetail]"),function(b){
+    b.addEventListener("click",function(){openEventDetail(evById(b.getAttribute("data-evdetail")));});});
+  $("allEventsBtn").addEventListener("click",function(){openEvents();});
+  $("browseEvents").addEventListener("click",function(){openEvents();});
+  $("promoterBtn").addEventListener("click",openPromoter);
+};
+/* Full marketplace */
+var evCat="All";
+function openEvents(cat){
+  if(cat)evCat=cat;
+  var cats=["All"].concat(EVENTS.map(function(e){return e.cat;})
+    .filter(function(c,i,a){return a.indexOf(c)===i;}));
+  var list=EVENTS.filter(function(e){return evCat==="All"||e.cat===evCat;});
+  openModal('<span class="demo-tag">EVENTS · 10% SERVICE FEE SHOWN UPFRONT</span>'
+    +'<h3 style="margin-top:10px">◆ Gay nightlife & social</h3>'
+    +'<p class="lede">Drag, tea dances, bear nights, sober socials, Pride — ticketed and free. '
+    +'Who\'s going is opt-in only, and discreet mode hides you completely.</p>'
+    +'<div class="shop-cats">'+cats.map(function(c){
+      return '<button class="chip'+(evCat===c?" on":"")+'" data-evcat="'+esc(c)+'">'+esc(c)+'</button>';}).join("")+'</div>'
+    +list.map(function(ev){
+      var pct=Math.min(100,Math.round(ev.going/ev.cap*100));
+      var t=state.money.tickets[ev.id];
+      return '<div class="ev-card"><div class="ev-hero" style="background:'+ev.grad+'">'
+        +'<span class="ev-cat">'+esc(ev.cat).toUpperCase()+'</span><span class="ev-age">'+ev.age+'</span>'
+        +'<h4>'+esc(ev.name)+'</h4><p>'+ev.date+' · '+ev.time+' · '+esc(ev.venue)+'</p></div>'
+        +'<div class="ev-body"><p style="margin:0;color:var(--muted);font-size:13px;line-height:1.55">'+esc(ev.note)+'</p>'
+        +'<div class="cap-bar"><i style="width:'+pct+'%"></i></div>'
+        +'<div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:700">'
+        +'<span><b style="color:#fff">'+ev.going+' going</b> · capacity '+ev.cap+'</span><span>'+evPriceLabel(ev)+'</span></div>'
+        +'<button class="cta" data-evdetail="'+ev.id+'" style="margin-top:11px">'
+        +(t?"🎟 View my ticket":ev.price?"Get tickets · "+usd(ev.price*1.1)+" incl. fee":"RSVP free")+'</button>'
+        +'</div></div>';}).join("")
+    +'<button class="cta ghost" id="evPromoter">🎤 Promoter tools — create an event</button>');
+  Array.prototype.forEach.call($("modalPanel").querySelectorAll("[data-evcat]"),function(b){
+    b.addEventListener("click",function(){openEvents(b.getAttribute("data-evcat"));});});
+  Array.prototype.forEach.call($("modalPanel").querySelectorAll("[data-evdetail]"),function(b){
+    b.addEventListener("click",function(){openEventDetail(evById(b.getAttribute("data-evdetail")));});});
+  $("evPromoter").addEventListener("click",openPromoter);
+}
+/* Event detail + ticket tiers + who's going + QR */
+function qrHTML(code){
+  var h=hashId(code),cells="";
+  for(var i=0;i<81;i++){
+    var corner=(i<27&&i%9<3)||(i<27&&i%9>5)||(i>53&&i%9<3);
+    var on=corner?((i%9===0||i%9===2||i%9===6||i%9===8||Math.floor(i/9)%3!==1)):(((h>>((i*7)%24))&1)===1);
+    cells+='<i class="'+(on?"on":"")+'"></i>';
+  }
+  return '<div class="qr" aria-label="Ticket QR code (mock)">'+cells+'</div>';
+}
+function openEventDetail(ev){
+  if(!ev)return;
+  var tier=ev.price?"ga":"free",qty=1,ageOk=false;
+  var existing=state.money.tickets[ev.id];
+  var info=(state.money.ticketInfo||{})[ev.id];
+  function tiers(){
+    var t=[];
+    if(ev.price){
+      t.push({id:"ga",name:"General admission · presale",sub:"Door price "+usd(ev.door)+" — save by buying now",price:ev.price});
+      if(ev.vip)t.push({id:"vip",name:"VIP",sub:"Express entry + lounge/perks listed above",price:ev.vip});
+    }else t.push({id:"free",name:"Free RSVP",sub:"No cover — RSVP holds your spot",price:0});
+    return t;
+  }
+  function render(){
+    var sel=tiers().filter(function(x){return x.id===tier;})[0]||tiers()[0];
+    var fee=Math.round(sel.price*qty*10)/100,total=Math.round((sel.price*qty+fee)*100)/100;
+    var pct=Math.min(100,Math.round(ev.going/ev.cap*100));
+    var optIn=state.eventOptIn.has(ev.id);
+    openModal('<span class="demo-tag">'+esc(ev.cat).toUpperCase()+' · '+ev.age+' · MOCK TICKETS</span>'
+      +'<div class="ev-card" style="margin-top:11px"><div class="ev-hero" style="background:'+ev.grad+'">'
+      +'<span class="ev-cat">'+ev.date+' · '+ev.time+'</span><span class="ev-age">'+ev.age+'</span>'
+      +'<h4 style="font-size:19px">'+esc(ev.name)+'</h4><p>'+esc(ev.venue)+'</p></div>'
+      +'<div class="ev-body"><p style="margin:0;color:var(--muted);font-size:13.5px;line-height:1.6">'+esc(ev.note)+'</p>'
+      +'<div class="cap-bar"><i style="width:'+pct+'%"></i></div>'
+      +'<div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:700">'
+      +'<span><b style="color:#fff">'+ev.going+' going</b> · capacity '+ev.cap+'</span><span>'+pct+'% full</span></div>'
+      +'<div class="pay-row" style="margin-top:8px"><span>Host / promoter</span><b>'+esc(ev.host)+'</b></div>'
+      +'<div class="pay-row"><span>Cover</span><b>'+evPriceLabel(ev)+'</b></div></div></div>'
+      +'<h4 style="margin:14px 0 4px">Who\'s going <span style="color:var(--dim);font-size:12px">(opt-in only)</span></h4>'
+      +'<div class="going-faces">'+goingFaces(ev).map(function(p){
+          return '<div class="gf"><div style="'+avatarStyle(p)+'"></div><span>'+esc(p.name)+'</span></div>';}).join("")
+      +(optIn?'<div class="gf"><div style="background:linear-gradient(150deg,#14532D,#00F59B);display:grid;place-items:center;font-size:20px">✓</div><span>You</span></div>':"")
+      +'</div>'
+      +'<div class="row"><button class="chip'+(optIn?" on green":"")+' wide" id="optInBtn">'
+      +(optIn?"✓ You're visible on the going list":"Show me as going (opt-in)")+'</button></div>'
+      +'<p class="note">Only people who opt in appear here. Discreet mode hides you from every going list, always.</p>'
+      +(existing
+        ?'<div style="text-align:center"><h4>🎟 Your ticket</h4>'+qrHTML(existing)
+          +'<p class="lede">Code <b style="color:#8FF4FF;font-family:JetBrains Mono,monospace">'+existing+'</b>'
+          +(info?' · '+esc(info.tier)+' × '+info.qty+' · paid '+usd(info.total)+' (demo)':"")
+          +'<br>Show this QR at the door for check-in.</p></div>'
+          +'<button class="cta ghost" id="transferBtn">↪ Transfer ticket to a friend</button>'
+          +'<button class="cta ghost" id="evBack">All events</button>'
+        :'<h4 style="margin:16px 0 4px">Tickets</h4>'
+          +tiers().map(function(x){
+            return '<button class="tier-opt'+(tier===x.id?" on":"")+'" data-tier="'+x.id+'"><span><b>'+x.name+'</b><span>'+x.sub+'</span></span>'
+              +'<span class="tp">'+(x.price?usd(x.price):"FREE")+'</span></button>';}).join("")
+          +'<div class="field"><label>Quantity</label><div class="row">'
+          +[1,2,3,4].map(function(n){return '<button class="chip'+(qty===n?" on":"")+'" data-qty="'+n+'">'+n+'</button>';}).join("")
+          +'</div></div>'
+          +(ev.price?'<div class="pay-summary"><div class="pay-row"><span>'+esc(sel.name)+' × '+qty+'</span><b>'+usd(sel.price*qty)+'</b></div>'
+            +'<div class="pay-row"><span>PULSE service fee (10%)</span><b>'+usd(fee)+'</b></div>'
+            +'<div class="pay-row total"><span>Total (USD)</span><b>'+usd(total)+'</b></div></div>':"")
+          +(ev.age==="21+"?'<div class="row"><button class="chip'+(ageOk?" on green":"")+' wide" id="age21Btn">'
+            +(ageOk?"✓ I'm 21+ — ID at the door":"Confirm I'm 21+ (venue requirement)")+'</button></div>':"")
+          +'<button class="cta" id="buyEvBtn">'+(ev.price?"🔒 Buy · "+usd(total):"RSVP free")+'</button>'
+          +'<button class="cta ghost" id="evBack">All events</button>')
+      +'<p class="note">↩ '+esc(ev.refund)+' PULSE keeps a transparent 10% service fee on paid tickets; the promoter receives the rest after the event.</p>');
+    Array.prototype.forEach.call($("modalPanel").querySelectorAll("[data-tier]"),function(b){
+      b.addEventListener("click",function(){tier=b.getAttribute("data-tier");render();});});
+    Array.prototype.forEach.call($("modalPanel").querySelectorAll("[data-qty]"),function(b){
+      b.addEventListener("click",function(){qty=+b.getAttribute("data-qty");render();});});
+    var ab=$("age21Btn");if(ab)ab.addEventListener("click",function(){ageOk=!ageOk;render();});
+    $("optInBtn").addEventListener("click",function(){
+      if(state.discreet){toast("🕶 Discreet mode is on — you stay hidden from going lists");return;}
+      if(state.eventOptIn.has(ev.id))state.eventOptIn.delete(ev.id);else state.eventOptIn.add(ev.id);
+      render();});
+    $("evBack").addEventListener("click",function(){openEvents();});
+    var tb=$("transferBtn");if(tb)tb.addEventListener("click",function(){
+      openModal('<h3>↪ Transfer ticket</h3><p class="lede">Send <b style="color:var(--text)">'+existing+'</b> to another PULSE user. '
+        +'They get a fresh QR code; yours stops working. Free, anytime before doors.</p>'
+        +'<select id="transferTo">'+PROFILES.slice(0,8).map(function(p){return '<option>'+esc(p.name)+'</option>';}).join("")+'</select>'
+        +'<button class="cta" id="transferGo">Transfer ticket</button>'
+        +'<button class="cta ghost" id="transferBack">Keep my ticket</button>');
+      $("transferBack").addEventListener("click",function(){openEventDetail(ev);});
+      $("transferGo").addEventListener("click",function(){
+        var who=$("transferTo").value;
+        delete state.money.tickets[ev.id];
+        toast("🎟 Ticket transferred to <b>"+esc(who)+"</b> · new QR issued to them");
+        renderGrid();openEventDetail(ev);});
+    });
+    var buy=$("buyEvBtn");if(buy)buy.addEventListener("click",function(){
+      if(ev.age==="21+"&&!ageOk){toast("This venue is <b>21+</b> — confirm to continue");return;}
+      buyTicket(ev,sel,qty);
+    });
+  }
+  render();
+}
+/* Ticket purchase (tiers, qty, 10% fee, QR) */
+buyTicket=function(ev,tierObj,qty){
+  if(!ev)return;
+  if(!requireAccount("Event tickets"))return;
+  tierObj=tierObj||{id:ev.price?"ga":"free",name:ev.price?"General admission · presale":"Free RSVP",price:ev.price||0};
+  qty=qty||1;
+  function done(code,total){
+    state.money.tickets[ev.id]=code;
+    state.money.ticketInfo=state.money.ticketInfo||{};
+    state.money.ticketInfo[ev.id]={tier:tierObj.name,qty:qty,total:total};
+    state.rsvps.add(ev.id);ev.going+=qty;buzz(24);renderGrid();
+    openModal('<div style="text-align:center;padding-top:6px"><div style="font-size:44px">🎟</div>'
+      +'<h3>You\'re in — '+esc(ev.name)+'</h3>'
+      +'<p class="lede">'+ev.date+' · '+ev.time+' · '+esc(ev.venue)+'<br>'+esc(tierObj.name)+' × '+qty
+      +(total?' · paid '+usd(total)+' (demo, incl. 10% fee)':" · free RSVP")+'</p>'
+      +qrHTML(code)
+      +'<p class="lede">Code <b style="color:#8FF4FF;font-family:JetBrains Mono,monospace">'+code+'</b> · show at the door'
+      +(ev.age==="21+"?" with 21+ ID":"")+'.</p></div>'
+      +'<button class="cta" id="tixDetail">View event & ticket</button>'
+      +'<button class="cta ghost" data-close-modal>Done</button>');
+    $("tixDetail").addEventListener("click",function(){openEventDetail(ev);});
+  }
+  if(!tierObj.price){done("RSVP-"+Math.random().toString(36).slice(2,7).toUpperCase(),0);return;}
+  var sub=Math.round(tierObj.price*qty*100)/100,fee=Math.round(sub*10)/100,total=Math.round((sub+fee)*100)/100;
+  openMockPay({title:"🎟 "+esc(ev.name),
+    sub:ev.date+" · "+ev.time+" · "+esc(ev.venue)+" · "+ev.age+" at the door. "+esc(ev.refund),
+    lines:[[esc(tierObj.name)+" × "+qty,sub],["PULSE service fee (10%)",fee]],total:total,
+    back:function(){openEventDetail(ev);},
+    onDone:function(){done("TKT-"+Math.random().toString(36).slice(2,7).toUpperCase(),total);}});
+};
+/* ---------- Promoter tools ---------- */
+function openPromoter(){
+  var mine=state.myEvents;
+  openModal('<span class="demo-tag">PROMOTER TOOLS · DEMO</span>'
+    +'<h3 style="margin-top:10px">🎤 Promoter tools</h3>'
+    +'<p class="lede">Create an event, set ticket tiers, check people in by QR, message attendees who opted in. '
+    +'PULSE takes a transparent 10% service fee; you receive 90% of ticket sales, paid out after the event.</p>'
+    +(mine.length?mine.map(function(ev,i){
+      var sold=ev.sold||0,gross=sold*ev.price;
+      return '<div class="booking"><span class="status-tag">YOUR EVENT</span><h4>'+esc(ev.name)+'</h4>'
+        +'<p>'+esc(ev.cat)+' · '+esc(ev.date)+' '+esc(ev.time)+' · '+esc(ev.venue)+'<br>'
+        +'Presale '+usd(ev.price)+' · Door '+usd(ev.door)+(ev.vip?' · VIP '+usd(ev.vip):"")+' · '+ev.age+'<br>'
+        +'Sold <b style="color:#fff">'+sold+'</b> / '+ev.cap+' · Gross '+usd(gross)
+        +' · PULSE fee −'+usd(gross*.1)+' · <b style="color:#9FF5D2">Your payout '+usd(gross*.9)+'</b> after event<br>'
+        +'Checked in: <b style="color:#fff">'+(state.checkedIn[ev.id]||0)+'</b></p>'
+        +'<div class="row"><button class="chip" data-scan="'+i+'">📷 Scan check-in (mock)</button>'
+        +'<button class="chip" data-msgatt="'+i+'">✉ Message attendees</button></div></div>';}).join("")
+      :'<div class="secure-note"><span>🎟</span><span>No events yet. Your first listing takes a minute — free RSVP or paid tiers, you set the cover.</span></div>')
+    +'<h4 style="margin:18px 0 8px">Create event</h4>'
+    +'<input type="text" id="peName" placeholder="Event name" maxlength="60" aria-label="Event name">'
+    +'<div class="ob-grid2" style="margin-top:9px"><select id="peCat" aria-label="Category">'
+    +["Drag Show","Underwear Party","Tea Dance","Circuit / Afterparty","Bear Night","Leather Night","Karaoke","Trivia","Pool Party","Pride","Speed Dating","Sober Social","Hiking & Sports","Wellness","Charity","Workshop","Brunch","Social"]
+      .map(function(c){return '<option>'+c+'</option>';}).join("")+'</select>'
+    +'<select id="peAge" aria-label="Age gate"><option>18+</option><option>21+</option></select></div>'
+    +'<input type="text" id="peVenue" placeholder="Venue" maxlength="60" style="margin-top:9px" aria-label="Venue">'
+    +'<div class="ob-grid2" style="margin-top:9px"><input type="text" id="peDate" placeholder="Date · e.g. Sat, Jan 9" aria-label="Date">'
+    +'<input type="text" id="peTime" placeholder="Time · e.g. 9:00 PM" aria-label="Time"></div>'
+    +'<div class="earn-grid" style="grid-template-columns:1fr 1fr 1fr 1fr">'
+    +'<div><small>Presale $</small><input type="number" id="pePrice" min="0" value="15" aria-label="Presale price"></div>'
+    +'<div><small>Door $</small><input type="number" id="peDoor" min="0" value="20" aria-label="Door price"></div>'
+    +'<div><small>VIP $</small><input type="number" id="peVip" min="0" value="40" aria-label="VIP price"></div>'
+    +'<div><small>Capacity</small><input type="number" id="peCap" min="10" value="150" aria-label="Capacity"></div></div>'
+    +'<p class="ob-err" id="peErr"></p>'
+    +'<button class="cta" id="peCreate">Publish event</button>'
+    +'<button class="cta ghost" id="peBrowse">Browse all events</button>'
+    +'<p class="note">Payouts land after the event via your connected payout account (KYC required at launch). '
+    +'Attendee messaging only reaches people who opted in. Charity events: ask us to waive the fee.</p>');
+  Array.prototype.forEach.call($("modalPanel").querySelectorAll("[data-scan]"),function(b){
+    b.addEventListener("click",function(){
+      var ev=state.myEvents[+b.getAttribute("data-scan")];
+      state.checkedIn[ev.id]=(state.checkedIn[ev.id]||0)+1;buzz(16);
+      toast("📷 QR scanned · <b>checked in</b> · "+state.checkedIn[ev.id]+" total");
+      openPromoter();});});
+  Array.prototype.forEach.call($("modalPanel").querySelectorAll("[data-msgatt]"),function(b){
+    b.addEventListener("click",function(){
+      var ev=state.myEvents[+b.getAttribute("data-msgatt")];
+      openModal('<h3>✉ Message attendees</h3><p class="lede">'+esc(ev.name)
+        +' — sent only to ticket holders who opted in to event messages. No spam, one message per send.</p>'
+        +'<textarea id="attMsg" rows="3" placeholder="Doors at 9, coat check is free tonight…"></textarea>'
+        +'<button class="cta" id="attSend">Send to opted-in attendees</button>'
+        +'<button class="cta ghost" id="attBack">Back</button>');
+      $("attBack").addEventListener("click",openPromoter);
+      $("attSend").addEventListener("click",function(){
+        if(!$("attMsg").value.trim()){toast("Write a message first");return;}
+        toast("✉ Sent to <b>opted-in attendees</b> (demo)");openPromoter();});
+    });});
+  $("peBrowse").addEventListener("click",function(){openEvents();});
+  $("peCreate").addEventListener("click",function(){
+    if(!requireAccount("Creating events"))return;
+    var name=$("peName").value.trim(),venue=$("peVenue").value.trim();
+    if(!name||!venue){$("peErr").textContent="Give your event a name and a venue.";return;}
+    var ev={id:"mine"+Date.now(),cat:$("peCat").value,name:name,venue:venue,
+      day:"NEW",date:$("peDate").value.trim()||"Date TBA",time:$("peTime").value.trim()||"9:00 PM",
+      price:Math.max(0,+$("pePrice").value||0),door:Math.max(0,+$("peDoor").value||0),
+      vip:Math.max(0,+$("peVip").value||0),cap:Math.max(10,+$("peCap").value||150),
+      going:0,sold:Math.floor(Math.random()*20)+3,host:state.myProfile.name||"You",
+      age:$("peAge").value,note:"Just listed by the promoter. Details in chat — see you there.",
+      grad:EV_GRADS[EVENTS.length%EV_GRADS.length],
+      refund:"Full refund up to 48h before · transfer anytime · full refund if cancelled."};
+    EVENTS.unshift(ev);state.myEvents.unshift(ev);buzz(20);renderGrid();
+    toast("🎤 <b>"+esc(name)+"</b> is live · you keep 90% of ticket sales");
+    openPromoter();
+  });
+}
 renderGrid();
 </script>
 </body>
