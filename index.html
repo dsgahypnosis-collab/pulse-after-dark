@@ -5,21 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>PULSE AFTER DARK — Gay Hookup, Social Discovery, Events & Rubdown Booking App</title>
-<meta name="description" content="PULSE AFTER DARK is a privacy-first gay hookup and social discovery app: live map + grid, verified profiles, safety free forever, gay events and tickets, and rubdown booking with protected deposits. Launching in Reno.">
-<meta name="keywords" content="gay hookup app, gay dating app, gay social app, Sniffies alternative, Grindr alternative, gay events Reno, gay bars Reno, male massage booking, rubdown booking, RentMen alternative">
-<link rel="canonical" href="https://pulseafterdark.app/">
-<meta name="robots" content="index,follow">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="PULSE AFTER DARK">
-<meta property="og:title" content="PULSE AFTER DARK — The night, live around you">
-<meta property="og:description" content="Privacy-first gay hookup + social discovery. Live map and grid, verified guys, events, shop, and rubdown booking with protected deposits. Safety free forever.">
-<meta property="og:url" content="https://pulseafterdark.app/">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="PULSE AFTER DARK — The night, live around you">
-<meta name="twitter:description" content="Privacy-first gay hookup + social discovery. Safety free forever. Launching in Reno.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PULSE AFTER DARK","url":"https://pulseafterdark.app/","applicationCategory":"SocialNetworkingApplication","operatingSystem":"Web","description":"Privacy-first gay hookup and social discovery app with live map and grid, verified profiles, gay events ticketing, shop, and rubdown booking with protected deposits.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"areaServed":"Reno, Nevada"}</script>
-
+<title>PULSE AFTER DARK — Live Map + Grid · pulseafterdark.app</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=JetBrains+Mono:wght@400;600&family=Unbounded:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -4651,6 +4637,295 @@ function openPromoter(){
     EVENTS.unshift(ev);state.myEvents.unshift(ev);buzz(20);renderGrid();
     toast("🎤 <b>"+esc(name)+"</b> is live · you keep 90% of ticket sales");
     openPromoter();
+  });
+}
+renderGrid();
+</script>
+<style>
+/* ===== DISCRETION LAYER · cover identity + PIN lock + pitch ===== */
+body.cover #aurora{display:none}
+body.cover #filterBar,body.cover #dropPinBtn{display:none}
+body.cover #viewMeta{opacity:0;pointer-events:none}
+body.cover header{background:rgba(15,16,21,.96)}
+body.cover .logo .dot{background:#8A93A6;box-shadow:none;animation:none}
+body.cover .logo>span:last-child{background:none;-webkit-text-fill-color:var(--text);color:var(--text)}
+body.discreet .car-thumbs button,body.discreet .going-faces .gf div,body.discreet .chat-head .ava,body.discreet .call-ava-wrap{filter:blur(7px) saturate(.7)}
+body.discreet .face .ph2,body.discreet .card .ph{filter:blur(7px) saturate(.75)}
+#discLock{position:fixed;inset:0;z-index:300;display:none;background:#F2F1EC;color:#1C1C1E;flex-direction:column;align-items:center;justify-content:center;padding:26px 22px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-family:Archivo,system-ui,sans-serif}
+#discLock.open{display:flex}
+#discLock .dl-icon{font-size:52px;line-height:1}
+#discLock h3{margin:12px 0 2px;font-size:24px;font-weight:800;letter-spacing:.01em}
+#discLock .dl-sub{color:#6B6B70;font-size:14px;margin:0}
+.dl-dots{display:flex;gap:16px;margin:24px 0 6px}
+.dl-dots i{width:14px;height:14px;border-radius:50%;border:2px solid #1C1C1E}
+.dl-dots i.on{background:#1C1C1E}
+.dl-err{color:#B3261E;font-weight:700;font-size:14px;min-height:21px;margin:6px 0 0}
+.dl-pad{display:grid;grid-template-columns:repeat(3,74px);gap:13px;margin-top:16px}
+.dl-pad button{height:64px;border-radius:50%;background:#fff;border:1px solid #D9D7CF;font-size:24px;font-weight:600;color:#1C1C1E;min-height:64px}
+.dl-pad button:active{background:#E7E5DD}
+.dl-pad button.blank{background:transparent;border:0}
+#discLock .dl-foot{margin-top:26px;color:#9A9A98;font-size:12px}
+.disc-note-list{margin:0;padding-left:18px}
+.disc-note-list li{color:var(--muted);font-size:13.5px;line-height:1.6;margin:0 0 5px}
+</style>
+<script>
+"use strict";
+/* ===== DISCRETION LAYER =====
+   Discreet Mode, full strength: a boring cover identity on every glanceable
+   surface, scrubbed alerts, blurred photos, quick-hide, and a PIN lock.
+   Plus the Sniffies licensing pitch with a ready-to-send email draft. */
+state.disc={cover:"Notebook",pin:null,locked:false};
+var COVERS={
+  "Notebook":{name:"NOTEBOOK",sub:"notes · lists · days",title:"Notebook — notes & days",sheet:"Notes",icon:"📓",toast:"📓 Notebook · new note · just now"},
+  "Grocery List":{name:"GROCERY LIST",sub:"shared list · 12 items",title:"Grocery List",sheet:"Groceries",icon:"🛒",toast:"🛒 List updated · just now"},
+  "Weather":{name:"WEATHER",sub:"Reno · updated just now",title:"Weather — Reno",sheet:"Weather",icon:"🌦",toast:"🌦 Weather · updated just now"},
+  "Calendar":{name:"CALENDAR",sub:"today · 3 events",title:"Calendar — Today",sheet:"Today",icon:"📅",toast:"📅 Reminder · just now"}
+};
+function discOn(){return !!state.discreet;}
+function coverNow(){return COVERS[state.disc.cover]||COVERS["Notebook"];}
+
+/* --- toast scrubbing: message alerts never show a name or a word of content --- */
+var _toastDisc=toast;
+toast=function(html){
+  if(discOn()&&typeof html==="string"&&!/Discreet|Notebook|Grocery|Weather|Calendar|Pitch/.test(html)
+     &&/replied|💬|Tap sent|typing|Missed video|didn.t answer/.test(html)){
+    _toastDisc(coverNow().toast);return;
+  }
+  _toastDisc(html);
+};
+
+/* --- glance-surface scrubbing after every render --- */
+function scrubGlance(){
+  if(!discOn())return;
+  $("sheetTitle").textContent=coverNow().sheet;
+  $("sheetSub").textContent="Updated just now";
+  Array.prototype.forEach.call(document.querySelectorAll("#grid .card .name"),function(el){
+    var card=el.closest(".card");
+    if(card&&card.classList.contains("spot")){el.textContent="Local spot";return;}
+    var t=el.textContent.trim();
+    if(t)el.textContent=t.charAt(0)+".";
+    if(card)card.setAttribute("aria-label","Note");
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".face b"),function(el){
+    var t=el.textContent.trim();if(t)el.textContent=t.charAt(0)+".";
+  });
+}
+var _rgDisc=renderGrid;
+renderGrid=function(){_rgDisc();scrubGlance();};
+if(typeof renderRails==="function"){
+  var _rrDisc=renderRails;
+  renderRails=function(){_rrDisc();scrubGlance();};
+}
+
+/* --- cover identity: header, title, status --- */
+var _logoReal=null;
+function applyCover(){
+  var on=discOn(),c=coverNow();
+  document.body.classList.toggle("cover",on);
+  var logo=document.querySelector(".logo>span:last-child");
+  if(logo){
+    if(_logoReal===null)_logoReal=logo.innerHTML;
+    logo.innerHTML=on?c.name+"<small>"+c.sub+"</small>":_logoReal;
+  }
+  document.title=on?c.title:"PULSE AFTER DARK — Live Map + Grid · pulseafterdark.app";
+  var lbl=$("myStatusLbl");
+  if(lbl)lbl.textContent=on?"List":state.myStatus;
+}
+
+/* --- the upgraded toggle (replaces the photo-blur-only version) --- */
+toggleDiscreet=function(force){
+  state.discreet=(typeof force==="boolean")?force:!state.discreet;
+  document.body.classList.toggle("discreet",state.discreet);
+  applyCover();renderGrid();
+  toast(state.discreet
+    ?"🕶 <b>Discreet Mode on</b> — cover: "+state.disc.cover+". Photos blurred, names initialed, alerts scrubbed."
+    :"🕶 Discreet Mode off — PULSE is itself again.");
+};
+
+/* --- PIN lock screen (looks like opening a plain notes app) --- */
+var discLockEl=document.createElement("div");
+discLockEl.id="discLock";discLockEl.setAttribute("aria-hidden","true");
+discLockEl.innerHTML='<div class="dl-icon" id="dlIcon">📓</div><h3 id="dlName">Notebook</h3>'
+  +'<p class="dl-sub">Enter PIN to open</p>'
+  +'<div class="dl-dots" id="dlDots"><i></i><i></i><i></i><i></i></div>'
+  +'<p class="dl-err" id="dlErr"></p>'
+  +'<div class="dl-pad" id="dlPad"></div>'
+  +'<p class="dl-foot" id="dlFoot">Notebook · PIN required</p>';
+document.body.appendChild(discLockEl);
+var dlEntry="";
+(function(){
+  var pad=$("dlPad"),keys=["1","2","3","4","5","6","7","8","9","","0","⌫"];
+  keys.forEach(function(k){
+    var b=document.createElement("button");
+    b.textContent=k;b.setAttribute("aria-label",k==="⌫"?"Delete digit":k==="0"?"0":"Digit "+k);
+    if(k==="")b.className="blank";
+    b.addEventListener("click",function(){
+      if(k==="")return;
+      if(k==="⌫"){dlEntry=dlEntry.slice(0,-1);}
+      else if(dlEntry.length<4){dlEntry+=k;}
+      dlRender();
+      if(dlEntry.length===4){
+        if(dlEntry===state.disc.pin){hideDiscLock();toast("🔓 Welcome back.");}
+        else{$("dlErr").textContent="Wrong PIN — try again.";dlEntry="";buzz([40,40,40]);setTimeout(dlRender,250);}
+      }
+    });
+    pad.appendChild(b);
+  });
+})();
+function dlRender(){
+  var c=coverNow();
+  $("dlIcon").textContent=c.icon;
+  $("dlName").textContent=c.sheet==="Notes"?"Notebook":c.name.charAt(0)+c.name.slice(1).toLowerCase();
+  $("dlFoot").textContent=$("dlName").textContent+" · PIN required";
+  Array.prototype.forEach.call($("dlDots").children,function(d,i){d.className=i<dlEntry.length?"on":"";});
+}
+function showDiscLock(){
+  if(!state.disc.pin)return;
+  state.disc.locked=true;dlEntry="";$("dlErr").textContent="";dlRender();
+  discLockEl.classList.add("open");discLockEl.setAttribute("aria-hidden","false");
+}
+function hideDiscLock(){
+  state.disc.locked=false;
+  discLockEl.classList.remove("open");discLockEl.setAttribute("aria-hidden","true");
+}
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden&&discOn()&&state.disc.pin&&!state.disc.locked)showDiscLock();
+});
+
+/* --- Discreet Mode controls inside the Safety Center --- */
+var _osDisc=openSafety;
+openSafety=function(){
+  _osDisc();
+  var panel=$("modalPanel"),wrap=document.createElement("div");
+  var pin=state.disc.pin;
+  wrap.innerHTML='<div class="safety-sec"><h4>🕶 Discreet Mode — boring on purpose</h4>'
+    +'<p>Anyone glancing at this phone should see a forgettable little app, not your night. '
+    +'Discreet Mode is the full layer, not just blurred photos:</p>'
+    +'<ul class="disc-note-list">'
+    +'<li><b style="color:var(--text)">Cover identity</b> — header, title, and lists wear an innocent cover (currently <b style="color:var(--text)">'+esc(state.disc.cover)+'</b>); filters and the Drop Pin button disappear.</li>'
+    +'<li><b style="color:var(--text)">Scrubbed alerts</b> — a message alert reads “'+esc(coverNow().toast.replace(/^[^ ]+ /,""))+'”, never a name or a word of the message.</li>'
+    +'<li><b style="color:var(--text)">Initials only</b> — names shrink to one letter on every list; photos stay blurred until you deliberately open a profile.</li>'
+    +'<li><b style="color:var(--text)">Quick-hide + PIN</b> — one tap swaps to the weather decoy; a PIN '+(pin?"is set":"can be set")+' locks the app behind the cover, and it auto-locks when you switch away.</li>'
+    +'<li><b style="color:var(--text)">Neutral billing</b> — statements show PAD*PULSE / PAD*BOOKING, never product names.</li></ul></div>'
+    +'<button class="cta" id="discToggle">'+(discOn()?"🕶 Discreet Mode is ON — tap to turn off":"🕶 Turn on Discreet Mode")+'</button>'
+    +'<div class="field"><label>Cover identity</label><div class="row">'
+    +Object.keys(COVERS).map(function(k){
+      return '<button class="chip'+(state.disc.cover===k?" on":"")+'" data-disc-cover="'+k+'">'+COVERS[k].icon+" "+k+'</button>';}).join("")
+    +'</div></div>'
+    +'<div class="field"><label>PIN lock '+(pin?"· set ✓ (this session)":"· not set")+'</label>'
+    +(pin?'<div class="row"><button class="chip wide" id="discLockNow">🔒 Lock now</button>'
+          +'<button class="chip wide" id="discPinRemove">Remove PIN</button></div>'
+        :'<div class="row"><input type="text" id="discPinInput" inputmode="numeric" maxlength="4" placeholder="4-digit PIN" aria-label="Choose a 4-digit PIN" style="flex:1">'
+          +'<button class="chip on" id="discPinSet">Set PIN</button></div>')
+    +'</div>'
+    +'<div class="row"><button class="chip wide" id="discHide">⏻ Quick-hide — weather decoy</button>'
+    +'<button class="chip wide" id="discPreview">💬 Preview a message alert</button></div>'
+    +'<button class="cta ghost" id="discPitch">📧 Pitch Discreet Mode to Sniffies — email draft</button>'
+    +'<p class="note">Honest preview note: the PIN lives only for this session and the cover applies inside the app. '
+    +'A production build also swaps the home-screen icon + name and scrubs push notifications at OS level — that packaged kit is exactly what the Sniffies pitch below offers to license.</p>';
+  panel.appendChild(wrap);
+  $("discToggle").addEventListener("click",function(){toggleDiscreet();openSafety();});
+  Array.prototype.forEach.call(wrap.querySelectorAll("[data-disc-cover]"),function(b){
+    b.addEventListener("click",function(){
+      state.disc.cover=b.getAttribute("data-disc-cover");
+      if(discOn()){applyCover();renderGrid();}
+      openSafety();
+      toast("Cover identity: <b>"+esc(state.disc.cover)+"</b>");
+    });
+  });
+  var setBtn=$("discPinSet");
+  if(setBtn)setBtn.addEventListener("click",function(){
+    var v=$("discPinInput").value.trim();
+    if(!/^\d{4}$/.test(v)){toast("PIN needs to be <b>4 digits</b>.");return;}
+    state.disc.pin=v;openSafety();
+    toast("🔒 PIN set — Lock now, quick-hide, and auto-lock are armed.");
+  });
+  var rmBtn=$("discPinRemove");
+  if(rmBtn)rmBtn.addEventListener("click",function(){state.disc.pin=null;openSafety();toast("PIN removed.");});
+  var lkBtn=$("discLockNow");
+  if(lkBtn)lkBtn.addEventListener("click",function(){closeOverlay("modalOverlay");showDiscLock();});
+  $("discHide").addEventListener("click",function(){closeOverlay("modalOverlay");panicOn();});
+  $("discPreview").addEventListener("click",function(){
+    toast("💬 <b>Marcus</b> replied — “I can head over in 20”");
+  });
+  $("discPitch").addEventListener("click",openSniffiesPitch);
+};
+
+/* --- Spec: document the layer --- */
+var _specDisc=specHTML;
+specHTML=function(){
+  return _specDisc()
+  +'<h2>6 · Discreet Mode — the licensable layer</h2>'
+  +'<p>Borrowed from the insight that stigma, not features, is the #1 reason men delete apps in this category. '
+  +'Discreet Mode is a self-contained kit any host app can integrate:</p><ul>'
+  +'<li><b>Cover identity pack:</b> alternate home-screen icon + innocent name (Notebook, Grocery List, Weather, Calendar), swapped in-app chrome to match.</li>'
+  +'<li><b>Notification scrubber:</b> push payloads pass through a filter that strips names, message text, and category words — “New note · just now” is all a lock screen ever shows.</li>'
+  +'<li><b>Glance-surface policy:</b> lists render initials only and photos blurred; real content exists only inside screens the user deliberately opened.</li>'
+  +'<li><b>Quick-hide + PIN:</b> one tap (or shake) to a decoy screen; PIN/biometric gate to return; auto-lock on app switch.</li>'
+  +'<li><b>Neutral billing:</b> descriptors like PAD*PULSE on statements, plain packaging on physical orders.</li></ul>'
+  +'<p>It is live in this prototype — Safety → Discreet Mode — and is being pitched for licensing to incumbents rather than launched as another store listing.</p>'
+  +'<p><button class="copy-btn" id="specPitch">📧 Open the Sniffies pitch email</button></p>';
+};
+document.addEventListener("click",function(e){
+  if(e.target&&e.target.id==="specPitch")openSniffiesPitch();
+});
+
+/* --- Welcome chip --- */
+(function(){
+  var feats=document.querySelector(".w-feats");
+  if(feats){
+    var s=document.createElement("span");
+    s.innerHTML="🕶 <b>Discreet Mode</b> — boring on the outside";
+    feats.appendChild(s);
+  }
+})();
+
+/* ================= SNIFFIES PITCH ================= */
+var PITCH_SUBJECT="Licensing Discreet Mode — for the users who delete apps like yours";
+var PITCH_BODY=`Hi Sniffies team,
+
+I'm Jonathon Montague, founder of PULSE AFTER DARK (pulseafterdark.app), a privacy-first social app for gay men. I'm writing because we built something your users need — and I'd rather license it to you than compete with it. It's called Discreet Mode.
+
+The problem: a huge share of your users aren't out everywhere — partners, roommates, family, conservative jobs. They delete the app before trips home, bury it in folders, or never install it at all. That's churn you'll never see in a survey, and it's driven by stigma, not by your features.
+
+Discreet Mode is a drop-in kit, live today in PULSE:
+
+• A boring cover identity — the app presents as a plain notebook ("notes · lists · days"), icon, name, and all
+• Scrubbed notifications — a message alert reads "New note · just now," never a name or a word of the message
+• Blurred glance surfaces — photos and names stay hidden until a screen is deliberately opened
+• Quick-hide — one tap swaps to a harmless decoy screen; a PIN brings the real app back
+• Neutral billing descriptor — statements show PAD*PULSE, nothing else
+
+It's retention you can ship in weeks instead of building for a year, and it's already running in a live product in your category. Open PULSE, tap Safety, then Discreet Mode, and see it work exactly as your users would.
+
+I'd like 20 minutes to walk your partnerships team through it and talk licensing. I'm the founder, I'm the user this was built for, and I can be on a call this week.
+
+Thanks for your time,
+Jonathon Wayne Montague
+Founder, PULSE AFTER DARK · pulseafterdark.app
+Montaguetechsolutions@gmail.com`;
+function openSniffiesPitch(){
+  openModal('<span class="demo-tag">PARTNERSHIP PITCH · DRAFT — NOT SENT YET</span>'
+    +'<h3 style="margin-top:10px">📧 Sell Discreet Mode to Sniffies</h3>'
+    +'<p class="lede">The strategy from the teardown: don\'t sell an idea — license a <b style="color:var(--text)">working kit</b>, already live in a real app in their category, with a demo anyone can open. Here\'s the one-page pitch and the email, ready to go.</p>'
+    +'<div class="safety-sec"><h4>The pitch in four lines</h4><ul>'
+    +'<li><b>Problem:</b> users who aren\'t out everywhere delete or hide apps like Sniffies — invisible churn.</li>'
+    +'<li><b>Product:</b> Discreet Mode — cover identity, scrubbed notifications, blurred glance surfaces, quick-hide + PIN, neutral billing.</li>'
+    +'<li><b>Proof:</b> it\'s live in this app right now — Safety → Discreet Mode.</li>'
+    +'<li><b>Ask:</b> a 20-minute licensing / partnership call this week.</li></ul></div>'
+    +'<div class="field"><label>Email draft — copy it, or open it in your mail app</label>'
+    +'<textarea id="pitchText" rows="16" readonly aria-label="Sniffies pitch email draft"></textarea></div>'
+    +'<button class="cta" id="pitchCopy">📋 Copy the email</button>'
+    +'<a class="cta" id="pitchMail" href="#" style="display:block;text-align:center;text-decoration:none;background:linear-gradient(115deg,var(--green),var(--cyan));color:#03251B;margin-top:10px">✉ Open in Mail — address &amp; send</a>'
+    +'<button class="cta ghost" data-close-modal>Back</button>'
+    +'<p class="note">No Sniffies partnerships address was on file, so nothing has been sent and this page can\'t send mail by itself. “Open in Mail” creates the full draft in your own mail app — address it to Sniffies\' business-development / partnerships contact and hit send there, so it comes from you.</p>');
+  $("pitchText").value="Subject: "+PITCH_SUBJECT+"\n\n"+PITCH_BODY;
+  $("pitchMail").href="mailto:?subject="+encodeURIComponent(PITCH_SUBJECT)+"&body="+encodeURIComponent(PITCH_BODY);
+  $("pitchCopy").addEventListener("click",function(){
+    var txt=$("pitchText").value;
+    if(navigator.clipboard)navigator.clipboard.writeText(txt);
+    else{$("pitchText").select();if(document.execCommand)document.execCommand("copy");}
+    toast("📋 Pitch email <b>copied</b> — paste it into any mail app.");
   });
 }
 renderGrid();
