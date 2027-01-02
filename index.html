@@ -11,8 +11,8 @@
 <meta name="apple-mobile-web-app-title" content="PULSE">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="data:,">
-<link rel="icon" type="image/png" href="icons/app-icon-cute.svg">
-<link rel="apple-touch-icon" href="icons/app-icon-cute.svg">
+<link rel="icon" type="image/png" href="icons/app-icon-cute.png">
+<link rel="apple-touch-icon" href="icons/app-icon-cute.png">
 <title>PULSE AFTER DARK — Live Map + Grid · pulseafterdark.app</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=JetBrains+Mono:wght@400;600&family=Unbounded:wght@500;700;900&display=swap" rel="stylesheet">
@@ -784,6 +784,7 @@ body.discreet .deck-photo{filter:blur(5px)}
   <div id="chatTools"></div>
   <div id="chatMsgs"></div>
   <form class="chat-input" id="chatForm">
+    <button type="button" class="icon-btn" id="chatPhotoBtn" aria-label="Send a photo">📷</button>
     <button type="button" class="icon-btn" id="burnBtn" aria-label="Send view-once photo">🔥</button>
     <input type="text" id="chatInput" placeholder="Message…" autocomplete="off" aria-label="Message">
     <button class="send" type="submit">Send</button>
@@ -848,6 +849,14 @@ body.discreet .deck-photo{filter:blur(5px)}
         <div><b>Your business stays your business.</b><span>Discreet Mode: a boring cover, scrubbed alerts, fuzzed location. Off until you want it.</span></div>
       </div>
       <button class="w-cta" id="wStart">Create account — I'm 18+</button>
+      <div class="social-stack" aria-label="Sign-in options">
+        <div class="auth-divider"><span>or continue with</span></div>
+        <button class="social-btn google" data-social="google" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Continue with Google</span></button>
+        <button class="social-btn facebook" data-social="facebook" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg><span>Continue with Facebook</span></button>
+        <button class="social-btn apple" data-social="apple" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.03 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.1zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.702"/></svg><span>Continue with Apple</span></button>
+        <button class="social-btn device" data-social="device" type="button"><span class="dev-ic" aria-hidden="true">📱</span><span>Continue on this device</span></button>
+        <p class="social-note">Social sign-in turns on when PULSE accounts go live. For now, your account is created on this device in one step — no password, nothing leaves your phone.</p>
+      </div>
       <button class="w-wait" id="wWait">✦ Claim your founding number — join the waitlist</button>
       <button class="w-explore" id="wExplore">Continue anonymous — I'm 18+ (guest mode)</button>
       <p class="w-fine">Adults only — 18+ verification, verified checkmarks, and zero tolerance for minors or harassment. Guest mode lets you browse anonymously with limited features (no game invites or pin drops); create a free account to unlock everything. Your pin is fuzzed by default, every pulse auto-expires, and Panic Lock hides the app in one tap. This is the launch preview at <b style="color:#D8E1F2">pulseafterdark.app</b> — PULSE is launching in Reno first, so the map is honestly empty until founding members arrive. No fake profiles, no bots — when someone appears here, they're real.</p>
@@ -919,6 +928,34 @@ body.discreet .deck-photo{filter:blur(5px)}
 
 <script>
 "use strict";
+/* ================================================================
+   AUTH_CONFIG — social sign-in (Google · Facebook · Apple)
+   ----------------------------------------------------------------
+   This is the ONE place a real auth provider's public config goes.
+   Drop in a Firebase-style public config here (apiKey, authDomain,
+   projectId, appId + the per-provider client IDs) and the social
+   buttons in this app run that provider's real sign-in flow — no
+   other code changes needed. While this object is empty, social
+   sign-in is NOT faked: the buttons open an honest sheet explaining
+   that social sign-in turns on when PULSE accounts go live, and the
+   working path today is the on-device account ("Continue on this
+   device"). Never put a private key or secret in this object — it
+   ships to every browser by design.
+   ================================================================ */
+var AUTH_CONFIG={
+  provider:"",          /* e.g. "firebase" once accounts go live */
+  apiKey:"",
+  authDomain:"",
+  projectId:"",
+  appId:"",
+  googleClientId:"",
+  facebookAppId:"",
+  appleClientId:"",
+  appleRedirectURI:""
+};
+function authConfigured(){
+  return !!(AUTH_CONFIG&&(AUTH_CONFIG.apiKey||"").trim()&&(AUTH_CONFIG.authDomain||"").trim()&&(AUTH_CONFIG.projectId||"").trim());
+}
 /* ============================== DATA (mock, prototype) ============================== */
 var GRADS=[["#0E5A6B","#00E5FF"],["#14532D","#00E676"],["#5C3A00","#FFAB00"],["#4A154B","#FF4D8D"],["#23235C","#8B7CFF"],["#5C1A1A","#FF7A59"],["#0B3B4D","#38BDF8"],["#3D2C00","#FACC15"],["#123524","#4ADE80"],["#3B1050","#C084FC"]];
 function grad(i){var g=GRADS[i%GRADS.length];return "linear-gradient(150deg,"+g[0]+","+g[1]+")";}
@@ -948,7 +985,8 @@ var state={
   adv:{pos:"Any",onlineOnly:false,maxMi:5,ageMin:21,ageMax:55,prepOnly:false,travelingOnly:false},
   albumGranted:new Set(), receipts:true, chatWith:null, exactShare:null,
   offeringRubdown:false, myRubStyle:"Deep tissue", account:null, aiScoring:true,
-  myProfile:{name:"",age:"",pos:"Vers",bio:"",interests:new Set(),lookingFor:new Set(["Group","Friends"])},
+  myProfile:{name:"",age:"",pos:"Vers",bio:"",interests:new Set(),lookingFor:new Set(["Group","Friends"]),photos:[],mainPhoto:0},
+  linkedMethods:{device:false,google:false,facebook:false,apple:false},
   chats:{}, spotVotes:{}
 };
 function $(id){return document.getElementById(id);}
@@ -2060,10 +2098,11 @@ function animateAiBadges(root){
 }
 function completeness(){
   var m=state.myProfile,c=0;
-  if(m.name)c+=20; if(m.age)c+=15; if(m.pos)c+=15;
-  if(m.bio&&m.bio.trim().length>=20)c+=20;
-  if(m.interests.size>=3)c+=15; if(m.lookingFor.size>=1)c+=15;
-  return c;
+  if(m.name)c+=18; if(m.age)c+=12; if(m.pos)c+=12;
+  if(m.bio&&m.bio.trim().length>=20)c+=18;
+  if(m.interests.size>=3)c+=13; if(m.lookingFor.size>=1)c+=12;
+  if(m.photos&&m.photos.length)c+=15;
+  return Math.min(100,c);
 }
 function openUpgrade(feature){
   openModal(
@@ -4917,7 +4956,10 @@ function acctCollect(){
   var m=state.myProfile;
   return {v:1,
     profile:{name:m.name||"",age:m.age||"",pos:m.pos||"Vers",bio:m.bio||"",
-      interests:Array.from(m.interests||[]),lookingFor:Array.from(m.lookingFor||[])},
+      interests:Array.from(m.interests||[]),lookingFor:Array.from(m.lookingFor||[]),
+      photos:Array.isArray(m.photos)?m.photos.filter(function(x){return typeof x==="string";}).slice(0,6):[],
+      mainPhoto:(typeof m.mainPhoto==="number"?m.mainPhoto:0)},
+    linkedMethods:state.linkedMethods||{device:false,google:false,facebook:false,apple:false},
     account:state.account||null,myStatus:state.myStatus,
     myIntents:Array.from(state.myIntents||[]),
     fuzzFt:state.fuzzFt,expireHrs:state.expireHrs,aiScoring:state.aiScoring,receipts:state.receipts,
@@ -4930,10 +4972,13 @@ var _lastSaved="";
 function acctSave(force){
   try{
     var obj=acctCollect(),s=JSON.stringify(obj);
-    if(!force&&s===_lastSaved)return;
-    _lastSaved=s;obj.updatedAt=Date.now();
+    if(!force&&s===_lastSaved)return true;
+    obj.updatedAt=Date.now();
     localStorage.setItem(ACCT_KEY,JSON.stringify(obj));
-  }catch(e){/* storage unavailable (private mode) — app still works for the session */}
+    _lastSaved=s;state._saveFailed=false;
+    return true;
+  }catch(e){/* storage full or unavailable (private mode) — app still works for the session */
+    state._saveFailed=true;return false;}
 }
 function acctRestore(){
   var raw=null;try{raw=localStorage.getItem(ACCT_KEY);}catch(e){}
@@ -4942,6 +4987,9 @@ function acctRestore(){
   if(!a||a.v!==1)return false;
   var m=state.myProfile,p=a.profile||{};
   m.name=p.name||"";m.age=p.age||"";m.pos=p.pos||"Vers";m.bio=p.bio||"";
+  m.photos=Array.isArray(p.photos)?p.photos.filter(function(x){return typeof x==="string"&&x.indexOf("data:image/")===0;}).slice(0,6):[];
+  m.mainPhoto=(typeof p.mainPhoto==="number"&&p.mainPhoto>=0&&p.mainPhoto<m.photos.length)?p.mainPhoto:0;
+  if(a.linkedMethods)state.linkedMethods={device:!!a.linkedMethods.device,google:!!a.linkedMethods.google,facebook:!!a.linkedMethods.facebook,apple:!!a.linkedMethods.apple};
   m.interests=new Set(p.interests||[]);m.lookingFor=new Set(p.lookingFor&&p.lookingFor.length?p.lookingFor:["Group","Friends"]);
   if(a.account)state.account=a.account;
   if(a.myStatus)state.myStatus=a.myStatus;
@@ -5428,7 +5476,7 @@ input[type=text],input[type=number],textarea{font-size:16px}
    installable app (PWA wiring), cute icon spots, bottom nav, quick tour.
    Locked scope only — rubdown bookings stay the one paid surface.
    Discreet Mode stays exactly as it was: off by default, opt-in in Safety. */
-var ICON_CUTE="icons/app-icon-cute.svg";
+var ICON_CUTE="icons/app-icon-cute.png";
 function iconImg(cls){return '<img class="'+(cls||"app-icon")+'" src="'+ICON_CUTE+'" alt="" aria-hidden="true" onerror="this.remove()">';}
 
 /* ---------- 1 · Scrub: no live entry points to parked surfaces ---------- */
@@ -5777,6 +5825,589 @@ renderGrid();
 setInterval(function(){
   ensureMemberIds();applyPendingRef();scrubParked(document);
 },2500);
+</script>
+<style>
+/* ===== SOCIAL SIGN-IN + PHOTO UPLOADS ===== */
+.social-stack{display:flex;flex-direction:column;gap:10px;width:100%;max-width:560px;margin-top:14px}
+.social-stack.sheet{max-width:none;margin-top:6px}
+.auth-divider{display:flex;align-items:center;gap:12px;color:#9AA7C4;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.auth-divider::before,.auth-divider::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.22)}
+.social-btn{display:flex;align-items:center;justify-content:center;gap:11px;width:100%;min-height:54px;padding:12px 16px;border-radius:15px;font-size:15.5px;font-weight:700;border:1px solid transparent;transition:transform .25s var(--ease),box-shadow .25s;cursor:pointer}
+.social-btn:active{transform:scale(.97)}
+.social-btn svg{width:22px;height:22px;flex:0 0 auto}
+.social-btn.google{background:#fff;color:#1F1F1F;border-color:rgba(0,0,0,.08);box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.social-btn.facebook{background:#1877F2;color:#fff;box-shadow:0 8px 22px rgba(24,119,242,.35)}
+.social-btn.apple{background:#000;color:#fff;border-color:rgba(255,255,255,.55);box-shadow:0 8px 22px rgba(0,0,0,.5)}
+.social-btn.device{background:rgba(255,255,255,.07);color:var(--text);border-color:rgba(255,255,255,.28);backdrop-filter:blur(10px)}
+.social-btn .dev-ic{font-size:19px}
+.social-btn .launch-tag{margin-left:auto;font-size:10.5px;font-weight:900;letter-spacing:.05em;padding:4px 8px;border-radius:999px;background:rgba(255,201,77,.18);border:1px solid rgba(255,201,77,.6);color:#FFD98A}
+.social-btn.google .launch-tag,.social-btn.facebook .launch-tag{background:rgba(0,0,0,.14);border-color:rgba(0,0,0,.2);color:inherit}
+.social-note{font-size:12.5px;color:#A9B6D2;line-height:1.55;margin:2px 0 0;text-align:center}
+.sign-row{display:flex;align-items:center;gap:12px;padding:12px 13px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);margin:9px 0}
+.sign-row .sg-ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:0 0 auto;background:#fff}
+.sign-row .sg-ic svg{width:21px;height:21px}
+.sign-row .sg-ic.fb{background:#1877F2}.sign-row .sg-ic.ap{background:#000;border:1px solid rgba(255,255,255,.4)}.sign-row .sg-ic.dv{background:linear-gradient(135deg,var(--pink),#7C4DFF);font-size:18px}
+.sign-row b{display:block;font-size:14.5px}
+.sign-row span{font-size:12.5px;color:var(--muted);font-weight:700}
+.sign-row .chip{margin-left:auto;flex:0 0 auto}
+/* photo manager */
+.pm-main{position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.16);margin:4px 0 10px;background:rgba(255,255,255,.04)}
+.pm-main img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.pm-main .pm-nav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;background:rgba(5,5,15,.66);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:19px;font-weight:900;z-index:2}
+.pm-main .pm-nav.prev{left:10px}.pm-main .pm-nav.next{right:10px}
+.pm-main-tag{position:absolute;left:10px;bottom:10px;z-index:2;font-size:11px;font-weight:900;letter-spacing:.04em;padding:6px 10px;border-radius:999px;background:linear-gradient(115deg,#FFC94D,#FF7A00);color:#2B1C00}
+.pm-count-tag{position:absolute;right:10px;bottom:10px;z-index:2;font-size:11px;font-weight:900;padding:6px 10px;border-radius:999px;background:rgba(5,5,15,.66);border:1px solid rgba(255,255,255,.3);color:#fff}
+.pm-empty{padding:26px 16px;text-align:center;color:var(--muted);font-size:14px;line-height:1.55;border:1px dashed rgba(255,255,255,.25);border-radius:20px;margin:4px 0 10px}
+.pm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.pm-thumb{border-radius:15px;overflow:hidden;border:2px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04)}
+.pm-thumb.is-main{border-color:var(--amber)}
+.pm-thumb img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.pm-thumb .pm-ctl{display:flex;flex-wrap:wrap;gap:4px;padding:6px}
+.pm-thumb .pm-ctl button{flex:1 1 30%;min-height:36px;padding:5px 2px;border-radius:9px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font-size:11.5px;font-weight:800;color:var(--text)}
+.pm-thumb .pm-ctl button.main-btn{background:rgba(255,201,77,.16);border-color:rgba(255,201,77,.55);color:#FFD98A}
+.pm-thumb .pm-ctl button.del{color:#FF8FA8}
+.pm-progress{height:9px;border-radius:99px;background:#232736;overflow:hidden;margin:10px 0 4px;display:none}
+.pm-progress.on{display:block}
+.pm-progress i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--pink));transition:width .3s}
+.pm-status{font-size:13px;color:var(--muted);font-weight:700;min-height:18px;margin:6px 0 0}
+.pm-err{color:#FF8FA8;font-weight:700;font-size:13.5px;min-height:18px;margin:6px 0 0;line-height:1.45}
+.ob-photo-prev{width:76px;height:76px;object-fit:cover;border-radius:16px;border:2px solid rgba(255,201,77,.6);display:block;margin:0 0 10px}
+.pc-ava{width:74px;height:74px;object-fit:cover;border-radius:19px;border:2px solid rgba(255,201,77,.55);box-shadow:0 12px 30px rgba(0,0,0,.5);display:block;margin:10px 0 2px}
+/* upload progress (global) */
+#uploadBar{position:fixed;left:12px;right:12px;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:135;display:none;padding:13px 15px;border-radius:18px;background:rgba(18,20,34,.95);border:1px solid rgba(0,229,255,.45);backdrop-filter:blur(16px);box-shadow:0 22px 54px rgba(0,0,0,.65)}
+#uploadBar.on{display:block}
+#uploadBar b{font-size:13.5px;display:block;margin-bottom:8px}
+#uploadBar .pm-progress{display:block;margin:0}
+/* chat photos */
+.bub .chat-img{width:min(230px,62vw);border-radius:13px;display:block;object-fit:cover}
+.bub .photo-tag{display:block;font-size:11px;font-weight:800;color:#FFD3E6;margin-top:6px}
+.bub .burn.burned{background:#1B1E28!important;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.social-btn{transition:none}}
+</style>
+<script>
+"use strict";
+/* ================================================================
+   SOCIAL SIGN-IN + REAL IMAGE UPLOADS
+   ----------------------------------------------------------------
+   Social: buttons are wired to AUTH_CONFIG (top of the first
+   script). Empty config = honest pre-launch sheet, never a fake
+   connection. Filled config = the real Firebase-style popup flow.
+   Photos: real file-picker / camera uploads, shrunk on-device with
+   canvas, saved only inside the pulse.account.v1 account object.
+   ================================================================ */
+var PROVIDER_META={
+  google:{name:"Google",cls:"google"},
+  facebook:{name:"Facebook",cls:"facebook"},
+  apple:{name:"Apple",cls:"apple"}
+};
+var PROVIDER_ICON={
+  google:'<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>',
+  facebook:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>',
+  apple:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.03 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.1zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.702"/></svg>'
+};
+function providerName(k){return (PROVIDER_META[k]&&PROVIDER_META[k].name)||k;}
+function socialButtonHTML(k,extra){
+  var linked=state.linkedMethods&&state.linkedMethods[k];
+  return '<button class="social-btn '+PROVIDER_META[k].cls+'" data-social="'+k+'" type="button">'
+    +PROVIDER_ICON[k]+'<span>'+(linked?"Connected with ":"Continue with ")+providerName(k)+'</span>'
+    +(authConfigured()?"":'<span class="launch-tag">AT LAUNCH</span>')+'</button>'+(extra||"");
+}
+function continueOnDevice(){
+  if(!state.linkedMethods)state.linkedMethods={device:false,google:false,facebook:false,apple:false};
+  state.linkedMethods.device=true;
+  closeOverlay("modalOverlay");
+  if(state.account==="account"&&(state.myProfile.name||(state.waitlist&&state.waitlist.length))){
+    acctSave(true);
+    enterApp("👋 Welcome back — you're signed in with your <b>device account</b>.");
+    return;
+  }
+  ob.step=0;obRender();$("onboard").classList.add("open");
+}
+function handleSocialSignIn(provider){
+  buzz(10);
+  if(provider==="device"){continueOnDevice();return;}
+  if(!authConfigured()){openSocialSheet(provider);return;}
+  runRealSocialSignIn(provider);
+}
+function openSocialSheet(provider){
+  var others=Object.keys(PROVIDER_META).filter(function(k){return k!==provider;});
+  var hasAcct=state.account==="account";
+  openModal(
+    '<h3>Continue with '+providerName(provider)+'</h3>'
+    +'<p class="lede">Social sign-in turns on when PULSE accounts go live. For now, your account is created on this device in one step.</p>'
+    +'<div class="social-stack sheet">'
+    +'<button class="social-btn device" id="sheetDevice" type="button"><span class="dev-ic" aria-hidden="true">📱</span><span>'+(hasAcct?"Keep using my device account":"Continue on this device")+'</span></button>'
+    +others.map(function(k){return socialButtonHTML(k);}).join("")
+    +'</div>'
+    +'<p class="note">PULSE never fakes a sign-in: tapping '+providerName(provider)+' today does <b style="color:var(--text)">not</b> connect a '+providerName(provider)+' account, and nothing about you is sent to '+providerName(provider)+'. When accounts go live, these buttons run the real provider flow and link to the profile you make here.</p>'
+    +'<button class="cta ghost" data-close-modal>Maybe later</button>');
+  $("sheetDevice").addEventListener("click",continueOnDevice);
+  Array.prototype.forEach.call($("modalPanel").querySelectorAll("[data-social]"),function(b){
+    b.addEventListener("click",function(){openSocialSheet(b.getAttribute("data-social"));});
+  });
+}
+function loadScriptSrc(src){
+  return new Promise(function(res,rej){
+    var s=document.createElement("script");s.src=src;
+    s.onload=function(){res();};s.onerror=function(){rej(new Error("load failed"));};
+    document.head.appendChild(s);
+  });
+}
+/* Real provider flow — runs only when AUTH_CONFIG is filled in.
+   Loads the Firebase compat SDK, opens the provider popup, and
+   links the returned account. No part of this runs pre-launch. */
+function runRealSocialSignIn(provider){
+  toast("Opening <b>"+providerName(provider)+"</b> sign-in…");
+  var base="https://www.gstatic.com/firebasejs/10.12.2/";
+  loadScriptSrc(base+"firebase-app-compat.js")
+  .then(function(){return loadScriptSrc(base+"firebase-auth-compat.js");})
+  .then(function(){
+    if(!window.firebase)throw new Error("sdk unavailable");
+    if(!firebase.apps.length)firebase.initializeApp({apiKey:AUTH_CONFIG.apiKey,authDomain:AUTH_CONFIG.authDomain,projectId:AUTH_CONFIG.projectId,appId:AUTH_CONFIG.appId});
+    var prov=null;
+    if(provider==="google")prov=new firebase.auth.GoogleAuthProvider();
+    else if(provider==="facebook")prov=new firebase.auth.FacebookAuthProvider();
+    else if(provider==="apple")prov=new firebase.auth.OAuthProvider("apple.com");
+    if(!prov)throw new Error("unknown provider");
+    return firebase.auth().signInWithPopup(prov);
+  })
+  .then(function(result){
+    var u=result&&result.user;
+    if(!state.linkedMethods)state.linkedMethods={};
+    state.linkedMethods[provider]=true;state.linkedMethods.device=true;
+    state.account="account";
+    if(u&&u.displayName&&!state.myProfile.name)state.myProfile.name=String(u.displayName).split(" ")[0];
+    acctSave(true);closeOverlay("modalOverlay");
+    toast("✓ Signed in with <b>"+providerName(provider)+"</b>"+(state.myProfile.name?" — welcome, <b>"+esc(state.myProfile.name)+"</b>":"")+".");
+    var w=$("welcome");
+    if(w&&!w.classList.contains("gone"))enterApp("You're signed in with "+providerName(provider)+" ⚡");
+  })
+  .catch(function(){
+    toast("⚠ "+providerName(provider)+" sign-in didn't complete — <b>nothing was linked</b>. Your device account still works.");
+  });
+}
+/* welcome-screen social buttons (static HTML) */
+Array.prototype.forEach.call(document.querySelectorAll(".social-stack [data-social]"),function(b){
+  b.addEventListener("click",function(){handleSocialSignIn(b.getAttribute("data-social"));});
+});
+/* ================= IMAGE UPLOADS ================= */
+var PHOTO_MAX=6,PHOTO_FILE_MAX=12*1024*1024,PHOTO_BUDGET=2600000,CHAT_PHOTO_MAX=900000;
+function ensurePhotos(){
+  var m=state.myProfile;
+  if(!Array.isArray(m.photos))m.photos=[];
+  m.photos=m.photos.filter(function(x){return typeof x==="string"&&x.indexOf("data:image/")===0;}).slice(0,PHOTO_MAX);
+  if(typeof m.mainPhoto!=="number"||m.mainPhoto<0||m.mainPhoto>=Math.max(1,m.photos.length))m.mainPhoto=0;
+  return m.photos;
+}
+/* safety re-restore: if the core restore ran before photos existed
+   in an older saved object shape, pull them straight from storage */
+(function(){
+  if(ensurePhotos().length)return;
+  try{
+    var raw=localStorage.getItem(ACCT_KEY);if(!raw)return;
+    var a=JSON.parse(raw),p=(a&&a.profile)||{};
+    if(Array.isArray(p.photos)&&p.photos.length){
+      state.myProfile.photos=p.photos.filter(function(x){return typeof x==="string"&&x.indexOf("data:image/")===0;}).slice(0,PHOTO_MAX);
+      state.myProfile.mainPhoto=(typeof p.mainPhoto==="number"&&p.mainPhoto<state.myProfile.photos.length)?p.mainPhoto:0;
+    }
+    if(a&&a.linkedMethods)state.linkedMethods={device:!!a.linkedMethods.device,google:!!a.linkedMethods.google,facebook:!!a.linkedMethods.facebook,apple:!!a.linkedMethods.apple};
+  }catch(e){}
+})();
+function photosBytes(){return ensurePhotos().join("").length;}
+var uploadBar=document.createElement("div");
+uploadBar.id="uploadBar";uploadBar.setAttribute("role","status");
+uploadBar.innerHTML='<b id="uploadLbl">Adding photo…</b><div class="pm-progress on"><i id="uploadFill"></i></div>';
+document.body.appendChild(uploadBar);
+function showUploadProgress(label,pct){
+  uploadBar.classList.add("on");
+  $("uploadLbl").textContent=label;
+  $("uploadFill").style.width=Math.max(4,Math.min(100,pct))+"%";
+}
+function hideUploadProgress(){
+  setTimeout(function(){uploadBar.classList.remove("on");},450);
+}
+function processImageFile(file,maxDim,onProgress){
+  return new Promise(function(resolve,reject){
+    if(!file){reject(new Error("No photo was picked."));return;}
+    if(file.type&&file.type.indexOf("image/")!==0){
+      reject(new Error("That file isn't a photo — pick a JPG, PNG or WebP image."));return;
+    }
+    if(file.size>PHOTO_FILE_MAX){
+      reject(new Error("That photo is too large — it's over 12 MB. Pick a smaller one, or screenshot / export it at a lower size and try again."));return;
+    }
+    if(onProgress)onProgress(18,"Reading your photo…");
+    var url=URL.createObjectURL(file);
+    var img=new Image();
+    img.onload=function(){
+      try{
+        var w=img.naturalWidth||img.width,h=img.naturalHeight||img.height;
+        if(!w||!h)throw new Error("bad image");
+        var scale=Math.min(1,maxDim/Math.max(w,h));
+        function render(sc,q){
+          var cw=Math.max(1,Math.round(w*sc)),ch=Math.max(1,Math.round(h*sc));
+          var cv=document.createElement("canvas");cv.width=cw;cv.height=ch;
+          var cx=cv.getContext("2d");cx.drawImage(img,0,0,cw,ch);
+          return cv.toDataURL("image/jpeg",q);
+        }
+        if(onProgress)onProgress(62,"Shrinking it so it fits on this device…");
+        var data=render(scale,0.8);
+        if(data.length>520000)data=render(scale*0.72,0.68);
+        URL.revokeObjectURL(url);
+        if(onProgress)onProgress(92,"Saving to your profile…");
+        resolve(data);
+      }catch(e){
+        URL.revokeObjectURL(url);
+        reject(new Error("That photo couldn't be processed on this device — try a JPG or PNG."));
+      }
+    };
+    img.onerror=function(){
+      URL.revokeObjectURL(url);
+      reject(new Error("That photo couldn't be opened — some formats (like HEIC from iPhone) don't load in every browser. Try a JPG or PNG export."));
+    };
+    img.src=url;
+  });
+}
+function pickImages(options){
+  var input=document.createElement("input");
+  input.type="file";input.accept="image/*";
+  if(options.multiple)input.multiple=true;
+  input.style.display="none";document.body.appendChild(input);
+  input.addEventListener("change",function(){
+    var files=Array.prototype.slice.call(input.files||[]);
+    if(input.parentNode)input.parentNode.removeChild(input);
+    if(!files.length){if(options.onCancel)options.onCancel();return;}
+    var i=0;
+    function next(){
+      if(i>=files.length){hideUploadProgress();if(options.onDone)options.onDone();return;}
+      var f=files[i++];
+      processImageFile(f,options.maxDim||880,options.onProgress||showUploadProgress)
+      .then(function(dataUrl){options.onImage(dataUrl,f);next();})
+      .catch(function(err){
+        hideUploadProgress();
+        if(options.onError)options.onError(err&&err.message?err.message:"That photo couldn't be added.");
+        next();
+      });
+    }
+    next();
+  });
+  input.click();
+}
+
+/* ---------- Profile photo manager (inside Edit Profile) ---------- */
+var pmView=0;
+function photoManagerHTML(){
+  var photos=ensurePhotos();
+  if(pmView>=photos.length)pmView=Math.max(0,photos.length-1);
+  var main=photos.length?photos[state.myProfile.mainPhoto]:"";
+  var view=photos.length?photos[pmView]:"";
+  var h='<div class="field" style="margin-top:18px"><label>Your photos <span style="color:var(--dim)">'+photos.length+' of '+PHOTO_MAX+' · saved on this device</span></label>';
+  if(photos.length){
+    h+='<div class="pm-main"><img src="'+view+'" alt="Your profile photo '+(pmView+1)+'">'
+      +(photos.length>1?'<button class="pm-nav prev" id="pmPrev" type="button" aria-label="Previous photo">‹</button><button class="pm-nav next" id="pmNext" type="button" aria-label="Next photo">›</button>':"")
+      +(pmView===state.myProfile.mainPhoto?'<span class="pm-main-tag">★ MAIN PHOTO</span>':"")
+      +'<span class="pm-count-tag">'+(pmView+1)+' / '+photos.length+'</span></div>'
+      +'<div class="pm-grid">'
+      +photos.map(function(src,ix){
+        return '<div class="pm-thumb'+(ix===state.myProfile.mainPhoto?" is-main":"")+'"><img src="'+src+'" alt="Profile photo '+(ix+1)+'">'
+          +'<div class="pm-ctl">'
+          +'<button type="button" data-pm="left" data-ix="'+ix+'" aria-label="Move photo '+(ix+1)+' earlier">←</button>'
+          +'<button type="button" data-pm="right" data-ix="'+ix+'" aria-label="Move photo '+(ix+1)+' later">→</button>'
+          +'<button type="button" data-pm="del" data-ix="'+ix+'" class="del" aria-label="Delete photo '+(ix+1)+'">✕ Delete</button>'
+          +(ix===state.myProfile.mainPhoto?'<button type="button" class="main-btn" disabled>★ Main</button>':'<button type="button" data-pm="main" data-ix="'+ix+'" class="main-btn">☆ Set main</button>')
+          +'</div></div>';
+      }).join("")+'</div>';
+  }else{
+    h+='<div class="pm-empty">No photos yet.<br>Add your first one below — camera or photo library. A face pic is never required, and you can delete photos anytime.</div>';
+  }
+  h+=(photos.length<PHOTO_MAX?'<button class="cta ghost" id="pmAdd" type="button" style="margin-top:2px">📷 Add photos — camera or library</button>':"")
+    +'<div class="pm-progress" id="pmProg"><i id="pmFill"></i></div>'
+    +'<p class="pm-status" id="pmStatus"></p><p class="pm-err" id="pmErr"></p>'
+    +'<p class="note">Photos are shrunk on your device and saved only inside your on-device account — they reload with your profile, and nothing is uploaded anywhere in this preview. First photo you set as ★ Main is the one people see first.</p></div>';
+  return h;
+}
+function refreshPhotoManager(wrap){
+  wrap.innerHTML=photoManagerHTML();
+  bindPhotoManager(wrap);
+  var bar=$("compBar"),lbl=$("compLbl");
+  if(bar)bar.style.width=completeness()+"%";
+  if(lbl)lbl.textContent=completeness()+"% complete";
+}
+function bindPhotoManager(wrap){
+  var prev=$("pmPrev"),next=$("pmNext");
+  if(prev)prev.addEventListener("click",function(){var n=ensurePhotos().length;pmView=(pmView-1+n)%n;refreshPhotoManager(wrap);});
+  if(next)next.addEventListener("click",function(){var n=ensurePhotos().length;pmView=(pmView+1)%n;refreshPhotoManager(wrap);});
+  Array.prototype.forEach.call(wrap.querySelectorAll("[data-pm]"),function(b){
+    b.addEventListener("click",function(){
+      var act=b.getAttribute("data-pm"),ix=+b.getAttribute("data-ix");
+      var photos=ensurePhotos(),m=state.myProfile;
+      if(act==="del"){
+        photos.splice(ix,1);
+        if(m.mainPhoto>=photos.length)m.mainPhoto=Math.max(0,photos.length-1);
+        else if(ix<m.mainPhoto)m.mainPhoto--;
+        if(pmView>=photos.length)pmView=Math.max(0,photos.length-1);
+        toast("Photo deleted from this device.");
+      }else if(act==="main"){
+        m.mainPhoto=ix;pmView=ix;toast("★ That's your <b>main photo</b> now.");
+      }else if(act==="left"||act==="right"){
+        var jx=act==="left"?ix-1:ix+1;
+        if(jx<0||jx>=photos.length)return;
+        var tmp=photos[ix];photos[ix]=photos[jx];photos[jx]=tmp;
+        if(m.mainPhoto===ix)m.mainPhoto=jx;else if(m.mainPhoto===jx)m.mainPhoto=ix;
+        pmView=jx;
+      }
+      if(!acctSave(true)){
+        var e=$("pmErr");if(e)e.textContent="Your device storage is full — that change is only saved for this session.";
+      }
+      refreshPhotoManager(wrap);
+    });
+  });
+  var add=$("pmAdd");
+  if(add)add.addEventListener("click",function(){
+    var errEl=$("pmErr"),stEl=$("pmStatus");
+    if(errEl)errEl.textContent="";
+    pickImages({
+      multiple:true,maxDim:880,
+      onProgress:function(pct,label){
+        showUploadProgress(label,pct);
+        var prog=$("pmProg"),fill=$("pmFill");
+        if(prog)prog.classList.add("on");
+        if(fill)fill.style.width=pct+"%";
+        if(stEl)stEl.textContent=label;
+      },
+      onImage:function(dataUrl){
+        var photos=ensurePhotos();
+        if(photos.length>=PHOTO_MAX){if(errEl)errEl.textContent="You're at the 6-photo max — delete one before adding another.";return;}
+        if(photosBytes()+dataUrl.length>PHOTO_BUDGET){if(errEl)errEl.textContent="That photo would overflow your on-device storage — delete a photo first, or pick a smaller one.";return;}
+        photos.push(dataUrl);
+        if(photos.length===1)state.myProfile.mainPhoto=0;
+        pmView=photos.length-1;
+        if(!acctSave(true)){
+          photos.pop();
+          if(errEl)errEl.textContent="Your device storage is full, so that photo couldn't be saved. Delete a photo and try again.";
+          return;
+        }
+        if(stEl)stEl.textContent="Photo saved ✓ — it's in your profile now.";
+      },
+      onError:function(msg){if(errEl)errEl.textContent=msg;},
+      onDone:function(){
+        var prog=$("pmProg");if(prog)prog.classList.remove("on");
+        refreshPhotoManager(wrap);
+      },
+      onCancel:function(){}
+    });
+  });
+}
+var _oepPhotos=openEditProfile;
+openEditProfile=function(){
+  _oepPhotos();
+  var panel=$("modalPanel");if(!panel)return;
+  Array.prototype.forEach.call(panel.querySelectorAll(".note"),function(n){
+    if(/Photos:/.test(n.textContent))n.textContent="Your photos live right below — add up to 6, reorder them, set a main, delete anytime. Private album stays locked until you grant access.";
+  });
+  var saveBtn=$("epSave");if(!saveBtn||$("pmWrap"))return;
+  pmView=state.myProfile.mainPhoto||0;
+  var wrap=document.createElement("div");wrap.id="pmWrap";
+  wrap.innerHTML=photoManagerHTML();
+  saveBtn.parentNode.insertBefore(wrap,saveBtn);
+  bindPhotoManager(wrap);
+};
+/* Pulse Control: show the real main photo */
+var _opcPhotos=openPulseControl;
+openPulseControl=function(){
+  _opcPhotos();
+  var panel=$("modalPanel"),photos=ensurePhotos();
+  if(!panel||!photos.length||$("pcAva"))return;
+  var h=panel.querySelector("h3");if(!h)return;
+  var img=document.createElement("img");
+  img.id="pcAva";img.className="pc-ava";img.alt="Your main profile photo";
+  img.src=photos[state.myProfile.mainPhoto||0];
+  h.parentNode.insertBefore(img,h.nextSibling);
+};
+/* Onboarding: optional first photo, same pipeline */
+(function(){
+  var step=document.querySelector('.ob-step[data-step="1"]');
+  if(!step||$("obPhotoBtn"))return;
+  var d=document.createElement("div");d.className="field";
+  d.innerHTML='<label>Profile photo (optional)</label><div id="obPhotoPrev"></div>'
+    +'<button class="chip" id="obPhotoBtn" type="button">📷 Add a photo — camera or library</button>'
+    +'<p class="hint" style="font-size:13px;color:var(--muted);margin:7px 2px 0">Shrunk on your device and saved with your profile. Add up to 6 and reorder them later in Edit Profile.</p>'
+    +'<p class="pm-err" id="obPhotoErr"></p>';
+  step.appendChild(d);
+  function prev(){
+    var el=$("obPhotoPrev");if(!el)return;
+    var photos=ensurePhotos();
+    el.innerHTML=photos.length?'<img class="ob-photo-prev" src="'+photos[state.myProfile.mainPhoto||0]+'" alt="Your profile photo">':"";
+  }
+  prev();
+  $("obPhotoBtn").addEventListener("click",function(){
+    var errEl=$("obPhotoErr");if(errEl)errEl.textContent="";
+    pickImages({multiple:false,maxDim:880,
+      onImage:function(dataUrl){
+        var photos=ensurePhotos();
+        if(photos.length>=PHOTO_MAX){if(errEl)errEl.textContent="You're at the 6-photo max — manage photos later in Edit Profile.";return;}
+        photos.push(dataUrl);state.myProfile.mainPhoto=photos.length-1;
+        if(!acctSave(true)){photos.pop();if(errEl)errEl.textContent="Device storage is full — skip the photo for now and add one later.";return;}
+        prev();toast("📷 Photo saved to your profile ✓");
+      },
+      onError:function(msg){if(errEl)errEl.textContent=msg;},
+      onDone:function(){}
+    });
+  });
+})();
+
+/* ================= CHAT PHOTOS ================= */
+function chatPeer(){
+  var id=state.chatWith;
+  var p=PROFILES.filter(function(x){return x.id===id;})[0];
+  return p||{id:id,name:"Chat",hue:0};
+}
+function sendChatPhoto(dataUrl,burn){
+  var id=state.chatWith;if(!id)return;
+  if(dataUrl.length>CHAT_PHOTO_MAX){
+    toast("⚠ That photo is still too big to send here — try a smaller one.");return;
+  }
+  if(!state.chats[id])state.chats[id]=[];
+  state.chats[id].push({who:"me",img:dataUrl,burn:!!burn,opened:false,revealed:false});
+  var p=chatPeer();
+  renderChatMsgs(p);
+  if(typeof renderLobbyChat==="function"&&typeof lobby!=="undefined"&&lobby.open)renderLobbyChat(p);
+  if(!acctSave(true)){
+    toast("📷 Photo sent for this session — but device storage is full, so it may not be saved for next time. Delete a profile photo to free space.");
+  }else{
+    toast(burn?"🔥 View-once photo sent · <b>burns after one view</b> · screenshot alerts on":"📷 Photo sent");
+  }
+}
+function pickChatPhoto(burn){
+  if(!state.chatWith){toast("Open a chat first, then send a photo.");return;}
+  pickImages({multiple:false,maxDim:1080,
+    onImage:function(dataUrl){sendChatPhoto(dataUrl,burn);},
+    onError:function(msg){toast("⚠ "+esc(msg));},
+    onDone:function(){}
+  });
+}
+/* photo button (new) + burn button (rewired: it used to send a
+   placeholder with no image — now it picks a real photo) */
+(function(){
+  var pb=$("chatPhotoBtn");
+  if(pb)pb.addEventListener("click",function(){pickChatPhoto(false);});
+  var bb=$("burnBtn");
+  if(bb&&bb.parentNode){
+    var nb=bb.cloneNode(true);
+    bb.parentNode.replaceChild(nb,bb);
+    nb.addEventListener("click",function(){pickChatPhoto(true);});
+  }
+})();
+/* chat renderer: real images + view-once burn for chat photos */
+var _rcmPhotos=renderChatMsgs;
+renderChatMsgs=function(p){
+  if(!p||!p.id||!state.chats[p.id]){_rcmPhotos(p);return;}
+  var box=$("chatMsgs");if(!box){_rcmPhotos(p);return;}
+  box.innerHTML=state.chats[p.id].map(function(m,i){
+    if(m.who==="sys")return '<div class="bub sys">'+esc(m.text)+'</div>';
+    var rcpt=(m.who==="me"&&state.receipts)?'<span class="rcpt">✓✓ Read</span>':"";
+    var inner,attrs="";
+    if(m.burned||(m.burn&&m.opened&&!m.revealed)){
+      inner='<div class="burn burned">🔥 Burned after viewing</div>';
+    }else if(m.img&&m.revealed){
+      inner='<img class="chat-img" src="'+m.img+'" alt="View-once photo"><span class="photo-tag">🔥 View-once · burning…</span>';
+    }else if(m.burn){
+      inner='<div class="burn" style="background:'+grad((p.hue||0)+2)+'">👁 View-once photo<br><small>tap to view · then it burns</small></div>';
+      attrs=' data-burn="'+i+'" role="button" tabindex="0"';
+    }else if(m.img){
+      inner='<img class="chat-img" src="'+m.img+'" alt="'+(m.who==="me"?"Photo you sent":"Photo")+'">';
+    }else{
+      inner=esc(m.text||"");
+    }
+    return '<div class="bub '+(m.who==="me"?"me":"")+'"'+attrs+'>'+inner+rcpt+'</div>';
+  }).join("");
+  box.scrollTop=box.scrollHeight;
+  Array.prototype.forEach.call(box.querySelectorAll("[data-burn]"),function(el){
+    el.addEventListener("click",function(){
+      var ix=+el.getAttribute("data-burn");
+      var m=state.chats[p.id][ix];
+      if(!m||m.opened)return;
+      m.opened=true;
+      toast("Photo viewed — <b>burned</b>. Screenshot attempt would alert the sender.");
+      if(m.img){
+        m.revealed=true;renderChatMsgs(p);
+        setTimeout(function(){
+          m.revealed=false;m.img=null;m.burned=true;
+          if(state.chatWith===p.id)renderChatMsgs(p);
+          acctSave(true);
+        },2600);
+      }else{
+        renderChatMsgs(p);acctSave(true);
+      }
+    });
+  });
+};
+/* lobby side-chat: show real photos too */
+if(typeof renderLobbyChat==="function"){
+  var _rlcPhotos=renderLobbyChat;
+  renderLobbyChat=function(p){
+    var box=$("lobbyChatMsgs");
+    if(!box||!p||!state.chats[p.id]){_rlcPhotos(p);return;}
+    box.innerHTML=state.chats[p.id].map(function(m){
+      if(m.who==="sys")return '<div class="bub sys">'+esc(m.text)+'</div>';
+      var rcpt=(m.who==="me"&&state.receipts)?'<span class="rcpt">✓✓ Read</span>':"";
+      var inner;
+      if(m.burned||(m.burn&&m.opened&&!m.revealed))inner="🔥 Burned after viewing";
+      else if(m.img)inner='<img class="chat-img" src="'+m.img+'" alt="Photo in chat">'+(m.burn?'<span class="photo-tag">🔥 View-once</span>':"");
+      else if(m.burn)inner="🔥 View-once photo";
+      else inner=esc(m.text||"");
+      return '<div class="bub '+(m.who==="me"?"me":"")+'">'+inner+rcpt+'</div>';
+    }).join("");
+    box.scrollTop=box.scrollHeight;
+  };
+}
+
+/* ================= SETTINGS · SIGN-IN METHODS ================= */
+var _osAuth=openSafety;
+openSafety=function(){
+  _osAuth();
+  var panel=$("modalPanel");if(!panel||$("signMethods"))return;
+  if(!state.linkedMethods)state.linkedMethods={device:false,google:false,facebook:false,apple:false};
+  var lm=state.linkedMethods;
+  function row(key,iconHTML,iconCls,name,status,btnLbl){
+    return '<div class="sign-row"><div class="sg-ic '+iconCls+'">'+iconHTML+'</div>'
+      +'<div style="flex:1;min-width:0"><b>'+name+'</b><span>'+status+'</span></div>'
+      +'<button class="chip" data-sign="'+key+'">'+btnLbl+'</button></div>';
+  }
+  var wrap=document.createElement("div");
+  wrap.id="signMethods";
+  wrap.innerHTML='<div class="safety-sec"><h4>🔑 Sign-in methods</h4>'
+    +'<p>How you get into your PULSE account. Your device account is the real one today — social sign-in links the moment PULSE accounts go live, and PULSE never pretends a connection that did not happen.</p>'
+    +row("device","📱","dv","Device account",
+        (state.account==="account"||lm.device)?"● Linked — saved on this device":"Not set up yet — one step, no password",
+        (state.account==="account"||lm.device)?"Manage":"Set up")
+    +row("google",PROVIDER_ICON.google,"","Google",
+        lm.google?"● Linked":"Activates at launch",lm.google?"Linked ✓":"Connect")
+    +row("facebook",PROVIDER_ICON.facebook,"fb","Facebook",
+        lm.facebook?"● Linked":"Activates at launch",lm.facebook?"Linked ✓":"Connect")
+    +row("apple",PROVIDER_ICON.apple,"ap","Apple",
+        lm.apple?"● Linked":"Activates at launch",lm.apple?"Linked ✓":"Connect")
+    +'<p class="note">“Activates at launch” means exactly that: the button is wired and ready, and it will run the real Google / Facebook / Apple flow when accounts go live. Until then, tapping Connect explains this — it does not fake a link.</p></div>';
+  panel.appendChild(wrap);
+  Array.prototype.forEach.call(wrap.querySelectorAll("[data-sign]"),function(b){
+    b.addEventListener("click",function(){
+      var k=b.getAttribute("data-sign");
+      if(k==="device"){
+        if(state.account==="account"){closeOverlay("modalOverlay");openPulseControl();}
+        else continueOnDevice();
+        return;
+      }
+      handleSocialSignIn(k);
+    });
+  });
+};
+/* keep the device-account link flag honest + saved */
+setInterval(function(){
+  if(state.account==="account"&&state.linkedMethods&&!state.linkedMethods.device){
+    state.linkedMethods.device=true;acctSave(true);
+  }
+},1600);
+ensurePhotos();
+
 </script>
 </body>
 </html>
