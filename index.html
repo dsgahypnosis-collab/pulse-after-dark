@@ -714,6 +714,20 @@ body.discreet .deck-photo{filter:blur(5px)}
 .going-faces .gf{text-align:center;width:52px}
 .going-faces .gf div{width:46px;height:52px;border-radius:14px;background-size:600% 300%;background-repeat:no-repeat;margin:0 auto;border:1px solid rgba(255,255,255,.2)}
 .going-faces .gf span{font-size:11px;font-weight:800;color:var(--muted)}
+
+/* ===== SMART MATCH · compatibility only — interests, position fit,
+   intent, distance, activity, mutual likes. Never appearance. ===== */
+.badge.smatch{background:linear-gradient(115deg,#7C4DFF,#00B8D9);color:#fff;border-color:rgba(255,255,255,.35);box-shadow:0 4px 16px rgba(124,77,255,.5)}
+.ai-panel.smatch-panel{background:linear-gradient(130deg,rgba(124,77,255,.26),rgba(0,184,217,.14));border-color:rgba(139,124,255,.55)}
+.sm-reason{margin:8px 0 0;font-size:13px;font-weight:800;color:#E6EDF9;line-height:1.45}
+.sm-rows{display:flex;flex-direction:column;gap:8px}
+.sm-row{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:9px 11px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);backdrop-filter:blur(12px);min-height:0;transition:transform .25s var(--spring)}
+.sm-row:active{transform:scale(.98)}
+.sm-row .ph2{flex:0 0 46px;width:46px;height:54px;border-radius:14px;background-size:600% 300%;background-repeat:no-repeat;border:1px solid rgba(255,255,255,.18);box-shadow:0 8px 20px rgba(0,0,0,.45)}
+.sm-row .sm-mid{flex:1;min-width:0}
+.sm-row .sm-mid b{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sm-row .rsn{display:block;color:var(--muted);font-size:12px;font-weight:700;margin-top:1px;line-height:1.35}
+.sm-row .pct{flex:0 0 auto;font-family:var(--disp);font-weight:900;font-size:16px;background:linear-gradient(92deg,#B9A7FF,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
 </style>
 </head>
 <body>
@@ -825,7 +839,7 @@ body.discreet .deck-photo{filter:blur(5px)}
 <div id="onboard" role="dialog" aria-modal="true" aria-label="Create your profile">
   <div class="ob-card">
     <div class="grab"></div>
-    <div class="ob-dots" id="obDots"><i class="on"></i><i></i></div>
+    <div class="ob-dots" id="obDots"><i class="on"></i><i></i><i></i></div>
 
     <section class="ob-step on" data-step="0">
       <h2>First — are you 18 or older?</h2>
@@ -855,6 +869,20 @@ body.discreet .deck-photo{filter:blur(5px)}
         </div>
       </div>
       <p class="ob-err" id="obErr1"></p>
+    </section>
+
+    <section class="ob-step" data-step="2">
+      <h2>What are you into?</h2>
+      <p class="lede">Optional — this powers <b style="color:var(--text)">Smart Match</b>, your compatibility ranking. Shared interests count most, then position fit and what you're both looking for. It never scores looks. Skip now and add it anytime in My Pulse.</p>
+      <div class="field">
+        <label>Into</label>
+        <div class="row" id="obIntoRow"></div>
+      </div>
+      <div class="field">
+        <label>Looking for</label>
+        <div class="row" id="obLookRow"></div>
+      </div>
+      <p class="ob-err" id="obErr2"></p>
     </section>
 
     <div class="ob-nav">
@@ -1053,6 +1081,10 @@ function passes(p,ignoreView){
   if(f==="rubdown"&&!p.rubdown)return false;
   if(f==="verified"&&!p.verified)return false;
   if(f==="match"&&!isMatch(p))return false;
+  if(f==="topmatch"){
+    if(state.account!=="account")return false;
+    if(typeof smartMatch!=="function"||smartMatch(p).score<50)return false;
+  }
   if(f==="spots")return false;
   if(a.pos!=="Any"&&p.pos.indexOf(a.pos)<0)return false;
   if(a.onlineOnly&&p.online>15)return false;
@@ -1118,16 +1150,27 @@ function spotCardHTML(s){
 }
 function renderGrid(){
   var g=$("grid");
+  if(state.filter==="topmatch"&&state.account!=="account"){
+    /* Smart Match is an account feature: a guest landing on the Top
+       Matches view gets the signup prompt at the moment of use,
+       never a silent empty grid. */
+    state.filter="all";renderFilters();renderGrid();
+    openUpgrade("Smart Match");
+    return;
+  }
   if(state.filter==="spots"){
     /* Spots/venues are not part of PULSE — this filter renders no pins or cards, ever. */
     state.filter="all";
     return renderGrid();
   }else{
     var list=PROFILES.filter(function(p){return passes(p,false);})
-      .sort(function(a,b){return (isMatch(b)-isMatch(a))||(a.online-b.online)||(distMi(a)-distMi(b));});
-    var titles={all:"Nearby now",hosting:"Hosting now",now:"Looking right now",rubdown:"Offering rubdowns",verified:"Verified humans",match:"Signal matches"};
+      .sort(function(a,b){
+        if(state.filter==="topmatch"&&typeof smartMatch==="function")
+          return smartMatch(b).score-smartMatch(a).score;
+        return (isMatch(b)-isMatch(a))||(a.online-b.online)||(distMi(a)-distMi(b));});
+    var titles={all:"Nearby now",hosting:"Hosting now",now:"Looking right now",rubdown:"Offering rubdowns",verified:"Verified humans",match:"Signal matches",topmatch:"Top matches · compatibility"};
     $("sheetTitle").textContent=list.length?(titles[state.filter]||"Nearby now"):(((state.geo&&state.geo.city)||"Reno, NV").replace(/,.*$/,"")+" · nearby");
-    $("sheetSub").textContent=list.length?(list.length+" in map view · sorted by pulse"):("You're early — the map fills as locals join");
+    $("sheetSub").textContent=list.length?(list.length+" in map view · "+(state.filter==="topmatch"?"sorted by compatibility":"sorted by pulse")):("You're early — the map fills as locals join");
     g.innerHTML=list.length?list.map(cardHTML).join(""):
       '<div class="empty"><b>'+esc(((state.geo&&state.geo.city)||"Reno, NV"))+' — no one nearby right now</b>Your own pin and privacy ring are on the map above — pan or zoom, or loosen a filter.<br><button id="emptyReset">Reset view & filters</button></div>';
     var er=$("emptyReset");
@@ -1261,6 +1304,7 @@ function openProfile(id){
     +(ai?'<div class="ai-panel"><div><div class="ai-score" data-ai="'+ai.score+'">0%</div></div>'
       +'<div><small>✦ PULSE AI · likely to reply</small><div class="why-chips">'
       +ai.why.map(function(w){return '<span>'+esc(w)+'</span>';}).join("")+'</div></div></div>':"")
+    +(typeof smartMatchHTML==="function"?smartMatchHTML(p):"")
     +'<p style="color:#D7DEEB;line-height:1.6;font-size:14.5px;margin:4px 0">'+esc(p.bio)+'</p>'
     +'<p style="margin:8px 0 0"><span class="age-badge'+(p.verified?"":" self")+'">'+(p.verified?"✓ 18+ AGE VERIFIED":"18+ SELF-ATTESTED")+'</span></p>'
     +'<div class="field" style="margin:14px 0 4px"><label>Looking for</label><div class="tagrow" style="margin:0">'
@@ -1292,6 +1336,8 @@ function openProfile(id){
   openOverlay("profileOverlay");
   $("profilePanel").querySelector("[data-close]").addEventListener("click",function(){closeOverlay("profileOverlay");});
   animateAiBadges($("profilePanel"));
+  var smg=$("smGuestGo");
+  if(smg)smg.addEventListener("click",function(){closeOverlay("profileOverlay");openUpgrade("Smart Match");});
   (function(){var idx=0,track=$("carTrack"),dots=$("carDots").children,thumbs=$("carThumbs").children;
     function go(n){idx=Math.max(0,Math.min(3,n));track.style.transform="translateX(-"+(idx*100)+"%)";
       for(var i=0;i<4;i++){dots[i].className=i===idx?"on":"";thumbs[i].className=i===idx?"on":"";}}
@@ -1747,13 +1793,32 @@ $("wExplore").addEventListener("click",function(){
   buzz(14);state.account="guest";
   enterApp("👻 Guest mode — browsing anonymously. Game invites & pin drops need a free account; upgrade anytime in Safety.");
 });
-var ob={step:0,ageOk:false,pos:"Vers",status:"Looking Now",intents:new Set(state.myIntents)};
+var ob={step:0,ageOk:false,pos:"Vers",status:"Looking Now",intents:new Set(state.myIntents),into:new Set()};
+function obBuildTaste(){
+  var ir=$("obIntoRow"),lr=$("obLookRow");
+  if(!ir||ir.children.length)return;
+  ir.innerHTML=INTEREST_POOL.map(function(x){
+    return '<button class="chip'+(ob.into.has(x)?" on":"")+'" type="button" data-obinto="'+x+'">'+x+'</button>';}).join("");
+  lr.innerHTML=INTENT_OPTS.map(function(x){
+    return '<button class="chip'+(ob.intents.has(x)?" on pink":"")+'" type="button" data-oblook="'+x+'">'+x+'</button>';}).join("");
+  Array.prototype.forEach.call(ir.querySelectorAll("[data-obinto]"),function(b){
+    b.addEventListener("click",function(){var x=b.getAttribute("data-obinto");
+      if(ob.into.has(x))ob.into.delete(x);else ob.into.add(x);
+      b.classList.toggle("on");});
+  });
+  Array.prototype.forEach.call(lr.querySelectorAll("[data-oblook]"),function(b){
+    b.addEventListener("click",function(){var x=b.getAttribute("data-oblook");
+      if(ob.intents.has(x))ob.intents.delete(x);else ob.intents.add(x);
+      b.classList.toggle("on");b.classList.toggle("pink");});
+  });
+}
 function obRender(){
   Array.prototype.forEach.call(document.querySelectorAll(".ob-step"),function(el){
     el.classList.toggle("on",+el.getAttribute("data-step")===ob.step);});
   Array.prototype.forEach.call($("obDots").children,function(d,i){d.classList.toggle("on",i<=ob.step);});
   $("obBack").style.visibility=ob.step===0?"hidden":"visible";
-  $("obNext").textContent=ob.step===1?"Enter PULSE ⚡":"Continue";
+  $("obNext").textContent=ob.step===2?"Enter PULSE ⚡":"Continue";
+  if(ob.step===2)obBuildTaste();
 }
 Array.prototype.forEach.call(document.querySelectorAll("[data-agegate]"),function(b){
   b.addEventListener("click",function(){
@@ -1776,14 +1841,16 @@ $("obNext").addEventListener("click",function(){
     if(!ob.ageOk){$("obErr0").textContent="Confirm you're 18 or older to continue.";return;}
     ob.step=1;obRender();return;
   }
-  /* Finish right after name + Position + optional photo — the numeric
-     age input, intents, status and privacy controls all live in
-     My Pulse / Safety. The 18+ confirmation on the first step is
+  if(ob.step===1){ob.step=2;obRender();return;}
+  /* Finish after the optional Smart Match step — Into tags and
+     Looking for are skippable here and editable anytime in
+     My Pulse. The 18+ confirmation on the first step is
      the age gate. */
   $("obErr1").textContent="";
   var name=$("obName").value.trim()||"You";
   state.account="account";state.myProfile.name=name;
   state.myProfile.pos=ob.pos||"Vers";
+  state.myProfile.interests=new Set(ob.into);
   state.myProfile.lookingFor=new Set(ob.intents);
   state.myIntents=new Set(ob.intents);
   state.myStatus=ob.status||"Looking Now";
@@ -1868,12 +1935,13 @@ function openEditProfile(){
     +["Top","Vers Top","Vers","Vers Bottom","Bottom","Side"].map(function(x){
       return '<button class="chip'+(m.pos===x?" on":"")+'" data-eppos="'+x+'">'+x+'</button>';}).join("")+'</div></div>'
     +'<div class="field"><label>Bio</label><textarea id="epBio" rows="3" maxlength="280" placeholder="Say what you\'re about — direct beats mysterious.">'+esc(m.bio)+'</textarea></div>'
-    +'<div class="field"><label>Interests (pick 3+)</label><div class="row" id="epInts">'
+    +'<div class="field"><label>Into — what you\'re into (pick 3+)</label><div class="row" id="epInts">'
     +INTEREST_POOL.map(function(x){
       return '<button class="chip'+(m.interests.has(x)?" on":"")+'" data-epint="'+x+'">'+x+'</button>';}).join("")+'</div></div>'
     +'<div class="field"><label>Looking for</label><div class="row" id="epLook">'
     +INTENT_OPTS.map(function(x){
       return '<button class="chip'+(m.lookingFor.has(x)?" on pink":"")+'" data-eplook="'+x+'">'+x+'</button>';}).join("")+'</div></div>'
+    +'<p class="note" style="margin-top:2px">✦ <b style="color:var(--text)">Smart Match</b> ranks your compatibility from these — shared into counts most, then position fit, intent and distance. It never scores looks.</p>'
     +'<button class="cta" id="epSave">Save profile</button>'
     +'<p class="note">Photos: add up to 6 — your main photo is the one members see first. Your private album stays locked until you grant access.</p>');
   function syncMeter(){
@@ -1957,6 +2025,103 @@ aiScore=function(p){
   if(state.tapMutual.has(p.id)){r.score=Math.min(99,r.score+4);r.why=["👋 Mutual Tap"].concat(r.why).slice(0,4);}
   return r;
 };
+/* ================= SMART MATCH · compatibility only =================
+   Scores how compatible a member is with YOU from signals the app
+   already holds: shared "into" tags (biggest weight), complementary
+   Position, overlapping "looking for" intent, distance, being active
+   now, and mutual likes (Taps). It NEVER rates, scores, ranks or
+   infers anyone's physical attractiveness — no face/photo analysis,
+   no hotness score, visible or hidden. Runs on-device; no external
+   AI calls, no new data collection. */
+function posFit(mine,theirs){
+  var W={"Top":2,"Vers Top":1,"Vers":0,"Vers Bottom":-1,"Bottom":-2};
+  if(mine==="Side"||theirs==="Side"){
+    return (mine==="Side"&&theirs==="Side")?{s:12}:{s:7};
+  }
+  var a=W[mine],b=W[theirs];
+  if(a===undefined)a=0; if(b===undefined)b=0;
+  if(a*b<0)return {s:13+Math.min(3,Math.abs(a*b))};   /* opposite ends — complementary */
+  if(a===0&&b===0)return {s:12};                       /* both versatile */
+  if(a===0||b===0)return {s:11};                       /* one versatile */
+  return {s:4};                                        /* same end of the scale */
+}
+function smartMatch(p){
+  if(!p||p.blocked)return {score:0,reason:"",line:"",why:[]};
+  var mine=state.myProfile||{};
+  var myInto=mine.interests||new Set();
+  var theirInto=(p.tags&&p.tags.length?p.tags:(profileExtras(p).interests||[]));
+  var sharedInto=theirInto.filter(function(t){return myInto.has(t);});
+  var myLook=(mine.lookingFor&&mine.lookingFor.size)?mine.lookingFor:state.myIntents;
+  var sharedLook=(p.intents||[]).filter(function(t){return myLook.has(t);});
+  var mutual=!!(state.tapMutual&&state.tapMutual.has(p.id));
+  var iTapped=!!(state.tapped&&state.tapped.has(p.id));
+  var pf=posFit(mine.pos||"Vers",p.pos||"Vers");
+  var d=distMi(p);
+  var score=26;
+  if(sharedInto.length)score+=Math.min(34,sharedInto.length*13);  /* shared into — biggest weight */
+  score+=pf.s;                                                    /* position fit */
+  if(sharedLook.length)score+=Math.min(14,sharedLook.length*7);   /* same intent tonight */
+  score+=(d<0.3?10:d<0.75?8:d<1.5?5:d<3?2:0);                     /* closer = higher */
+  score+=(p.online===0?8:p.online<=5?6:p.online<=15?4:p.online<=60?1:0); /* active now */
+  if(mutual)score+=18;                                            /* he liked me back — hard boost */
+  else if(iTapped)score+=8;                                       /* I already liked him */
+  score=Math.max(32,Math.min(99,score));
+  var why=[];
+  if(mutual)why.push("👋 Mutual tap");
+  sharedInto.slice(0,2).forEach(function(t){why.push("You both like "+t);});
+  if(sharedLook.length)why.push("Both looking for "+sharedLook[0]);
+  if(pf.s>=13)why.push("Position fit · "+(mine.pos||"Vers")+" × "+p.pos);
+  if(p.online===0)why.push("● Active now");
+  if(why.length<4)why.push(distLbl(p)+" away");
+  var reason;
+  if(mutual)reason="You tapped each other";
+  else if(sharedInto.length>=2)reason="You both like "+sharedInto[0]+" + "+sharedInto[1];
+  else if(sharedInto.length===1)reason="You both like "+sharedInto[0];
+  else if(sharedLook.length)reason="Both looking for "+sharedLook[0];
+  else if(pf.s>=13)reason="Position fit · "+(mine.pos||"Vers")+" × "+p.pos;
+  else if(d<0.75)reason="Very close by";
+  else if(p.online<=5)reason="Active now";
+  else reason="Nearby tonight";
+  return {score:score,reason:reason,line:reason+" · "+distLbl(p),why:why.slice(0,4)};
+}
+function smartMatchHTML(p){
+  if(state.account!=="account"){
+    return '<div class="ai-panel smatch-panel"><div style="flex:1;min-width:0">'
+      +'<small>✦ SMART MATCH · COMPATIBILITY</small>'
+      +'<p class="sm-reason">See how compatible you two are — shared interests, position fit, intent and distance. Never looks.</p></div>'
+      +'<button class="chip on" id="smGuestGo" style="flex:0 0 auto">Create free account</button></div>';
+  }
+  var sm=smartMatch(p);
+  return '<div class="ai-panel smatch-panel"><div><div class="ai-score" data-ai="'+sm.score+'">0%</div></div>'
+    +'<div><small>✦ SMART MATCH · COMPATIBILITY</small><div class="why-chips">'
+    +sm.why.map(function(w){return '<span>'+esc(w)+'</span>';}).join("")
+    +'</div><p class="sm-reason">'+esc(sm.line)+'</p></div></div>';
+}
+function topMatchRows(){
+  var list=PROFILES.filter(function(p){return !p.blocked;})
+    .map(function(p){return {p:p,sm:smartMatch(p)};})
+    .filter(function(x){return x.sm.score>=50;})
+    .sort(function(a,b){return b.sm.score-a.sm.score;}).slice(0,4);
+  if(!list.length)return "";
+  var hint=(state.myProfile.interests&&state.myProfile.interests.size)
+    ?"compatibility — shared into, position fit, intent, distance"
+    :"add what you're into in My Pulse to sharpen this";
+  return '<div><div class="rail-head"><h3>✦ Top matches</h3><span>'+hint+'</span>'
+    +'<button data-rail-topmatch>See all</button></div>'
+    +'<div class="sm-rows">'+list.map(function(x){
+      return '<button class="sm-row" data-smface="'+x.p.id+'" aria-label="'+esc(x.p.name)+', '+x.sm.score+'% compatibility match. '+esc(x.sm.line)+'">'
+      +'<span class="ph2" style="'+avatarStyle(x.p)+'"></span>'
+      +'<span class="sm-mid"><b>'+esc(x.p.name)+(x.p.verified?" ✓":"")+'</b>'
+      +'<span class="rsn">'+esc(x.sm.line)+'</span></span>'
+      +'<span class="pct">'+x.sm.score+'%</span></button>';
+    }).join("")+'</div></div>';
+}
+function topMatchTeaser(){
+  return '<div class="hub-card"><div class="hub-row"><div class="grow"><h3>✦ Smart Match</h3>'
+    +'<p class="hub-sub">Compatibility matches ranked by shared interests, position fit, and what you\'re both looking for — never looks, never a hotness score.</p></div>'
+    +'<span class="live-pill">✦ AI</span></div>'
+    +'<button class="cta" id="smUnlock" style="margin-top:12px">See my top matches — free account</button></div>';
+}
 function tonightRank(p){
   var s=aiScore(p).score;
   if(isMatch(p))s+=14; if(p.now)s+=8; if(p.hosting)s+=6; if(p.verified)s+=4;
@@ -1971,9 +2136,11 @@ cardHTML=function(p){
   if(p.rubdown)badges+='<span class="badge rub">🤲 RUBDOWN · $'+rubPrice(p,60)+'</span>';
   if(p.joinedDays<=7)badges+='<span class="badge" style="color:#FF9CC6">✨ FRESH</span>';
   if(p.verified)badges+='<span class="badge ver">✓</span>';
+  var sm=state.account==="account"?smartMatch(p):null;
+  if(sm&&sm.score>=60)badges+='<span class="badge smatch" title="Smart Match — compatibility">✦ '+sm.score+'% MATCH</span>';
   var ai=state.aiScoring?aiScore(p):null;
   var streak=p.badges.length?p.badges[0].t:"";
-  return '<button class="card'+(isMatch(p)?" match":"")+'" data-card="'+p.id+'" aria-label="'+esc(p.name)+', '+p.age+(ai?', '+ai.score+'% likely to reply':'')+'">'
+  return '<button class="card'+(isMatch(p)?" match":"")+'" data-card="'+p.id+'" aria-label="'+esc(p.name)+', '+p.age+(ai?', '+ai.score+'% likely to reply':'')+(sm?', '+sm.score+'% compatibility match':'')+'">'
     +'<div class="ph" style="'+avatarStyle(p)+'"><span class="ini">'+esc(p.name[0])+'</span>'
     +(ai?'<span class="ai-badge" data-ai="'+ai.score+'">✦ 0%</span>':"")
     +'<div class="badges">'+badges+'</div>'
@@ -2034,6 +2201,7 @@ function renderRails(){
     +'<button id="bookingsBtn"><b>🤲 My bookings</b><span>'+state.bookings.filter(function(b){return b.status==="Upcoming";}).length+' upcoming · deposits & receipts</span></button>'
     +'<button id="earnBtn"><b>💸 Provider earnings</b><span>'+(state.provider.offering?"Offering rubdowns · payouts":"Offer rubdowns · set deposit")+'</span></button>'
     +'</div>'
+    +(state.account==="account"?topMatchRows():topMatchTeaser())
     +'<div><div class="rail-head"><h3>✓ Verified only</h3><span>liveness-checked, no bots</span>'
     +'<button data-rail-filter="verified">See all</button></div>'+faceRail(verified,null)+'</div>'
     +'<div><div class="rail-head"><h3>✨ Fresh faces</h3><span>joined this week</span>'
@@ -2044,6 +2212,17 @@ function renderRails(){
   $("meetSafeBtn").addEventListener("click",function(){openMeetSafe(null);});
   $("bookingsBtn").addEventListener("click",openBookings);
   $("earnBtn").addEventListener("click",openEarnings);
+  var smu=$("smUnlock");
+  if(smu)smu.addEventListener("click",function(){openUpgrade("Smart Match");});
+  Array.prototype.forEach.call(el.querySelectorAll("[data-smface]"),function(b){
+    b.addEventListener("click",function(){openProfile(b.getAttribute("data-smface"));});
+  });
+  Array.prototype.forEach.call(el.querySelectorAll("[data-rail-topmatch]"),function(b){
+    b.addEventListener("click",function(){
+      if(state.account!=="account"){openUpgrade("Smart Match");return;}
+      state.filter="topmatch";
+      renderFilters();renderMap();renderGrid();});
+  });
   Array.prototype.forEach.call(el.querySelectorAll("[data-face]"),function(b){
     b.addEventListener("click",function(){openProfile(b.getAttribute("data-face"));});
   });
