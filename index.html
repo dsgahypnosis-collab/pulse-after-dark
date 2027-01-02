@@ -855,7 +855,7 @@ body.discreet .deck-photo{filter:blur(5px)}
 <div id="onboard" role="dialog" aria-modal="true" aria-label="Create your profile">
   <div class="ob-card">
     <div class="grab"></div>
-    <div class="ob-dots" id="obDots"><i class="on"></i><i></i><i></i><i></i></div>
+    <div class="ob-dots" id="obDots"><i class="on"></i><i></i></div>
 
     <section class="ob-step on" data-step="0">
       <h2>First — are you 18 or older?</h2>
@@ -870,38 +870,10 @@ body.discreet .deck-photo{filter:blur(5px)}
     <section class="ob-step" data-step="1">
       <h2>Make it yours</h2>
       <p class="lede">A first name or nickname is plenty. No real name, no face pic required — ever.</p>
-      <div class="ob-grid2">
+      <div class="ob-grid2" style="grid-template-columns:1fr">
         <input type="text" id="obName" placeholder="Name or nickname" maxlength="24" autocomplete="nickname" aria-label="Name or nickname">
-        <input type="number" id="obAge" placeholder="Age" min="18" max="99" inputmode="numeric" aria-label="Your age">
-      </div>
-      <div class="field"><label>Position</label>
-        <div class="row" id="obPos"></div>
       </div>
       <p class="ob-err" id="obErr1"></p>
-    </section>
-
-    <section class="ob-step" data-step="2">
-      <h2>What are you down for?</h2>
-      <p class="lede">Pick your Signal Match intents. Nobody sees your picks — when a nearby guy's overlap, both your pins pulse pink. Change them anytime.</p>
-      <div class="row" id="obIntents"></div>
-      <p class="note">“Rubdown” means you're looking for massage / bodywork. Offering instead? Flip on “Offering rubdowns” in your Pulse control anytime.</p>
-      <div class="field"><label>Right now you're…</label>
-        <div class="row" id="obStatus"></div>
-      </div>
-    </section>
-
-    <section class="ob-step" data-step="3">
-      <h2>Your privacy, your radius</h2>
-      <p class="lede">Your pin is offset randomly inside this radius — nobody can triangulate you. Exact location is only ever shared 1-on-1 in chat, with a timer you set.</p>
-      <div class="field"><label>Location fuzz <output id="obFuzzOut">900 ft</output></label>
-        <input type="range" id="obFuzz" min="250" max="2640" step="10" value="900" aria-label="Location fuzz radius">
-      </div>
-      <div class="kv">
-        <div><small>Ghost Mode</small><b>One tap, invisible</b></div>
-        <div><small>Panic Lock</small><b>Instant decoy screen</b></div>
-        <div><small>Verification</small><b>✓ Liveness, no ID stored</b></div>
-        <div><small>Your pulse</small><b>Auto-expires in 90 min</b></div>
-      </div>
     </section>
 
     <div class="ob-nav">
@@ -1764,20 +1736,7 @@ function obRender(){
     el.classList.toggle("on",+el.getAttribute("data-step")===ob.step);});
   Array.prototype.forEach.call($("obDots").children,function(d,i){d.classList.toggle("on",i<=ob.step);});
   $("obBack").style.visibility=ob.step===0?"hidden":"visible";
-  $("obNext").textContent=ob.step===3?"Enter PULSE AFTER DARK ⚡":"Continue";
-  $("obPos").innerHTML=["Top","Vers Top","Vers","Vers Bottom","Bottom","Side"].map(function(x){
-    return '<button class="chip'+(ob.pos===x?" on":"")+'" data-obpos="'+x+'">'+x+'</button>';}).join("");
-  Array.prototype.forEach.call($("obPos").querySelectorAll("[data-obpos]"),function(b){
-    b.addEventListener("click",function(){ob.pos=b.getAttribute("data-obpos");obRender();});});
-  $("obIntents").innerHTML=INTENT_OPTS.map(function(x){
-    return '<button class="chip'+(ob.intents.has(x)?" on pink":"")+'" data-obintent="'+x+'">'+x+'</button>';}).join("");
-  Array.prototype.forEach.call($("obIntents").querySelectorAll("[data-obintent]"),function(b){
-    b.addEventListener("click",function(){var x=b.getAttribute("data-obintent");
-      if(ob.intents.has(x))ob.intents.delete(x);else ob.intents.add(x);obRender();});});
-  $("obStatus").innerHTML=[["Hosting","green"],["Looking Now",""],["Stealth",""]].map(function(x){
-    return '<button class="chip'+(ob.status===x[0]?" on "+x[1]:"")+'" data-obstatus="'+x[0]+'">'+x[0]+'</button>';}).join("");
-  Array.prototype.forEach.call($("obStatus").querySelectorAll("[data-obstatus]"),function(b){
-    b.addEventListener("click",function(){ob.status=b.getAttribute("data-obstatus");obRender();});});
+  $("obNext").textContent=ob.step===1?"Enter PULSE AFTER DARK ⚡":"Continue";
 }
 Array.prototype.forEach.call(document.querySelectorAll("[data-agegate]"),function(b){
   b.addEventListener("click",function(){
@@ -1785,7 +1744,6 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-agegate]"),functio
     else{ob.ageOk=false;$("obErr0").textContent="PULSE AFTER DARK is 18+ only — come back when you're of age. Stay safe.";}
   });
 });
-$("obFuzz").addEventListener("input",function(e){$("obFuzzOut").textContent=fuzzLbl(+e.target.value);});
 $("wStart").addEventListener("click",function(){buzz(14);ob.step=0;obRender();$("onboard").classList.add("open");});
 $("obBack").addEventListener("click",function(){if(ob.step>0){ob.step--;obRender();}});
 $("obNext").addEventListener("click",function(){
@@ -1794,14 +1752,13 @@ $("obNext").addEventListener("click",function(){
     if(!ob.ageOk){$("obErr0").textContent="Confirm you're 18 or older to continue.";return;}
     ob.step=1;obRender();return;
   }
-  /* Finish right after name + optional photo — position, intents,
-     status and privacy controls all live in My Pulse / Safety. */
-  var age=parseInt($("obAge").value,10);
-  if($("obAge").value&&(!age||age<18)){$("obErr1").textContent="You must be 18 or older to use PULSE AFTER DARK.";return;}
+  /* Finish right after name + optional photo — age, position, intents,
+     status and privacy controls all live in My Pulse / Safety. The 18+
+     confirmation on the first step is the age gate. */
   $("obErr1").textContent="";
   var name=$("obName").value.trim()||"You";
   state.account="account";state.myProfile.name=name;
-  state.myProfile.age=$("obAge").value||"";state.myProfile.pos=ob.pos||"Vers";
+  state.myProfile.pos=ob.pos||"Vers";
   state.myProfile.lookingFor=new Set(ob.intents);
   state.myIntents=new Set(ob.intents);
   state.myStatus=ob.status||"Looking Now";
@@ -7324,17 +7281,9 @@ openSafety=function(){
     for(var i=0;i<hide.length;i++){if(t.indexOf(hide[i])>=0){sp.style.display="none";break;}}
   });
 })();
-/* onboarding: two steps — 18+ gate, then name + optional photo + done */
-var _obrSimple=obRender;
-obRender=function(){
-  _obrSimple();
-  var dots=$("obDots");
-  if(dots&&dots.children.length>3){dots.children[2].style.display="none";dots.children[3].style.display="none";}
-  var age=$("obAge");if(age){age.style.display="none";age.setAttribute("aria-hidden","true");}
-  var step1=document.querySelector('.ob-step[data-step="1"]');
-  if(step1){var flds=step1.querySelectorAll(".field");if(flds.length){flds[0].style.display="none";flds[0].setAttribute("aria-hidden","true");}}
-  if(ob.step===1)$("obNext").textContent="Enter PULSE AFTER DARK ⚡";
-};
+/* onboarding: two steps in the source markup — 18+ gate, then name +
+   optional photo + done. Age, Position and every other profile field
+   live in Edit Profile (My Pulse), not in the signup step. */
 /* rails: drop the stacked PULSE+ panel and the repeated Why strip —
    pricing lives in My Pulse, Why PULSE lives on the welcome screen */
 var _rrSimple=renderRails;
@@ -7346,9 +7295,6 @@ renderRails=function(){
   Array.prototype.forEach.call(el.querySelectorAll(".why-strip"),function(w){w.remove();});
 };
 renderRails();
-/* Onboarding is two steps now — remove the old steps 2 & 3 panels
-   from the DOM entirely so nothing else is ever presented. */
-Array.prototype.forEach.call(document.querySelectorAll('.ob-step[data-step="2"],.ob-step[data-step="3"]'),function(el){el.remove();});
 </script>
 
 </body>
