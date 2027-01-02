@@ -6469,7 +6469,7 @@ else state.signedIn=true;
 <script>
 "use strict";
 /* ================================================================
-   REAL STREET MAP · Leaflet + CARTO dark basemap
+   REAL STREET MAP · Leaflet + Esri World Dark Gray Canvas
    ----------------------------------------------------------------
    The drawn map stays as the offline fallback. When Leaflet and
    its tiles load, the real street map takes over: smooth pan and
@@ -6529,12 +6529,17 @@ function lfInit(){
     if(!window.L)throw new Error("no leaflet");
     lfMap=L.map("leafMap",{zoomControl:false,attributionControl:true});
     lfMap.setView(lfCenter(),13);
-    var tiles=L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",{
-      attribution:"© OpenStreetMap contributors © CARTO",maxZoom:19,subdomains:"abcd"
+    var tiles=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",{
+      attribution:"© Esri © OpenStreetMap contributors",maxZoom:16
+    });
+    var labels=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}",{
+      maxZoom:16
     });
     tiles.on("tileload",function(){lfTileOk++;if(lfTileOk===1)lfShow();});
-    tiles.on("tileerror",function(){lfTileErr++;if(lfTileErr>=8&&lfTileOk===0)lfHide();});
+    tiles.on("tileerror",function(){lfTileErr++;if(lfTileErr>=8)lfHide();});
+    labels.on("tileerror",function(){lfTileErr++;if(lfTileErr>=8)lfHide();});
     tiles.addTo(lfMap);
+    labels.addTo(lfMap);
     lfMap.on("moveend zoomend",function(){renderGrid();});
     setTimeout(function(){if(!lfActive)lfHide();},8000);
   }).catch(function(){lfHide();});
@@ -7150,7 +7155,8 @@ var OC_RULES=["rules_version = '2';",
 "  match /databases/{database}/documents {",
 "    function isOwner() {",
 "      return request.auth != null",
-"        && request.auth.token.email == 'dsgahypnosis@gmail.com';",
+"        && request.auth.token.email == 'dsgahypnosis@gmail.com'",
+"        && request.auth.token.email_verified == true;",
 "    }",
 "    match /users/{uid} {",
 "      allow read: if request.auth != null;",
