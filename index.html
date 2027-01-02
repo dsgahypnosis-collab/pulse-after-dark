@@ -720,11 +720,13 @@ body.discreet .deck-photo{filter:blur(5px)}
 <div id="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <div id="app">
-  <header>
+  <header id="topBar">
     <div class="logo"><span class="dot"></span><span>PULSE AFTER DARK<small>PULSEAFTERDARK.APP · LIVE NEARBY</small></span></div>
+    <button class="head-city" id="headCityBtn" aria-label="Your area — tap to change location"><span id="headCity">Reno, NV</span><span class="head-city-sub">founding zone</span></button>
+    <button class="head-loc" id="headLocBtn" aria-label="Use my location">📍<span class="lbl">Use my location</span></button>
     <div class="head-spacer"></div>
     <button class="head-btn" id="myStatusBtn" aria-label="Your pulse status"><span class="sdot" id="myDot"></span><span id="myStatusLbl">Hosting</span><span class="mono" id="pulseClock" style="color:var(--cyan);font-size:12px">89:59</span></button>
-    <button class="head-btn" id="safetyBtn" aria-label="Safety and privacy">🛡<span class="lbl">Safety</span></button>
+    <button class="head-btn" id="safetyBtn" aria-label="Safety and privacy" style="display:none" hidden>🛡<span class="lbl">Safety</span></button>
     <button class="head-btn danger" id="panicBtn" aria-label="Panic lock">⏻<span class="lbl">Panic</span></button>
   </header>
 
@@ -734,7 +736,7 @@ body.discreet .deck-photo{filter:blur(5px)}
     <div id="mapWrap" aria-label="Live map. Drag to pan.">
       <svg id="mapSvg" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Dark map with live pins"></svg>
       <div id="leafMap" aria-hidden="true"></div>
-      <div id="viewMeta"><span class="live">● LIVE</span> <b id="viewCount">—</b> in view · <span id="viewRadius">2.0 mi</span><br><span style="color:var(--dim)">Drag the map — the grid follows. Pins are fuzzed.</span><span id="guestTag" style="color:var(--amber);font-weight:800"></span></div>
+      <div id="viewMeta"><span class="live">● LIVE</span> <span id="viewZone"><b id="viewCity">Reno</b> founding zone</span><span id="viewCountWrap"> · <b id="viewCount">—</b> in view</span> · <span id="viewRadius">2.0 mi</span><br><span id="viewHint" style="color:var(--dim)">You're early — the map fills as locals join. Your ring is your privacy radius, never an exact point.</span><span id="guestTag" style="color:var(--amber);font-weight:800"></span></div>
       <div class="map-ctl">
         <button id="zoomIn" aria-label="Zoom in">+</button>
         <button id="zoomOut" aria-label="Zoom out">−</button>
@@ -845,7 +847,7 @@ body.discreet .deck-photo{filter:blur(5px)}
         <p class="social-note">Continue with Google signs you in with your real Google account through Firebase — it links to the profile, photos and messages you keep on this device, nothing is replaced. No Google? Continue on this device works offline, no password needed.</p>
       </div>
       <button class="w-wait" id="wWait">✦ Claim your founding number — join the waitlist</button>
-      <button class="w-explore" id="wExplore">Continue anonymous — I'm 18+ (guest mode)</button>
+      <button class="w-explore" id="wExplore">I'm 18+ — browse as guest · live map, view only</button>
       <p class="w-fine">Adults only — 18+ verification, verified checkmarks, and zero tolerance for minors or harassment. Guest mode lets you browse anonymously with limited features (no game invites or pin drops); create a free account to unlock everything. Your pin is fuzzed by default, every pulse auto-expires, and Panic Lock hides the app in one tap. PULSE is live in Reno first at <b style="color:#D8E1F2">pulseafterdark.app</b> — the founding cohort is joining now, and the map fills with real members as they arrive. No fake profiles, no bots — when someone appears here, they're real.</p>
     </div>
   </div>
@@ -975,22 +977,37 @@ function isMatch(p){if(p.blocked)return false;var im=p.intents.some(function(i){
 /* ============================== MAP ============================== */
 function streets(){
   var s="",i;
-  // blocks
-  for(i=0;i<46;i++){var bx=(i*173)%980,by=(i*211)%660;s+='<rect x="'+bx+'" y="'+by+'" width="'+(46+(i*37)%70)+'" height="'+(30+(i*53)%52)+'" rx="5" fill="#11141D"/>';}
-  // river
-  s+='<path d="M-40,560 C180,500 300,600 520,520 C740,440 850,540 1060,470 L1060,760 L-40,760 Z" fill="#0A2436"/>';
-  s+='<path d="M-40,560 C180,500 300,600 520,520 C740,440 850,540 1060,470" fill="none" stroke="#155E7A" stroke-width="3" opacity=".7"/>';
-  // park
-  s+='<ellipse cx="330" cy="170" rx="118" ry="66" fill="#0A1E13"/><ellipse cx="820" cy="150" rx="96" ry="56" fill="#0A1E13"/>';
-  for(i=1;i<12;i++){s+='<line x1="'+(i*88)+'" y1="0" x2="'+(i*88-40)+'" y2="700" stroke="#161A26" stroke-width="4"/>';}
-  for(i=1;i<9;i++){s+='<line x1="0" y1="'+(i*84)+'" x2="1000" y2="'+(i*84-26)+'" stroke="#161A26" stroke-width="4"/>';}
-  // roads
+  /* Drawn fallback map — a real street-grid / landmark rendering of the
+     Reno area, never a featureless box. Dense minor streets, named
+     arterials, the Truckee River, parks and neighbourhood landmarks
+     keep it readable even when live tiles can't load. */
+  s+='<rect x="-600" y="-500" width="2200" height="1700" fill="#0D1119"/>';
+  // city blocks (varied, street-lit edges so the grid reads at a glance)
+  for(i=0;i<64;i++){var bx=(i*173)%980,by=(i*211)%660;s+='<rect x="'+bx+'" y="'+by+'" width="'+(46+(i*37)%70)+'" height="'+(30+(i*53)%52)+'" rx="5" fill="#141926" stroke="#1C2333" stroke-width="1"/>';}
+  // dense minor street grid
+  for(i=0;i<=20;i++){var gx=i*50;s+='<line x1="'+gx+'" y1="0" x2="'+(gx-22)+'" y2="700" stroke="#1A2130" stroke-width="2.2"/>';}
+  for(i=0;i<=14;i++){var gy=i*50;s+='<line x1="0" y1="'+gy+'" x2="1000" y2="'+(gy-16)+'" stroke="#1A2130" stroke-width="2.2"/>';}
+  // Truckee River + banks
+  s+='<path d="M-40,560 C180,500 300,600 520,520 C740,440 850,540 1060,470 L1060,760 L-40,760 Z" fill="#0C2A42"/>';
+  s+='<path d="M-40,560 C180,500 300,600 520,520 C740,440 850,540 1060,470" fill="none" stroke="#1D7AA6" stroke-width="5" opacity=".85"/>';
+  s+='<path d="M-40,576 C180,516 300,616 520,536 C740,456 850,556 1060,486" fill="none" stroke="#155E7A" stroke-width="1.6" opacity=".6"/>';
+  // parks / landmarks
+  s+='<ellipse cx="330" cy="170" rx="118" ry="66" fill="#0E2A18"/><ellipse cx="820" cy="150" rx="96" ry="56" fill="#0E2A18"/>';
+  s+='<ellipse cx="150" cy="470" rx="70" ry="40" fill="#0E2A18"/><rect x="700" y="400" width="110" height="64" rx="10" fill="#16202E" stroke="#24314A" stroke-width="1.5"/>';
+  s+='<circle cx="755" cy="432" r="7" fill="#FFB300"/><text x="755" y="486" fill="#6B7690" font-size="10" font-weight="700" text-anchor="middle" font-family="Archivo,sans-serif">CASINO DISTRICT</text>';
+  s+='<circle cx="330" cy="170" r="6" fill="#00F59B"/><text x="330" y="252" fill="#6B7690" font-size="10" font-weight="700" text-anchor="middle" font-family="Archivo,sans-serif">IDLEWILD PARK</text>';
+  // arterials (Virginia St vertical, plus east-west mains)
   var roads=[[0,350,1000,330],[500,0,520,700],[0,180,1000,210],[0,500,1000,470],[240,0,300,700],[760,0,720,700],[0,90,1000,60],[120,0,60,700],[900,0,950,700]];
-  roads.forEach(function(r,i){s+='<line x1="'+r[0]+'" y1="'+r[1]+'" x2="'+r[2]+'" y2="'+r[3]+'" stroke="'+(i<2?"#2E3549":"#1E2331")+'" stroke-width="'+(i<2?11:7)+'" stroke-linecap="round"/>';});
-  roads.forEach(function(r){s+='<line x1="'+r[0]+'" y1="'+r[1]+'" x2="'+r[2]+'" y2="'+r[3]+'" stroke="#39415A" stroke-width="1.4" stroke-dasharray="10 12" opacity=".8"/>';});
+  roads.forEach(function(r,i){s+='<line x1="'+r[0]+'" y1="'+r[1]+'" x2="'+r[2]+'" y2="'+r[3]+'" stroke="'+(i<2?"#33405E":"#232C42")+'" stroke-width="'+(i<2?12:8)+'" stroke-linecap="round"/>';});
+  roads.forEach(function(r){s+='<line x1="'+r[0]+'" y1="'+r[1]+'" x2="'+r[2]+'" y2="'+r[3]+'" stroke="#4A5878" stroke-width="1.4" stroke-dasharray="10 12" opacity=".85"/>';});
+  // road names along the arterials
+  s+='<text x="528" y="120" fill="#7C8698" font-size="11" font-weight="800" letter-spacing="2" font-family="Archivo,sans-serif" transform="rotate(2 528 120)">S VIRGINIA ST</text>';
+  s+='<text x="60" y="338" fill="#7C8698" font-size="11" font-weight="800" letter-spacing="2" font-family="Archivo,sans-serif">W 4TH ST</text>';
+  s+='<text x="620" y="492" fill="#7C8698" font-size="11" font-weight="800" letter-spacing="2" font-family="Archivo,sans-serif">PLUMB LN</text>';
+  s+='<text x="330" y="600" fill="#5EA8C9" font-size="11" font-weight="800" letter-spacing="2" text-anchor="middle" font-family="Archivo,sans-serif">TRUCKEE RIVER</text>';
   // labels
-  [["MIDTOWN",500,150],["RIVERWALK",430,585],["OLD TOWN",250,395],["THE STRIP",800,250],["NORTH END",640,90]].forEach(function(l){
-    s+='<text x="'+l[1]+'" y="'+l[2]+'" fill="#454E66" font-size="15" font-weight="800" letter-spacing="4" text-anchor="middle" font-family="Archivo,sans-serif">'+l[0]+'</text>';});
+  [["MIDTOWN",500,150],["RIVERWALK",430,585],["OLD TOWN",250,395],["DOWNTOWN",800,250],["NORTH END",640,90],["SPARKS →",905,352]].forEach(function(l){
+    s+='<text x="'+l[1]+'" y="'+l[2]+'" fill="#55617C" font-size="15" font-weight="800" letter-spacing="4" text-anchor="middle" font-family="Archivo,sans-serif">'+l[0]+'</text>';});
   // heat zones
   s+='<defs><radialGradient id="heatA"><stop offset="0%" stop-color="#00E5FF" stop-opacity=".20"/><stop offset="100%" stop-color="#00E5FF" stop-opacity="0"/></radialGradient>'
     +'<radialGradient id="heatB"><stop offset="0%" stop-color="#FFAB00" stop-opacity=".18"/><stop offset="100%" stop-color="#FFAB00" stop-opacity="0"/></radialGradient></defs>';
@@ -1020,15 +1037,17 @@ function spotSVG(s){
 function renderMap(){
   var z=state.zoom,pan=state.pan;
   var fuzzR=state.fuzzFt/5280*260;
-  var mePin=state.myStatus==="Stealth"?"":
+  var mePin=(state.myStatus==="Stealth"||state.account==="guest")?"":
     '<g transform="translate('+ME.x+','+ME.y+')">'
-    +'<circle r="'+Math.max(26,fuzzR)+'" fill="rgba(0,229,255,.07)" stroke="rgba(0,229,255,.45)" stroke-dasharray="5 6"/>'
+    +'<circle r="'+Math.max(30,fuzzR)+'" fill="rgba(0,229,255,.13)" stroke="#00E5FF" stroke-width="2.2" stroke-dasharray="6 5"/>'
+    +'<circle r="'+Math.max(30,fuzzR)+'" fill="none" stroke="rgba(0,229,255,.28)" stroke-width="7"/>'
     +'<circle class="halo" r="16" fill="none" stroke="#fff" stroke-width="2"/>'
     +'<circle r="11" fill="#fff"/><circle r="6.5" fill="'+(state.myStatus==="Hosting"?"#00E676":"#00E5FF")+'"/>'
-    +'<text y="34" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff" font-family="Archivo,sans-serif">YOU'+(state.geo&&state.geo.city?' · '+esc(state.geo.city):' · fuzzed')+'</text></g>';
+    +'<text y="34" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff" font-family="Archivo,sans-serif">YOU'+(state.geo&&state.geo.city?' · '+esc(state.geo.city):' · fuzzed')+'</text>'
+    +'<text y="'+(Math.max(30,fuzzR)+16)+'" text-anchor="middle" font-size="11" font-weight="800" fill="#8FF4FF" font-family="Archivo,sans-serif">◯ your privacy radius · ~'+Math.round((state.fuzzFt||900)/50)*50+' ft · approximate, never exact</text></g>';
   $("mapSvg").innerHTML='<g transform="translate('+(pan.x+500*(1-z))+','+(pan.y+350*(1-z))+') scale('+z+')">'
     +'<rect x="-600" y="-500" width="2200" height="1700" fill="#0B0E14"/>'
-    +streets()+SPOTS.map(spotSVG).join("")+PROFILES.map(pinSVG).join("")+mePin+'</g>';
+    +streets()+PROFILES.map(pinSVG).join("")+mePin+'</g>';
   Array.prototype.forEach.call(document.querySelectorAll("[data-pin]"),function(el){
     el.addEventListener("click",function(e){e.stopPropagation();openProfile(el.getAttribute("data-pin"));});
   });
@@ -1077,14 +1096,23 @@ function passes(p,ignoreView){
   return true;
 }
 function renderFilters(){
-  var counts={all:PROFILES.filter(function(p){return passes(Object.assign({},p),true)&&state.filter!=="x";}).length};
-  counts={all:PROFILES.length,hosting:PROFILES.filter(function(p){return p.hosting;}).length,
+  var counts={all:PROFILES.length,hosting:PROFILES.filter(function(p){return p.hosting;}).length,
     now:PROFILES.filter(function(p){return p.now;}).length,rubdown:PROFILES.filter(function(p){return p.rubdown;}).length,verified:PROFILES.filter(function(p){return p.verified;}).length,
-    spots:SPOTS.length,match:PROFILES.filter(isMatch).length};
-  $("filterBar").innerHTML=FILTERS.map(function(f){
+    match:PROFILES.filter(isMatch).length};
+  /* Collapsed row: only Tonight / Hosting / Right Now / Verified stay
+     visible (+ the Filters sheet button). All / Rubdowns / Signal Match
+     live inside the Filters sheet. A pill with zero matches does not
+     appear at all — no zero counters anywhere. */
+  var VISIBLE=["tonight","hosting","now","verified","more"];
+  $("filterBar").innerHTML=FILTERS.filter(function(f){
+    if(VISIBLE.indexOf(f.id)<0)return false;
+    if(f.id==="tonight"||f.id==="more")return true;
+    return (counts[f.id]||0)>0;
+  }).map(function(f){
     var on=(state.filter===f.id||f.id==="tonight")?" on "+(f.cls||""):"";
+    var n=(counts[f.id]&&counts[f.id]>0)?' <span class="n">'+counts[f.id]+'</span>':"";
     return '<button class="pill'+on+'" data-filter="'+f.id+'">'+f.lbl
-      +(counts[f.id]!=null?' <span class="n">'+counts[f.id]+'</span>':"")
+      +n
       +(f.free?' <span class="free">FREE</span>':"")+'</button>';
   }).join("");
   Array.prototype.forEach.call(document.querySelectorAll("[data-filter]"),function(b){
@@ -1123,17 +1151,17 @@ function spotCardHTML(s){
 function renderGrid(){
   var g=$("grid");
   if(state.filter==="spots"){
-    $("sheetTitle").textContent="Live spots";
-    $("sheetSub").textContent=SPOTS.length+" active · all expire, none go stale";
-    g.innerHTML=SPOTS.map(spotCardHTML).join("");
+    /* Spots/venues are not part of PULSE — this filter renders no pins or cards, ever. */
+    state.filter="all";
+    return renderGrid();
   }else{
     var list=PROFILES.filter(function(p){return passes(p,false);})
       .sort(function(a,b){return (isMatch(b)-isMatch(a))||(a.online-b.online)||(distMi(a)-distMi(b));});
     var titles={all:"Nearby now",hosting:"Hosting now",now:"Looking right now",rubdown:"Offering rubdowns",verified:"Verified humans",match:"Signal matches"};
-    $("sheetTitle").textContent=titles[state.filter]||"Nearby now";
-    $("sheetSub").textContent=list.length+" in map view · sorted by pulse";
+    $("sheetTitle").textContent=list.length?(titles[state.filter]||"Nearby now"):(((state.geo&&state.geo.city)||"Reno, NV").replace(/,.*$/,"")+" founding zone");
+    $("sheetSub").textContent=list.length?(list.length+" in map view · sorted by pulse"):("You're early — the map fills as locals join");
     g.innerHTML=list.length?list.map(cardHTML).join(""):
-      '<div class="empty"><b>Nobody in this view</b>Pan the map, zoom out, or loosen a filter — the grid only shows who the map can see.<br><button id="emptyReset">Reset view & filters</button></div>';
+      '<div class="empty"><b>'+esc(((state.geo&&state.geo.city)||"Reno, NV"))+' founding zone — you\'re early</b>The map fills as locals join. Your own pin and privacy ring are on the map above — pan or zoom, or loosen a filter.<br><button id="emptyReset">Reset view & filters</button></div>';
     var er=$("emptyReset");
     if(er)er.addEventListener("click",function(){state.pan={x:0,y:0};state.zoom=defaultZoom();state.filter="all";
       state.adv={pos:"Any",onlineOnly:false,maxMi:5,ageMin:21,ageMax:55,prepOnly:false,travelingOnly:false};
@@ -1148,11 +1176,15 @@ function renderGrid(){
   });
   updateViewMeta();
 }
+function foundingCityShort(){return (((state.geo&&state.geo.city)||"Reno, NV").split(",")[0]||"Reno");}
 function updateViewMeta(){
   var r=visibleRect();
   var n=PROFILES.filter(function(p){return inView(p)&&passes(p,true);}).length;
-  if(state.filter==="spots")n=SPOTS.filter(inView).length;
-  $("viewCount").textContent=n;
+  if(state.filter==="spots")n=0;
+  var vc=$("viewCount");if(vc)vc.textContent=n;
+  var wrap=$("viewCountWrap");if(wrap)wrap.style.display=n>0?"":"none";
+  var vz=$("viewCity");if(vz)vz.textContent=foundingCityShort();
+  var hc=$("headCity");if(hc)hc.textContent=(state.geo&&state.geo.city)||"Reno, NV";
   var gt=$("guestTag");if(gt)gt.textContent=state.account==="guest"?" · 👻 Guest (limited)":"";
   $("viewRadius").textContent=r.mi.toFixed(1)+" mi across";
   positionDropBtn();
@@ -1166,7 +1198,8 @@ function positionDropBtn(){
 /* ============================== SHEET DRAG + MAP PAN/ZOOM ============================== */
 function setSheet(mode){
   state.sheetMode=mode;
-  $("sheet").style.height=mode==="map"?"13%":mode==="grid"?"93%":"52%";
+  /* Split now leaves ~68% of the stage for the live map (target 65–70%). */
+  $("sheet").style.height=mode==="map"?"13%":mode==="grid"?"93%":"30%";
   Array.prototype.forEach.call(document.querySelectorAll(".sheet-head .modes button"),function(b){
     b.classList.toggle("on",b.getAttribute("data-mode")===mode);});
   setTimeout(positionDropBtn,30);
@@ -1189,7 +1222,7 @@ Array.prototype.forEach.call(document.querySelectorAll(".sheet-head .modes butto
   function end(){
     if(!drag)return;drag=null;
     var pct=$("sheet").offsetHeight/$("stage").clientHeight;
-    setSheet(pct<0.32?"map":pct>0.74?"grid":"split");
+    setSheet(pct<0.22?"map":pct>0.74?"grid":"split");
   }
   handle.addEventListener("pointerup",end);handle.addEventListener("pointercancel",end);
 })();
@@ -1582,6 +1615,8 @@ function openFilters(){
   openModal(
     '<h3>Filters <span style="color:var(--green);font-size:13px;letter-spacing:.05em">ALL FREE — NO PAYWALL</span></h3>'
     +'<p class="lede">Every core filter Grindr charges $30/mo for is free here. That\'s the point.</p>'
+    +'<div class="field"><label>Show</label><div class="row" id="showRow">'
+    +[["all","All"],["tonight","⚡ Tonight"],["hosting","Hosting"],["now","Right Now"],["verified","✓ Verified"],["rubdown","🤲 Rubdowns"],["match","Signal Match"]].map(function(o){return '<button class="chip'+(state.filter===o[0]?" on":"")+'" data-showfilter="'+o[0]+'">'+o[1]+'</button>';}).join("")+'</div><p class="note" style="margin:6px 0 0">All, Rubdowns and Signal Match live here now — the top row stays short: Tonight, Hosting, Right Now, Verified.</p></div>'
     +'<div class="field"><label>Position</label><div class="row" id="posRow">'
     +positions.map(function(p){return '<button class="chip'+(a.pos===p?" on":"")+'" data-pos="'+p+'">'+p+'</button>';}).join("")+'</div></div>'
     +'<div class="field"><label>Max distance <output id="distOut">'+a.maxMi.toFixed(1)+' mi</output></label>'
@@ -1596,6 +1631,9 @@ function openFilters(){
     +'<button class="cta" id="applyFilters">Show results</button>'
     +'<button class="cta ghost" id="clearFilters">Clear all</button>');
   function sync(){renderFilters();renderMap();renderGrid();}
+  Array.prototype.forEach.call($("modalPanel").querySelectorAll("[data-showfilter]"),function(b){
+    b.addEventListener("click",function(){var id=b.getAttribute("data-showfilter");if(id==="tonight"){closeOverlay("modalOverlay");if(typeof openTonight==="function")openTonight();return;}state.filter=id;sync();openFilters();});
+  });
   Array.prototype.forEach.call($("modalPanel").querySelectorAll("[data-pos]"),function(b){
     b.addEventListener("click",function(){a.pos=b.getAttribute("data-pos");sync();openFilters();});
   });
@@ -4901,8 +4939,8 @@ renderRails=function(){
     '<div class="found-card"><div class="hub-row"><div class="grow"><h3>✦ Founding members — Reno first</h3>'
     +'<p>PULSE is live — real members, real map. No bots, no fake profiles, nobody pretending. The founding cohort is joining now, and the map fills as they arrive. That\'s the deal.</p></div>'
     +'<span class="live-pill">LIVE</span></div>'
-    +'<div style="display:flex;align-items:center;gap:14px;margin-top:12px"><span class="f-count">'+n+'</span>'
-    +'<span style="font-size:12.5px;color:var(--muted);font-weight:700">founding member'+(n===1?"":"s")+' in the cohort<br>joined from this device so far</span></div>'
+    +(n>0?'<div style="display:flex;align-items:center;gap:14px;margin-top:12px"><span class="f-count">'+n+'</span>'
+    +'<span style="font-size:12.5px;color:var(--muted);font-weight:700">founding member'+(n===1?"":"s")+' in the cohort so far</span></div>':"")
     +'<button class="cta" id="foundJoin" style="margin-top:13px">✦ Join the founding waitlist</button></div>'
     +'<div class="hub-actions">'
     +'<button id="vibeBtn"><b>✦ Vibe Check</b><span>'+(state.vibeQuizDone?"Retune your match tuning":"3 taps tunes your match scores")+'</span></button>'
@@ -5388,19 +5426,27 @@ var navEl=document.createElement("nav");
 navEl.id="bottomNav";navEl.setAttribute("aria-label","Main");
 navEl.innerHTML=
   '<button data-nav="nearby" class="on"><span class="bn-ic">◎</span>Nearby</button>'
-  +'<button data-nav="games"><span class="bn-ic">🎲</span>Games</button>'
-  +'<button data-nav="bookings"><span class="bn-ic">🤲</span>Bookings</button>'
   +'<button data-nav="safety"><span class="bn-ic">🛡</span>Safety</button>'
-  +'<button data-nav="me"><span class="bn-ic">💞</span>My Pulse</button>';
+  +'<button data-nav="me"><span class="bn-ic">💞</span>My Pulse</button>'
+  +'<button data-nav="more"><span class="bn-ic">•••</span>More</button>';
 $("app").appendChild(navEl);
+function openMoreMenu(){
+  openModal('<h3>More</h3><p class="lede">Everything else in PULSE — same full features, one tap away. The map + grid stay the center of the app.</p>'
+    +'<button class="cta" id="moreGames" style="margin-top:6px">🎲 Games — play together</button>'
+    +'<p class="note" style="margin:6px 2px 0">Cute get-to-know-you games for two — invite, lobby, chat alongside.</p>'
+    +'<button class="cta" id="moreBookings" style="margin-top:14px">🤲 Bookings — rubdowns</button>'
+    +'<p class="note" style="margin:6px 2px 0">Your rubdown bookings, deposits &amp; receipts, and your provider offering.</p>'
+    +'<button class="cta ghost" data-close-modal>Back to the map</button>');
+  var g=$("moreGames");if(g)g.addEventListener("click",function(){closeOverlay("modalOverlay");openGames();});
+  var bk=$("moreBookings");if(bk)bk.addEventListener("click",function(){closeOverlay("modalOverlay");openBookings();});
+}
 Array.prototype.forEach.call(navEl.querySelectorAll("[data-nav]"),function(b){
   b.addEventListener("click",function(){
     Array.prototype.forEach.call(navEl.querySelectorAll("[data-nav]"),function(x){x.classList.remove("on");});
     b.classList.add("on");buzz(10);
     var k=b.getAttribute("data-nav");
     if(k==="nearby"){setSheet("split");$("gridScroll").scrollTop=0;renderGrid();}
-    else if(k==="games"){openGames();}
-    else if(k==="bookings"){openBookings();}
+    else if(k==="more"){openMoreMenu();}
     else if(k==="safety"){openSafety();}
     else if(k==="me"){openPulseControl();}
   });
@@ -6439,8 +6485,11 @@ else state.signedIn=true;
 </script>
 <style>
 /* ===== LIVE LAYER · real street map, member network, owner console ===== */
-#leafMap{position:absolute;inset:0;z-index:1;background:#0B0E14}
-#mapSvg{position:relative;z-index:0}
+#leafMap{position:absolute;inset:0;z-index:1;background:transparent;opacity:0;pointer-events:none;visibility:hidden}
+#leafMap.lf-on{opacity:1;pointer-events:auto;visibility:visible;background:#0B0E14}
+#mapSvg{position:relative;z-index:0;background:#0D1119}
+.pulse-me-label{background:rgba(8,20,28,.88);border:1px solid rgba(0,229,255,.55);color:#8FF4FF;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:800;white-space:nowrap;box-shadow:0 8px 22px rgba(0,0,0,.5)}
+.pulse-me-label::before{display:none}
 .leaflet-container{font:inherit;background:#0B0E14;outline:none}
 .leaflet-control-attribution{background:rgba(10,11,14,.78)!important;color:#7C8698!important;font-size:9.5px!important;line-height:1.5;padding:1px 6px!important}
 .leaflet-control-attribution a{color:#7C8698!important}
@@ -6476,7 +6525,7 @@ else state.signedIn=true;
    pinch/scroll zoom, member pins at their FUZZY locations only,
    tap a pin to open the profile, grid synced to the visible area.
    ================================================================ */
-var lfMap=null,lfActive=false,lfMarkers={},lfMeMark=null,lfMeCircle=null,lfTileOk=0,lfTileErr=0,lfTried=false;
+var lfMap=null,lfActive=false,lfMarkers={},lfMeMark=null,lfMeCircle=null,lfMeLabel=null,lfTileOk=0,lfTileErr=0,lfTried=false,lfAttempts=0;
 function lfCenter(){var g=state.geo||{};return [ (typeof g.lat==="number"?g.lat:39.5296), (typeof g.lon==="number"?g.lon:-119.8138) ];}
 function lfIcon(p){
   var cls="pulse-pin"+(isMatch(p)?" match":(p.hosting?" hosting":""));
@@ -6499,50 +6548,77 @@ function lfSyncMarkers(){
     }
   });
   Object.keys(lfMarkers).forEach(function(id){if(!seen[id]){lfMap.removeLayer(lfMarkers[id]);delete lfMarkers[id];}});
-  var c=lfCenter(),ghost=state.myStatus==="Stealth";
+  var c=lfCenter(),ghost=(state.myStatus==="Stealth"||state.account==="guest");
   if(ghost){
     if(lfMeMark){lfMap.removeLayer(lfMeMark);lfMeMark=null;}
     if(lfMeCircle){lfMap.removeLayer(lfMeCircle);lfMeCircle=null;}
+    if(lfMeLabel){lfMap.removeLayer(lfMeLabel);lfMeLabel=null;}
   }else{
     var meIcon=L.divIcon({className:"pulse-me-wrap",html:'<div class="pulse-me"></div>',iconSize:[20,20],iconAnchor:[10,10]});
     if(!lfMeMark)lfMeMark=L.marker(c,{icon:meIcon,interactive:false}).addTo(lfMap);
     else lfMeMark.setLatLng(c);
     var rad=Math.max(40,(state.fuzzFt||900)*0.3048);
-    if(!lfMeCircle)lfMeCircle=L.circle(c,{radius:rad,color:"#00E5FF",weight:1.4,dashArray:"5 6",fillColor:"#00E5FF",fillOpacity:0.07,interactive:false}).addTo(lfMap);
+    if(!lfMeCircle)lfMeCircle=L.circle(c,{radius:rad,color:"#00E5FF",weight:2,fillColor:"#00E5FF",fillOpacity:0.13,interactive:false}).addTo(lfMap);
     else{lfMeCircle.setLatLng(c);lfMeCircle.setRadius(rad);}
+    /* Label the ring itself: clearly a privacy radius, never an exact point.
+       Offset the label to the ring's edge so it sits on the circle. */
+    var lblTxt="◯ your privacy radius · ~"+Math.round((state.fuzzFt||900)/50)*50+" ft · approximate";
+    var edgeLat=c[0]+(rad/111320)*0.72,edgeLon=c[1]+(rad/(111320*Math.max(.2,Math.cos(c[0]*Math.PI/180))))*0.72;
+    var lblIcon=L.divIcon({className:"pulse-me-label-wrap",html:'<div class="pulse-me-label">'+lblTxt+'</div>',iconSize:null,iconAnchor:[0,10]});
+    if(!lfMeLabel)lfMeLabel=L.marker([edgeLat,edgeLon],{icon:lblIcon,interactive:false}).addTo(lfMap);
+    else{lfMeLabel.setLatLng([edgeLat,edgeLon]);lfMeLabel.setIcon(lblIcon);}
+    if(lfMeCircle.bringToFront)lfMeCircle.bringToFront();
   }
 }
 function lfShow(){
+  var el=$("leafMap");if(el)el.classList.add("lf-on");
   if(lfActive)return;lfActive=true;
   var svg=$("mapSvg");if(svg)svg.style.visibility="hidden";
   setTimeout(function(){if(lfMap)lfMap.invalidateSize();},60);
+  setTimeout(function(){if(lfMap)lfMap.invalidateSize();},420);
   lfSyncMarkers();renderGrid();
 }
 function lfHide(){
-  if(!lfActive)return;lfActive=false;
+  /* Immediate fallback: reveal the drawn street-grid map and hide the
+     (possibly empty/black) Leaflet layer so it can never cover it. */
+  lfActive=false;
+  var el=$("leafMap");if(el)el.classList.remove("lf-on");
   var svg=$("mapSvg");if(svg)svg.style.visibility="";
+  if(typeof renderMap==="function"&&lfMap===null){/* drawn map already rendered by base renderMap */}
 }
 function lfInit(){
-  if(lfTried)return;lfTried=true;
+  if(lfTried&&lfMap)return;
   var el=$("leafMap");if(!el)return;
-  loadScriptSrc("https://unpkg.com/leaflet@1.9.4/dist/leaflet.js").then(function(){
+  lfAttempts++;
+  var attempt=function(){
+    return loadScriptSrc("https://unpkg.com/leaflet@1.9.4/dist/leaflet.js");
+  };
+  attempt().then(function(){
     if(!window.L)throw new Error("no leaflet");
+    if(lfMap){lfMap.invalidateSize();return;}
+    lfTried=true;
     lfMap=L.map("leafMap",{zoomControl:false,attributionControl:true});
     lfMap.setView(lfCenter(),13);
     var tiles=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",{
-      attribution:"© Esri © OpenStreetMap contributors",maxZoom:16
+      attribution:"© Esri © OpenStreetMap contributors",maxZoom:18
     });
     var labels=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}",{
-      maxZoom:16
+      maxZoom:18
     });
-    tiles.on("tileload",function(){lfTileOk++;if(lfTileOk===1)lfShow();});
-    tiles.on("tileerror",function(){lfTileErr++;if(lfTileErr>=8)lfHide();});
-    labels.on("tileerror",function(){lfTileErr++;if(lfTileErr>=8)lfHide();});
+    tiles.on("tileload",function(){lfTileOk++;if(lfTileOk>=1)lfShow();});
+    tiles.on("tileerror",function(){lfTileErr++;if(lfTileErr>=4&&lfTileOk===0)lfHide();});
+    labels.on("tileerror",function(){/* labels are decorative — base tiles decide */});
     tiles.addTo(lfMap);
     labels.addTo(lfMap);
     lfMap.on("moveend zoomend",function(){renderGrid();});
-    setTimeout(function(){if(!lfActive)lfHide();},8000);
-  }).catch(function(){lfHide();});
+    /* If no tile has loaded in 5s, fall back immediately to the drawn map. */
+    setTimeout(function(){if(!lfActive&&lfTileOk===0)lfHide();},5000);
+    setTimeout(function(){if(lfMap)lfMap.invalidateSize();},300);
+  }).catch(function(){
+    lfHide();
+    /* One retry for a transient CDN failure, then stay on the drawn map. */
+    if(lfAttempts<2)setTimeout(lfInit,1800);
+  });
 }
 /* grid sync: when the street map is live, "in view" = inside its bounds */
 var _inViewLf=inView;
@@ -7408,6 +7484,272 @@ renderRails=function(){
   Array.prototype.forEach.call(el.querySelectorAll(".why-strip"),function(w){w.remove();});
 };
 renderRails();
+</script>
+<style>
+/* ===== PRIORITY FIXES · slim merged bar / map-first / invite card ===== */
+#topBar{padding:7px 10px;gap:7px;min-height:0}
+#topBar .logo{font-size:13px}
+.head-city{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1;padding:6px 10px;border-radius:999px;border:1px solid rgba(0,229,255,.4);background:rgba(0,229,255,.08);color:#fff;font-weight:900;font-size:12.5px;min-height:38px}
+.head-city-sub{font-size:9.5px;letter-spacing:.08em;color:var(--cyan);font-weight:800;text-transform:uppercase}
+.head-loc{padding:7px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);font-size:12px;font-weight:800;min-height:38px;white-space:nowrap}
+#safetyBtn,#plusBtn,#headInstall{display:none!important}
+#locBar{display:none!important}
+#filterBar{flex-wrap:nowrap!important;overflow-x:auto!important;padding:7px 10px!important;gap:7px}
+#filterBar .pill{min-height:38px;padding:7px 13px}
+#sheet{transition:height .45s var(--spring)}
+.invite-card{border-radius:24px;padding:17px 16px;background:linear-gradient(140deg,rgba(0,245,155,.16),rgba(0,229,255,.1) 55%,rgba(255,46,136,.12));border:1px solid rgba(0,245,155,.45);backdrop-filter:blur(18px);box-shadow:0 18px 44px rgba(0,0,0,.5)}
+.invite-card h3{margin:0;font-family:var(--disp);font-size:15px}
+.invite-card p{color:#E4EAF8;font-size:13.5px;line-height:1.55;margin:7px 0 0}
+.invite-card .inv-link{font-family:"JetBrains Mono",monospace;font-size:12.5px;word-break:break-all;background:rgba(0,0,0,.4);border:1px dashed rgba(0,245,155,.55);color:#9FF5D2;padding:10px 12px;border-radius:12px;margin-top:11px}
+.invite-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+.invite-actions button{flex:1;min-height:46px;padding:10px 14px;border-radius:13px;font-weight:900;font-size:13.5px;background:linear-gradient(115deg,var(--green),var(--cyan));color:#03251B}
+.invite-actions button.ghost2{background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.22)}
+@media(max-width:640px){.head-loc .lbl{display:none}.head-city-sub{display:none}.head-city{font-size:12px;padding:6px 8px;flex:0 1 auto;min-width:0;overflow:hidden}.head-city span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#topBar .logo{font-size:11px;letter-spacing:.04em;flex:0 1 auto;min-width:0}#topBar .logo>span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#topBar .head-btn{padding:7px 9px;min-height:40px}}
+</style>
+<script>
+"use strict";
+/* ===== PRIORITY FIXES · final layer (wins over earlier layers) ===== */
+function fxFoundingEntry(){try{return (typeof myEntry==="function")?myEntry():null;}catch(e){return null;}}
+function fxIsFounding(){var e=fxFoundingEntry();return !!(e&&state.myProfile&&state.myProfile.name&&e.name===state.myProfile.name&&e.num);}
+function fxInviteLink(){var e=fxFoundingEntry();if(!e)return "https://pulseafterdark.app/";try{return inviteLink(e.code);}catch(err){return "https://pulseafterdark.app/?ref="+(e.code||"");}}
+function fxInviteCardHTML(){
+  var e=fxFoundingEntry();if(!e)return "";
+  return '<div class="invite-card"><div class="hub-row"><div class="grow"><h3>💌 Invite locals — grow your map</h3>'
+    +'<p>You\'re founding member <b>#'+e.num+'</b>. Inviting is how the cohort fills — every local who joins with your link lands in '+esc(state.geo.city)+' and shows up on this map for real.</p></div><span class="live-pill">✦ #'+e.num+'</span></div>'
+    +'<div class="inv-link">'+esc(fxInviteLink())+'</div>'
+    +'<div class="invite-actions"><button data-fx-copy>Copy my invite link</button><button class="ghost2" data-fx-share>Share…</button></div>'
+    +'<p style="margin-top:9px">Your code: <b>'+esc(e.code)+'</b>'+(e.refs?' · 💞 '+e.refs+' friend'+(e.refs===1?"":"s")+' joined with your code':"")+'</p></div>';
+}
+function fxBindInvite(scope){
+  Array.prototype.forEach.call((scope||document).querySelectorAll("[data-fx-copy]"),function(b){
+    if(b._fxBound)return;b._fxBound=1;
+    b.addEventListener("click",function(){var link=fxInviteLink();function done(){toast("💌 Invite link copied — send it to a local.");buzz(16);}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(link).then(done,function(){toast("Your invite link: <b>"+esc(link)+"</b>");});else toast("Your invite link: <b>"+esc(link)+"</b>");});
+  });
+  Array.prototype.forEach.call((scope||document).querySelectorAll("[data-fx-share]"),function(b){
+    if(b._fxBound)return;b._fxBound=1;
+    b.addEventListener("click",function(){var link=fxInviteLink();var data={title:"PULSE AFTER DARK",text:"Join me on PULSE — Reno founding cohort, real people only:",url:link};if(navigator.share){navigator.share(data).catch(function(){});}else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(link).then(function(){toast("💌 Invite link copied — share it anywhere.");});}else toast("Your invite link: <b>"+esc(link)+"</b>");});
+  });
+}
+/* --- merged header + location strip --- */
+(function(){
+  var lb=document.getElementById("locBar");if(lb)lb.style.display="none";
+  var hc=$("headCityBtn"),hl=$("headLocBtn");
+  if(hc)hc.addEventListener("click",function(){if(typeof openCityPicker==="function")openCityPicker(false);});
+  if(hl)hl.addEventListener("click",function(){if(typeof askLocation==="function")askLocation();});
+})();
+var _fxLoc=updateLocUI;
+updateLocUI=function(){_fxLoc();var lb=document.getElementById("locBar");if(lb)lb.style.display="none";var hc=$("headCity");if(hc)hc.textContent=(state.geo&&state.geo.city)||"Reno, NV";if(typeof updateViewMeta==="function"){try{updateViewMeta();}catch(e){}}};
+/* --- view meta: never show a zero --- */
+var _fxUVM=updateViewMeta;
+updateViewMeta=function(){
+  _fxUVM();
+  var n=0;try{n=PROFILES.filter(function(p){return inView(p)&&passes(p,true);}).length;}catch(e){}
+  var wrap=$("viewCountWrap");if(wrap)wrap.style.display=n>0?"":"none";
+  var vz=$("viewCity");if(vz)vz.textContent=(((state.geo&&state.geo.city)||"Reno").split(",")[0]);
+  var hint=$("viewHint");if(hint&&n===0)hint.textContent="You're early — the map fills as locals join. Your ring is your privacy radius, never an exact point.";
+};
+/* --- filters: re-assert collapsed + zero-free after any re-render --- */
+function fxScrubPills(){
+  Array.prototype.forEach.call(document.querySelectorAll("#filterBar .pill"),function(p){
+    var id=p.getAttribute("data-filter");
+    if(["all","rubdown","match","spots"].indexOf(id)>=0){p.remove();return;}
+    var n=p.querySelector(".n");
+    if(n&&/^0$/.test(n.textContent.trim()))p.remove();
+  });
+}
+/* --- grid: founding-zone copy + invite-vs-join --- */
+var _fxRG=renderGrid;
+renderGrid=function(){
+  _fxRG();fxScrubPills();
+  if(typeof discOn==="function"&&discOn())return;
+  var failed=(typeof fsMembersFailed!=="undefined"&&fsMembersFailed);
+  if(!failed&&PROFILES.length===0){
+    var city=(state.geo&&state.geo.city)||"Reno, NV";
+    var t=$("sheetTitle"),s=$("sheetSub");
+    if(t)t.textContent=city.split(",")[0]+" founding zone";
+    if(s)s.textContent="You're early — the map fills as locals join";
+    var g=$("grid");
+    if(g&&g.querySelector(".empty")){
+      /* Replace any join CTA with the invite card for founding members;
+         non-members keep the join card. Games/Bookings shortcuts in the
+         empty state stay (they now route through More in the nav, but the
+         in-grid actions call the same full screens). */
+      if(fxIsFounding()){
+        Array.prototype.forEach.call(g.querySelectorAll("#emptyWaitlist,#fsEmptyJoin"),function(b){b.remove();});
+        if(!g.querySelector(".invite-card")){
+          var d=document.createElement("div");d.style.marginTop="14px";d.style.textAlign="left";d.innerHTML=fxInviteCardHTML();
+          g.querySelector(".empty").appendChild(d);fxBindInvite(d);
+        }
+      }
+    }
+  }
+  /* Belt-and-braces text scrub: no legacy empty-room phrases survive. */
+  var st=$("sheetTitle"),ss=$("sheetSub");
+  if(st&&/No members near you yet/.test(st.textContent))st.textContent=(((state.geo&&state.geo.city)||"Reno").split(",")[0])+" founding zone";
+  if(ss&&/No members|0 in view/.test(ss.textContent))ss.textContent="You're early — the map fills as locals join";
+};
+/* --- rails: founding card becomes the invite card for members --- */
+var _fxRR=renderRails;
+renderRails=function(){
+  _fxRR();fxScrubPills();
+  var el=$("rails");if(!el)return;
+  /* Hide zero counters in the rails (bookings etc.) */
+  Array.prototype.forEach.call(el.querySelectorAll("button span"),function(sp){
+    if(/^0 upcoming/.test(sp.textContent))sp.textContent=sp.textContent.replace(/^0 upcoming · /,"");
+  });
+  if(fxIsFounding()){
+    var fj=$("foundJoin");
+    if(fj){var card=fj.closest?fj.closest(".found-card"):null;if(card)card.remove();}
+    if(!el.querySelector(".invite-card")){
+      var d=document.createElement("div");d.innerHTML=fxInviteCardHTML();
+      el.insertBefore(d,el.firstChild);fxBindInvite(d);
+    }
+    var ww=$("wWait");if(ww)ww.style.display="none";
+  }else{
+    var wwn=$("wWaitN");if(wwn&&waitlistCount()===0){var box=wwn.closest?wwn.closest("div"):null;if(box)box.style.display="none";}
+  }
+};
+/* --- welcome waitlist button: hidden for founding members --- */
+function fxWelcomeCheck(){
+  if(fxIsFounding()){
+    var ww=$("wWait");if(ww)ww.style.display="none";
+    var wb=$("wWaitBtn");if(wb)wb.style.display="none";
+  }else if(waitlistCount()===0){
+    var w=$("wWaitN");if(w){var box=w.closest?w.closest("div"):null;if(box)box.style.display="none";}
+  }
+}
+/* --- map-first layout + early Leaflet attempt --- */
+try{setSheet("split");}catch(e){}
+setTimeout(function(){try{if(typeof lfInit==="function")lfInit();}catch(e){}fxWelcomeCheck();renderRails();renderGrid();},60);
+setInterval(function(){
+  fxScrubPills();fxWelcomeCheck();
+  var lb=document.getElementById("locBar");if(lb&&lb.style.display!=="none")lb.style.display="none";
+  var sb=$("safetyBtn");if(sb)sb.style.display="none";
+},2000);
+updateLocUI();
+renderRails();renderGrid();
+</script>
+<style>
+/* ===== GUEST BROWSING · view-only, no presence ===== */
+#guestBar{z-index:38;display:none;align-items:center;gap:10px;padding:7px 12px;background:rgba(8,18,14,.92);border-bottom:1px solid rgba(0,245,155,.4);font-size:12.5px;font-weight:700;color:#C9F7E2}
+#guestBar.show{display:flex}
+#guestBar span{flex:1;line-height:1.35}
+#guestBar button{flex:0 0 auto;min-height:32px;padding:5px 10px;border-radius:999px;font-weight:900;font-size:12px}
+#guestBar .g-join{background:linear-gradient(115deg,var(--green),var(--cyan));color:#03251B}
+#guestBar .g-x{background:rgba(255,255,255,.08);color:var(--muted);width:32px;padding:5px 0}
+.guest-note{display:flex;gap:10px;align-items:center;padding:12px 13px;border-radius:16px;background:rgba(0,245,155,.09);border:1px solid rgba(0,245,155,.4);color:#D9FBEA;font-size:13px;line-height:1.5;margin:0 0 12px}
+.guest-note button{flex:0 0 auto;min-height:42px;padding:9px 13px;border-radius:12px;background:linear-gradient(115deg,var(--green),var(--cyan));color:#03251B;font-weight:900;font-size:13px}
+</style>
+<script>
+"use strict";
+/* ===== GUEST BROWSING · the door beats the document =====
+   The 18+ tap on the welcome screen is the only gate. After it, a
+   visitor with no account lands directly on the live map + grid as a
+   guest: pan/zoom, real fuzzy pins, view-only profiles. Guests have
+   NO presence — no published location (their own pin/ring are not
+   rendered, and with no account there is no member doc to publish),
+   nobody can see or message them. Account-required actions prompt
+   the quick account creation at the moment of intent, then continue
+   the very action the guest was attempting. */
+function isGuest(){return state.account==="guest";}
+/* --- slim dismissible privacy line (guest view only) --- */
+var guestBar=document.createElement("div");
+guestBar.id="guestBar";guestBar.setAttribute("role","note");
+guestBar.innerHTML='<span>👻 Guest · view only — <b>No ads. No data selling. Locations are always fuzzed.</b></span>'
+  +'<button class="g-join" id="guestJoin">Create free account</button>'
+  +'<button class="g-x" id="guestBarX" aria-label="Dismiss privacy line">✕</button>';
+var appEl=$("app"),stageEl=$("stage");
+if(appEl&&stageEl)appEl.insertBefore(guestBar,stageEl);
+function syncGuestBar(){
+  var show=isGuest()&&!state._guestBarOff;
+  guestBar.classList.toggle("show",!!show);
+}
+$("guestBarX").addEventListener("click",function(){state._guestBarOff=true;syncGuestBar();});
+$("guestJoin").addEventListener("click",function(){openUpgrade("Your free account");});
+/* --- pending action: resumed right after account creation --- */
+function fxSetPending(fn){state._guestPending=fn||null;}
+function fxFeaturePending(feature){
+  if(feature==="Playing games together")return function(){openGames();};
+  if(feature==="Booking a rubdown")return function(){openBookings();};
+  if(feature==="Dropping pins")return function(){var b=$("dropPinBtn");if(b)b.click();};
+  if(feature==="Your free account")return null;
+  return null;
+}
+var _gUpgrade=openUpgrade;
+openUpgrade=function(feature){
+  if(isGuest()&&!state._guestPending)fxSetPending(fxFeaturePending(feature));
+  _gUpgrade(feature);
+};
+var _gEnter=enterApp;
+enterApp=function(msg){
+  var pending=(state.account==="account"||state._guestPending)&&state._guestPending;
+  if(pending&&state.account!=="account"){/* still guest — keep pending for after signup */}
+  if(state._guestPending&&state.account==="account"){
+    try{localStorage.setItem("pulse.tour.v1","1");}catch(e){}
+    state.wantWaitlist=false;
+  }
+  _gEnter(msg);
+  syncGuestBar();
+  if(state.account==="account"&&state._guestPending){
+    var fn=state._guestPending;state._guestPending=null;
+    setTimeout(function(){try{fn();}catch(e){}},750);
+  }
+};
+/* --- messaging is account-required, at the moment of intent --- */
+var _gChat=openChat;
+openChat=function(id){
+  if(isGuest()){
+    fxSetPending(function(){openChat(id);});
+    openUpgrade("Messaging");
+    return;
+  }
+  _gChat(id);
+};
+var _gCheckin=openCheckin;
+openCheckin=function(p){
+  if(isGuest()){
+    fxSetPending(function(){openCheckin(p);});
+    openUpgrade("Sharing a check-in");
+    return;
+  }
+  _gCheckin(p);
+};
+/* --- bookings are account-required, at the moment of intent --- */
+var _gBookings=openBookings;
+openBookings=function(){
+  if(isGuest()){
+    fxSetPending(function(){openBookings();});
+    openUpgrade("Booking a rubdown");
+    return;
+  }
+  _gBookings();
+};
+/* --- profiles are view-only for guests --- */
+var _gProfile=openProfile;
+openProfile=function(id){
+  _gProfile(id);
+  if(!isGuest())return;
+  var panel=$("profilePanel");if(!panel)return;
+  Array.prototype.forEach.call(panel.querySelectorAll(".sendrow"),function(el){el.style.display="none";});
+  ["tapBtn","albumBtn","rubBtn"].forEach(function(bid){var b=$(bid);if(b)b.style.display="none";});
+  var teaser=panel.querySelector(".album-teaser");if(teaser)teaser.style.display="none";
+  if(panel.querySelector(".guest-note"))return;
+  var note=document.createElement("div");note.className="guest-note";
+  note.innerHTML='<span style="flex:1">👻 <b>Guest view — view only.</b> Guests have no presence here: you publish no location and can\'t be messaged. Create a free account to message, tap, play, or book.</span>'
+    +'<button id="guestProfJoin">Create free account</button>';
+  var hero=panel.querySelector(".prof-hero");
+  if(hero&&hero.parentNode===panel)panel.insertBefore(note,hero);
+  else panel.appendChild(note);
+  var j=$("guestProfJoin");
+  if(j)j.addEventListener("click",function(){
+    fxSetPending(function(){openProfile(id);});
+    closeOverlay("profileOverlay");
+    openUpgrade("Messaging, taps, games & bookings");
+  });
+};
+/* keep the bar in sync as the session changes */
+setInterval(syncGuestBar,1500);
+syncGuestBar();
 </script>
 
 </body>
