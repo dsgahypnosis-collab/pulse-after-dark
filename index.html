@@ -873,6 +873,17 @@ body.discreet .deck-photo{filter:blur(5px)}
       <div class="ob-grid2" style="grid-template-columns:1fr">
         <input type="text" id="obName" placeholder="Name or nickname" maxlength="24" autocomplete="nickname" aria-label="Name or nickname">
       </div>
+      <div class="field">
+        <label>Position</label>
+        <div class="row" id="obPosRow">
+          <button class="chip" type="button" data-obpos="Top">Top</button>
+          <button class="chip" type="button" data-obpos="Vers Top">Vers Top</button>
+          <button class="chip on" type="button" data-obpos="Vers">Vers</button>
+          <button class="chip" type="button" data-obpos="Vers Bottom">Vers Bottom</button>
+          <button class="chip" type="button" data-obpos="Bottom">Bottom</button>
+          <button class="chip" type="button" data-obpos="Side">Side</button>
+        </div>
+      </div>
       <p class="ob-err" id="obErr1"></p>
     </section>
 
@@ -1744,6 +1755,13 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-agegate]"),functio
     else{ob.ageOk=false;$("obErr0").textContent="PULSE AFTER DARK is 18+ only — come back when you're of age. Stay safe.";}
   });
 });
+Array.prototype.forEach.call(document.querySelectorAll("[data-obpos]"),function(b){
+  b.addEventListener("click",function(){
+    ob.pos=b.getAttribute("data-obpos");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-obpos]"),function(x){
+      x.classList.toggle("on",x===b);});
+  });
+});
 $("wStart").addEventListener("click",function(){buzz(14);ob.step=0;obRender();$("onboard").classList.add("open");});
 $("obBack").addEventListener("click",function(){if(ob.step>0){ob.step--;obRender();}});
 $("obNext").addEventListener("click",function(){
@@ -1752,9 +1770,10 @@ $("obNext").addEventListener("click",function(){
     if(!ob.ageOk){$("obErr0").textContent="Confirm you're 18 or older to continue.";return;}
     ob.step=1;obRender();return;
   }
-  /* Finish right after name + optional photo — age, position, intents,
-     status and privacy controls all live in My Pulse / Safety. The 18+
-     confirmation on the first step is the age gate. */
+  /* Finish right after name + Position + optional photo — the numeric
+     age input, intents, status and privacy controls all live in
+     My Pulse / Safety. The 18+ confirmation on the first step is
+     the age gate. */
   $("obErr1").textContent="";
   var name=$("obName").value.trim()||"You";
   state.account="account";state.myProfile.name=name;
@@ -7271,7 +7290,7 @@ openSafety=function(){
    SIMPLICITY PASS · same features, dramatically less "much".
    One primary action per screen; secondary chips, banners and
    stacked panels are demoted or hidden; onboarding is name +
-   optional photo + done (everything else lives in My Pulse).
+   Position + optional photo + done (everything else lives in My Pulse).
    ================================================================ */
 /* welcome: keep the five chips that explain the app, hide the rest */
 (function(){
@@ -7282,8 +7301,9 @@ openSafety=function(){
   });
 })();
 /* onboarding: two steps in the source markup — 18+ gate, then name +
-   optional photo + done. Age, Position and every other profile field
-   live in Edit Profile (My Pulse), not in the signup step. */
+   Position + optional photo + done. The numeric age input and every
+   other profile field live in Edit Profile (My Pulse), not in the
+   signup step; Position is picked at signup and stays editable there. */
 /* rails: drop the stacked PULSE+ panel and the repeated Why strip —
    pricing lives in My Pulse, Why PULSE lives on the welcome screen */
 var _rrSimple=renderRails;
