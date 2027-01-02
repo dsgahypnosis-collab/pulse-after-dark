@@ -6612,6 +6612,11 @@ updateLocUI=function(){
    every on-device feature keeps working — never fake people.
    ================================================================ */
 var fsDb=null,fsState="unknown",fsEnsureP=null,fsUsersOn=false,fsNetToastShown=false,fsPublishSig="",fsPublishBusy=false,fsThreadSub=null,fsThreadIdCur="";
+/* profile-save confirmation: "live" only after Firestore confirms the
+   users/{uid} write; "failed" when the write is denied/fails (the
+   on-device account keeps working either way). fsMembersFailed marks
+   a members read that failed, so the grid never fakes an empty world. */
+var fsProfileState="unknown",fsProfileDirty=false,fsMembersFailed=false;
 state._reported=state._reported||{};state._blockedIds=state._blockedIds||new Set();
 try{
   var _fsRaw=localStorage.getItem(ACCT_KEY);
@@ -6660,12 +6665,14 @@ function fsEnsure(){
     return fsDb.collection("users").limit(1).get();
   })
   .then(function(){
-    fsState="on";fsEnsureP=null;fsStartUsers();fsPublishMe(true);fsFlushWaitlist();
+    fsState="on";fsEnsureP=null;fsMembersFailed=false;fsStartUsers();fsPublishMe(true);fsFlushWaitlist();
     if(typeof renderGrid==="function")renderGrid();
     return true;
   })
   .catch(function(){
-    fsState="off";fsEnsureP=null;fsNetToastOnce();
+    fsState="off";fsEnsureP=null;fsMembersFailed=true;
+    if(fsUid()){fsProfileState="failed";fsProfileDirty=true;}
+    fsUpdateProfileStatusUI();fsNetToastOnce();
     if(typeof renderGrid==="function")renderGrid();
     return false;
   });
@@ -6722,7 +6729,9 @@ function fsPublishSigNow(){
 }
 function fsPublishMe(force){
   var uid=fsUid();
-  if(!uid||fsState!=="on"||!fsDb||fsPublishBusy)return;
+  if(!uid)return;
+  if(fsState!=="on"||!fsDb){fsProfileDirty=true;return;}
+  if(fsPublishBusy)return;
   var sig=fsPublishSigNow();
   if(!force&&sig===fsPublishSig)return;
   fsPublishBusy=true;
@@ -6752,9 +6761,58 @@ function fsPublishMe(force){
       var fz=fsFuzzyLatLon();doc.lat=fz.lat;doc.lon=fz.lon;
     }
     return fsDb.collection("users").doc(uid).set(doc,{merge:true});
-  }).then(function(){fsPublishSig=fsPublishSigNow();fsPublishBusy=false;})
-  .catch(function(){fsPublishBusy=false;});
+  }).then(function(){
+    /* Firestore confirmed the write — only now is the profile "live". */
+    fsPublishSig=fsPublishSigNow();fsPublishBusy=false;
+    fsProfileState="live";fsProfileDirty=false;fsUpdateProfileStatusUI();
+  })
+  .catch(function(){
+    /* Denied or failed: say so plainly, keep the on-device account
+       working, and leave the profile dirty so it retries on its own. */
+    fsPublishBusy=false;fsProfileState="failed";fsProfileDirty=true;fsUpdateProfileStatusUI();
+  });
 }
+/* ---------- profile save status — plain and verifiable ----------
+   Signed-in users see one honest line in Settings and in My Pulse:
+   confirmed live only when Firestore accepted the users/{uid} write,
+   plainly "not saving" when it didn't. No jargon, no error codes. */
+function fsIsSignedIn(){
+  if(fsUid())return true;
+  return !!(state.linkedMethods&&state.linkedMethods.google&&state.googleUser);
+}
+function fsProfileStatusHTML(){
+  if(fsProfileState==="live")return '<b style="color:var(--green)">Profile live ✓ — saved to PULSE</b><br><span style="color:var(--muted)">Your real profile is saved in the live member network — this is the you other members see, not just a copy on this device.</span>';
+  if(fsProfileState==="failed")return '<b style="color:var(--amber)">Profile not saving — database permission needed</b><br><span style="color:var(--muted)">Your account still works on this device. PULSE keeps retrying on its own — you don\'t need to do anything.</span>';
+  return '<b style="color:var(--muted)">Saving your profile to PULSE…</b>';
+}
+function fsUpdateProfileStatusUI(){
+  var els=document.querySelectorAll(".fs-prof-status");
+  Array.prototype.forEach.call(els,function(el){
+    if(!fsIsSignedIn()){el.style.display="none";return;}
+    el.style.display="";el.innerHTML=fsProfileStatusHTML();
+  });
+}
+function fsInjectProfileStatus(panel){
+  if(!panel||!fsIsSignedIn())return;
+  if(panel.querySelector(".fs-prof-status")){fsUpdateProfileStatusUI();return;}
+  var sec=document.createElement("div");
+  sec.className="safety-sec";
+  sec.innerHTML='<h4>☁ Your profile</h4><p class="fs-prof-status" style="margin:0;line-height:1.55"></p>';
+  var sm=panel.querySelector("#signMethods");
+  if(sm&&sm.parentNode===panel)panel.insertBefore(sec,sm);
+  else panel.appendChild(sec);
+  fsUpdateProfileStatusUI();
+}
+var _osFsStatus=openSafety;
+openSafety=function(){
+  _osFsStatus();
+  fsInjectProfileStatus($("modalPanel"));
+};
+var _opcFsStatus=openPulseControl;
+openPulseControl=function(){
+  _opcFsStatus();
+  fsInjectProfileStatus($("modalPanel"));
+};
 /* ---------- read real members ---------- */
 function fsNormalize(uid,d,la,prev){
   var ints=Array.isArray(d.interests)?d.interests:[];
@@ -6780,6 +6838,7 @@ function fsNormalize(uid,d,la,prev){
   return p;
 }
 function fsIngest(snap){
+  fsMembersFailed=false;
   var me=fsUid(),old={};
   PROFILES.forEach(function(p){old[p.id]=p;});
   var next=[];
@@ -6800,7 +6859,10 @@ function fsStartUsers(){
   if(fsUsersOn||!fsDb)return;fsUsersOn=true;
   fsDb.collection("users").orderBy("lastActive","desc").limit(100)
   .onSnapshot(function(snap){fsIngest(snap);},function(){
-    fsState="off";fsNetToastOnce();if(typeof renderGrid==="function")renderGrid();
+    /* The members read failed (permissions / offline): flag it so the
+       grid says the network couldn't be reached instead of showing a
+       silent empty world, and allow a fresh subscription on retry. */
+    fsState="off";fsUsersOn=false;fsMembersFailed=true;fsNetToastOnce();if(typeof renderGrid==="function")renderGrid();
   });
 }
 /* ---------- founding waitlist → Firestore ---------- */
@@ -7003,6 +7065,20 @@ renderGrid=function(){
   if(typeof discOn==="function"&&discOn())return;
   if(PROFILES.length!==0)return;
   var g=$("grid");if(!g)return;
+  if(fsMembersFailed){
+    /* The members read failed — never dress that up as "nobody here." */
+    g.innerHTML='<div class="empty found-empty"><div class="big">📡</div>'
+      +'<b>Couldn\'t reach the member network</b>'
+      +'The live member list didn\'t load, so this isn\'t an empty map — it\'s an unreachable one. Check your connection and try again. Everything saved on this device still works.'
+      +'<button class="cta" id="fsNetRetry">↻ Try again</button>'
+      +(!fsUid()?'<p class="note" style="text-align:center">Signing in with Google is how you join the live member map.</p>':"")
+      +'</div>';
+    $("sheetTitle").textContent="Member network didn't load";
+    $("sheetSub").textContent="Couldn't reach PULSE — try again in a moment";
+    var rb=$("fsNetRetry");
+    if(rb)rb.addEventListener("click",function(){buzz(10);fsEnsure().then(function(){renderGrid();});});
+    return;
+  }
   var e=(typeof myEntry==="function")?myEntry():null;
   var line="No members near you yet — you're early. Invite someone — real people only, never fakes.";
   var signLine=(!fsUid()&&fsState==="on")?'<p class="note" style="text-align:center">Sign in with Google to put yourself on the map, too.</p>':"";
@@ -7022,10 +7098,18 @@ setInterval(function(){
   fsTickN++;
   if(fsState==="off"&&fsTickN%6===3)fsEnsure();
   if(fsState==="unknown"&&fsTickN===2)fsEnsure();
-  if(fsState==="on"){fsPublishMe(false);fsFlushWaitlist();}
+  if(fsState==="on"){fsPublishMe(fsProfileDirty);fsFlushWaitlist();}
   fsFlushReports();
 },7000);
 setTimeout(function(){fsEnsure();},1500);
+/* Self-heal: the moment connectivity returns, retry the network and
+   republish a profile whose save previously failed — the member never
+   has to redo anything. (Next app open is covered too: fsEnsure runs
+   on load and republishes on success.) */
+window.addEventListener("online",function(){
+  if(fsState==="on"){if(fsUid())fsPublishMe(true);}
+  else fsEnsure();
+});
 </script>
 <script>
 "use strict";
@@ -7167,7 +7251,9 @@ var OC_RULES=["rules_version = '2';",
 "        && (tid.split('_')[0] == request.auth.uid",
 "            || tid.split('_')[1] == request.auth.uid);",
 "      match /messages/{mid} {",
-"        allow read, write: if request.auth != null;",
+"        allow read, write: if request.auth != null",
+"          && (tid.split('_')[0] == request.auth.uid",
+"              || tid.split('_')[1] == request.auth.uid);",
 "      }",
 "    }",
 "    match /waitlist/{doc} {",
@@ -7220,7 +7306,8 @@ function openOwnerConsole(){
     h+='<div class="oc-sec"><h4>Firestore security rules — the real lock</h4>'
       +'<p class="oc-empty">This console\'s email check is just the door. The lock is Firestore\'s own rules: until the rules below are pasted into <b>Firebase Console → Firestore Database → Rules</b> and published, the waitlist and reports collections rely on whatever rules the project currently has. With these rules, only your Google account can read them — every other signed-in member is denied by the server, whatever client they use.</p>'
       +'<pre class="oc-rules" id="ocRulesPre"></pre>'
-      +'<button class="cta ghost" id="ocRulesCopy" type="button">📋 Copy the rules</button></div>';
+      +'<button class="cta ghost" id="ocRulesCopy" type="button">📋 Copy the rules</button>'
+      +'<p class="oc-empty" style="margin-top:10px">The same rules ship with the app itself as <a href="data:application/octet-stream;base64,cnVsZXNfdmVyc2lvbiA9ICcyJzsKc2VydmljZSBjbG91ZC5maXJlc3RvcmUgewogIG1hdGNoIC9kYXRhYmFzZXMve2RhdGFiYXNlfS9kb2N1bWVudHMgewogICAgZnVuY3Rpb24gaXNPd25lcigpIHsKICAgICAgcmV0dXJuIHJlcXVlc3QuYXV0aCAhPSBudWxsCiAgICAgICAgJiYgcmVxdWVzdC5hdXRoLnRva2VuLmVtYWlsID09ICdkc2dhaHlwbm9zaXNAZ21haWwuY29tJwogICAgICAgICYmIHJlcXVlc3QuYXV0aC50b2tlbi5lbWFpbF92ZXJpZmllZCA9PSB0cnVlOwogICAgfQogICAgbWF0Y2ggL3VzZXJzL3t1aWR9IHsKICAgICAgYWxsb3cgcmVhZDogaWYgcmVxdWVzdC5hdXRoICE9IG51bGw7CiAgICAgIGFsbG93IHdyaXRlOiBpZiByZXF1ZXN0LmF1dGggIT0gbnVsbCAmJiByZXF1ZXN0LmF1dGgudWlkID09IHVpZDsKICAgIH0KICAgIG1hdGNoIC90aHJlYWRzL3t0aWR9IHsKICAgICAgYWxsb3cgcmVhZCwgd3JpdGU6IGlmIHJlcXVlc3QuYXV0aCAhPSBudWxsCiAgICAgICAgJiYgKHRpZC5zcGxpdCgnXycpWzBdID09IHJlcXVlc3QuYXV0aC51aWQKICAgICAgICAgICAgfHwgdGlkLnNwbGl0KCdfJylbMV0gPT0gcmVxdWVzdC5hdXRoLnVpZCk7CiAgICAgIG1hdGNoIC9tZXNzYWdlcy97bWlkfSB7CiAgICAgICAgYWxsb3cgcmVhZCwgd3JpdGU6IGlmIHJlcXVlc3QuYXV0aCAhPSBudWxsCiAgICAgICAgICAmJiAodGlkLnNwbGl0KCdfJylbMF0gPT0gcmVxdWVzdC5hdXRoLnVpZAogICAgICAgICAgICAgIHx8IHRpZC5zcGxpdCgnXycpWzFdID09IHJlcXVlc3QuYXV0aC51aWQpOwogICAgICB9CiAgICB9CiAgICBtYXRjaCAvd2FpdGxpc3Qve2RvY30gewogICAgICBhbGxvdyBjcmVhdGU6IGlmIHRydWU7CiAgICAgIGFsbG93IHJlYWQsIHVwZGF0ZSwgZGVsZXRlOiBpZiBpc093bmVyKCk7CiAgICB9CiAgICBtYXRjaCAvcmVwb3J0cy97ZG9jfSB7CiAgICAgIGFsbG93IGNyZWF0ZTogaWYgcmVxdWVzdC5hdXRoICE9IG51bGw7CiAgICAgIGFsbG93IHJlYWQsIHVwZGF0ZSwgZGVsZXRlOiBpZiBpc093bmVyKCk7CiAgICB9CiAgfQp9Cg==" download style="color:var(--cyan);font-weight:700">firestore.rules</a> — one canonical copy, so the text above is never out of date.</p></div>';
     body.innerHTML=h;
     var pre=$("ocRulesPre");if(pre)pre.textContent=OC_RULES;
     var cp=$("ocRulesCopy");if(cp)cp.addEventListener("click",function(){
